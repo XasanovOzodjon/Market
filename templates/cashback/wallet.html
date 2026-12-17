@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Keshbek hamyoni — KeshbekMarket{% endblock %}
+{% block content %}
+
+<div class="space-y-6">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-3xl p-6 shadow-md shadow-emerald-600/20">
+      <div class="text-xs font-semibold opacity-85">Ishlatish mumkin bo'lgan balans</div>
+      <div class="text-3xl font-extrabold mt-1">{{ balance|intcomma }} so'm</div>
+      <div class="text-xs opacity-85 mt-2">Keshbek paketlarini xarid qilishda 100% gacha ishlatiladi</div>
+    </div>
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
+      <div class="text-xs font-semibold text-slate-500">Kutilmoqda (7 kunlik qaytarish muddati)</div>
+      <div class="text-2xl font-extrabold mt-1 text-amber-600">{{ pending_balance|intcomma }} so'm</div>
+      <div class="text-xs text-slate-500 mt-2">Yetkazilib, muddat o'tgach balansga o'tadi</div>
+    </div>
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
+      <div class="text-xs font-semibold text-slate-500">Taklif qilingan do'stlar</div>
+      <div class="text-2xl font-extrabold mt-1 text-slate-900">{{ invited_count }} nafar</div>
+      <div class="text-xs text-slate-500 mt-2">Sizning kodingiz: <strong class="text-brand-600">{{ user.referral_code }}</strong></div>
+    </div>
+  </div>
+
+  <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
+    <h2 class="font-extrabold text-base text-slate-900 mb-1">Sizning taklif havolangiz</h2>
+    <p class="text-xs text-slate-500 mb-3">Do'stingiz shu havola orqali ro'yxatdan o'tib keshbek paketini sotib olsa, sizga 10% keshbek tushadi.</p>
+    <div class="flex flex-wrap gap-2">
+      <input type="text" readonly value="{{ referral_url }}" id="ref-link" class="flex-1 min-w-[240px] rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium" />
+      <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('ref-link').value); showToast('Taklif havolasi nusxalandi');" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition">
+        Nusxalash
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
+    <h2 class="font-extrabold text-lg text-slate-900 mb-4">Tranzaksiyalar tarixi</h2>
+    {% if transactions %}
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="text-xs text-slate-500 border-b border-slate-100">
+            <tr>
+              <th class="py-2.5">Sana</th>
+              <th class="py-2.5">Turi</th>
+              <th class="py-2.5">Buyurtma</th>
+              <th class="py-2.5">Summa</th>
+              <th class="py-2.5">Holat</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {% for tx in transactions %}
+              <tr>
+                <td class="py-3 text-slate-500">{{ tx.created_at|date:"d.m.Y H:i" }}</td>
+                <td class="py-3 font-semibold">{{ tx.get_kind_display }}</td>
+                <td class="py-3">#{{ tx.order_id }}</td>
+                <td class="py-3 font-extrabold {% if tx.kind == 'earn' %}text-emerald-700{% else %}text-red-600{% endif %}">
+                  {% if tx.kind == 'earn' %}+{% else %}-{% endif %}{{ tx.amount|intcomma }} so'm
+                </td>
+                <td class="py-3 text-xs">{{ tx.get_status_display }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="text-sm text-slate-500">Hali keshbek tranzaksiyalari yo'q.</div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

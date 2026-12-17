@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Buyurtma #{{ order.id }} — KeshbekMarket{% endblock %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto space-y-6">
+  <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Buyurtma #{{ order.id }}</h1>
+        <p class="text-xs text-slate-500 mt-0.5">{{ order.created_at|date:"d.m.Y H:i" }} &bull; {{ order.shop.name }}</p>
+      </div>
+      <span class="px-4 py-1.5 rounded-full text-xs font-bold
+        {% if order.status == 'delivered' %}bg-emerald-100 text-emerald-800
+        {% elif order.status == 'returned' or order.status == 'cancelled' %}bg-red-100 text-red-700
+        {% else %}bg-brand-50 text-brand-700{% endif %}">
+        {{ order.get_status_display }}
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm bg-slate-50 rounded-2xl p-4 mb-6">
+      <div>
+        <div class="text-xs font-semibold text-slate-400 uppercase mb-1">Qabul qiluvchi</div>
+        <div class="font-bold text-slate-900">{{ order.full_name }} ({{ order.phone }})</div>
+        <div class="text-slate-600 text-xs mt-0.5">{{ order.region.name }}, {{ order.address }}</div>
+      </div>
+      <div>
+        <div class="text-xs font-semibold text-slate-400 uppercase mb-1">BTS Treking raqam</div>
+        <div class="font-bold text-slate-900">{% if order.bts_tracking %}{{ order.bts_tracking }}{% else %}Hali kiritilmagan{% endif %}</div>
+        {% if order.return_deadline %}
+          <div class="text-xs text-slate-500 mt-1">Qaytarish muddati: {{ order.return_deadline|date:"d.m.Y" }} gacha</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="divide-y divide-slate-100 text-sm mb-5">
+      {% for item in order.items.all %}
+        <div class="py-3 flex justify-between">
+          <div>
+            <span class="font-bold text-slate-900">{{ item.product.name }}</span>
+            <span class="text-slate-500">&times; {{ item.qty }}</span>
+          </div>
+          <span class="font-bold text-slate-900">{{ item.line_total|intcomma }} so'm</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="border-t border-slate-100 pt-4 space-y-2 text-sm">
+      <div class="flex justify-between"><span class="text-slate-500">Tovarlar:</span><span class="font-semibold">{{ order.items_total|intcomma }} so'm</span></div>
+      {% if order.cashback_used > 0 %}
+        <div class="flex justify-between text-emerald-700 font-semibold"><span>Keshbek ishlatildi:</span><span>-{{ order.cashback_used|intcomma }} so'm</span></div>
+      {% endif %}
+      <div class="flex justify-between"><span class="text-slate-500">BTS pochta puli:</span><span class="font-semibold">{{ order.delivery_cost|intcomma }} so'm</span></div>
+      <div class="flex justify-between font-extrabold text-lg pt-2 text-slate-900"><span>Jami:</span><span class="text-brand-700">{{ order.total|intcomma }} so'm</span></div>
+    </div>
+
+    {% if order.status == 'new' %}
+      <div class="mt-6">
+        <a href="{% url 'payments:start' order.id %}" class="block w-full text-center py-3.5 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow-md shadow-brand-600/20">
+          To'lovni amalga oshirish
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

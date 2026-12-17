@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Shaxsiy kabinet — KeshbekMarket{% endblock %}
+{% block content %}
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <div class="bg-white border border-slate-200/80 rounded-3xl p-6 space-y-5 shadow-sm h-fit">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 font-extrabold text-lg flex items-center justify-center">
+          {{ user.first_name|default:user.phone|slice:":1"|upper }}
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold text-slate-900">{{ user.get_full_name|default:"Foydalanuvchi" }}</h1>
+          <div class="text-xs text-slate-500">{{ user.phone }}</div>
+        </div>
+      </div>
+      <a href="{% url 'accounts:logout' %}" class="text-xs font-bold text-red-600 hover:underline">Chiqish</a>
+    </div>
+
+    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs flex items-center justify-between">
+      <span class="text-slate-500">Taklif kodingiz:</span>
+      <strong class="text-brand-700 font-extrabold tracking-wider">{{ user.referral_code }}</strong>
+    </div>
+
+    <form method="post" class="space-y-3">
+      {% csrf_token %}
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Ism</label>
+        <input type="text" name="first_name" value="{{ user.first_name }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand-600 focus:outline-none" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Familiya</label>
+        <input type="text" name="last_name" value="{{ user.last_name }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand-600 focus:outline-none" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Asosiy hudud</label>
+        <select name="region" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+          <option value="">Tanlang...</option>
+          {% for r in regions %}
+            <option value="{{ r.id }}" {% if user.region_id == r.id %}selected{% endif %}>{{ r.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition">Saqlash</button>
+    </form>
+  </div>
+
+  <div class="lg:col-span-2 space-y-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <a href="{% url 'cashback:wallet' %}" class="bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-3xl p-6 shadow-md shadow-emerald-600/20 hover:scale-[1.01] transition">
+        <div class="text-xs font-semibold opacity-85 mb-1">Keshbek hamyoni</div>
+        <div class="text-3xl font-extrabold">{{ cashback_balance|intcomma }} so'm</div>
+        <div class="text-xs font-semibold opacity-90 mt-3">Taklif havolasi va tarix &rarr;</div>
+      </a>
+      <a href="{% url 'partners:cabinet' %}" class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm hover:border-brand-400 transition flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-semibold text-brand-600 mb-1">Partnyorlik (7%)</div>
+          <div class="text-xl font-extrabold text-slate-900">
+            {% if user.partner_profile %}{{ user.partner_profile.get_status_display }}{% else %}Ariza topshirish{% endif %}
+          </div>
+        </div>
+        <div class="text-xs font-bold text-brand-600 mt-3">Partnyor kabinetiga o'tish &rarr;</div>
+      </a>
+    </div>
+
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-extrabold text-lg text-slate-900">Oxirgi buyurtmalar</h2>
+        <a href="{% url 'orders:order_list' %}" class="text-xs font-bold text-brand-600 hover:underline">Barchasi &rarr;</a>
+      </div>
+      {% if recent_orders %}
+        <div class="divide-y divide-slate-100">
+          {% for o in recent_orders %}
+            <a href="{% url 'orders:order_detail' o.id %}" class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-3 -mx-3 rounded-xl transition">
+              <div>
+                <div class="font-bold text-sm text-slate-900">Buyurtma #{{ o.id }} &bull; {{ o.shop.name }}</div>
+                <div class="text-xs text-slate-500 mt-0.5">{{ o.created_at|date:"d.m.Y H:i" }} &bull; {{ o.get_status_display }}</div>
+              </div>
+              <div class="font-extrabold text-sm text-slate-900">{{ o.total|intcomma }} so'm</div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-sm text-slate-500 py-4 text-center">Hali buyurtmalar yo'q.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}{% if category %}{{ category.name }}{% else %}Katalog{% endif %} — KeshbekMarket{% endblock %}
+{% block content %}
+
+<div class="flex flex-col lg:flex-row gap-6">
+  <!-- Filter Sidebar -->
+  <aside class="w-full lg:w-64 shrink-0 space-y-4">
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Hudud</span>
+        <button type="button" onclick="openRegionModal()" class="text-xs font-bold text-brand-600 hover:underline">O'zgartirish</button>
+      </div>
+      <div class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        {% if current_region %}{{ current_region.name }}{% else %}Butun O'zbekiston{% endif %}
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+      <h3 class="font-bold text-sm text-slate-900 mb-3">Kategoriyalar</h3>
+      <ul class="space-y-1 text-sm">
+        <li>
+          <a href="{% url 'catalog:catalog_list' %}" class="block px-3 py-2 rounded-xl font-medium transition {% if not category %}bg-brand-600 text-white font-semibold{% else %}text-slate-700 hover:bg-slate-100{% endif %}">
+            Barcha tovarlar
+          </a>
+        </li>
+        {% for c in categories %}
+          <li>
+            <a href="{% url 'catalog:category_detail' c.slug %}" class="block px-3 py-2 rounded-xl font-medium transition {% if category and category.id == c.id %}bg-brand-600 text-white font-semibold{% else %}text-slate-700 hover:bg-slate-100{% endif %}">
+              {{ c.name }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main Grid -->
+  <div class="flex-1">
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div>
+        <h1 class="text-xl font-extrabold text-slate-900">{% if category %}{{ category.name }}{% else %}Katalog{% endif %}</h1>
+        {% if q %}<p class="text-xs text-slate-500 mt-0.5">Qidiruv: &laquo;{{ q }}&raquo;</p>{% endif %}
+      </div>
+
+      <form method="get" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        {% if q %}<input type="hidden" name="q" value="{{ q }}" />{% endif %}
+        <label class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl px-3.5 py-2 cursor-pointer font-semibold">
+          <input type="checkbox" name="packages" value="1" {% if packages_only %}checked{% endif %} onchange="this.form.submit()" class="accent-emerald-600" />
+          <span>Keshbek paketlari</span>
+        </label>
+        <select name="sort" onchange="this.form.submit()" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 font-medium text-slate-800 focus:outline-none">
+          <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Yangi qo'shilgan</option>
+          <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Avval arzonlari</option>
+          <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Avval qimmatlari</option>
+        </select>
+      </form>
+    </div>
+
+    {% if products %}
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        {% for product in products %}
+          {% include "catalog/_product_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="bg-white border border-slate-200 rounded-3xl p-12 text-center space-y-3">
+        <div class="text-slate-500 font-medium">Tanlangan hudud va filtrlar bo'yicha tovar topilmadi.</div>
+        <a href="{% url 'catalog:catalog_list' %}" class="inline-block px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">Filtrlarni tozalash</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

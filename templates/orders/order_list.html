@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Buyurtmalarim — KeshbekMarket{% endblock %}
+{% block content %}
+
+<h1 class="text-2xl font-extrabold text-slate-900 mb-6">Buyurtmalarim</h1>
+
+{% if orders %}
+  <div class="space-y-3">
+    {% for o in orders %}
+      <a href="{% url 'orders:order_detail' o.id %}" class="block bg-white border border-slate-200/80 rounded-2xl p-5 hover:border-brand-400 hover:shadow-md transition shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-base text-slate-900">Buyurtma #{{ o.id }} &bull; {{ o.shop.name }}</div>
+            <div class="text-xs text-slate-500 mt-1">{{ o.created_at|date:"d.m.Y H:i" }} &bull; {{ o.region.name }}</div>
+          </div>
+          <div class="text-right">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold
+              {% if o.status == 'delivered' %}bg-emerald-100 text-emerald-800
+              {% elif o.status == 'returned' or o.status == 'cancelled' %}bg-red-100 text-red-700
+              {% elif o.status == 'paid' or o.status == 'shipped' %}bg-brand-50 text-brand-700
+              {% else %}bg-amber-100 text-amber-800{% endif %}">
+              {{ o.get_status_display }}
+            </span>
+            <div class="font-extrabold text-base mt-1 text-slate-900">{{ o.total|intcomma }} so'm</div>
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="bg-white border border-slate-200/80 rounded-3xl p-12 text-center text-slate-500 shadow-sm">
+    Sizda hali buyurtmalar mavjud emas.
+  </div>
+{% endif %}
+
+{% endblock %}

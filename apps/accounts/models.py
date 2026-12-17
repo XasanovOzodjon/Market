@@ -1,0 +1,121 @@
+import re
+import secrets
+from datetime import timedelta
+from django.contrib.auth.models import AbstractUser, BaseUserManager
+from django.db import models
+from django.utils import timezone
+
+
+def gen_code():
+    return secrets.token_urlsafe(6)[:8].upper()
+
+
+def normalize_phone(phone: str) -> str:
+    digits = re.sub(r"\D", "", phone or "")
+    if len(digits) == 9:
+        digits = "998" + digits
+    if digits and not digits.startswith("+"):
+        return "+" + digits
+    return phone.strip()
+
+
+class UserManager(BaseUserManager):
+    use_in_migrations = True
+
+    def _create_user(self, phone, username, password, **extra_fields):
+        if not phone:
+            raise ValueError("Telefon raqam kiritilishi shart")
+        phone = normalize_phone(phone)
+        if not username:
+            username = f"u_{re.sub(r'\\D', '', phone)}"
+        user = self.model(phone=phone, username=username, **extra_fields)
+        if password:
+            user.set_password(password)
+        else:
+            user.set_unusable_password()
+        user.save(using=self._db)
+        return user
+
+    def create_user(self, phone, username=None, password=None, **extra_fields):
+        extra_fields.setdefault("is_staff", False)
+        extra_fields.setdefault("is_superuser", False)
+        return self._create_user(phone, username, password, **extra_fields)
+
+    def create_superuser(self, phone, username=None, password=None, **extra_fields):
+        extra_fields.setdefault("is_staff", True)
+        extra_fields.setdefault("is_superuser", True)
+        if extra_fields.get("is_staff") is not True:
+            raise ValueError("Superuser is_staff=True bo'lishi shart.")
+        if extra_fields.get("is_superuser") is not True:
+            raise ValueError("Superuser is_superuser=True bo'lishi shart.")
+        return self._create_user(phone, username, password, **extra_fields)
+
+
+class User(AbstractUser):
+    phone = models.CharField("Telefon", max_length=20, unique=True)
+    region = models.ForeignKey(
+        "shops.Region",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        verbose_name="Viloyat",
+    )
+    referral_code = models.CharField(
+        "Taklif kodi", max_length=12, unique=True, default=gen_code
+    )
+    referred_by = models.ForeignKey(
+        "self",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="invited_users",
+        verbose_name="Kim taklif qilgan",
+    )
+    partner = models.ForeignKey(
+        "partners.Partner",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="customers",
+        verbose_name="Partnyor",
+    )
+
+    objects = UserManager()
+
+    USERNAME_FIELD = "phone"
+    REQUIRED_FIELDS = ["username"]
+
+    class Meta:
+        verbose_name = "Foydalanuvchi"
+        verbose_name_plural = "Foydalanuvchilar"
+
+    def save(self, *args, **kwargs):
+        if self.phone:
+            self.phone = normalize_phone(self.phone)
+        if not self.username:
+            self.username = f"u_{re.sub(r'\\D', '', self.phone)}"
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.get_full_name() or self.phone} ({self.phone})"
+
+
+class PhoneOTP(models.Model):
+    phone = models.CharField(max_length=20, db_index=True)
+    code = models.CharField(max_length=6)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    is_used = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "SMS kod"
+        verbose_name_plural = "SMS kodlar"
+
+    def is_expired(self) -> bool:
+        return timezone.now() > self.expires_at
+
+    @classmethod
+    def default_expiry(cls, seconds: int = 300):
+        return timezone.now() + timedelta(seconds=seconds)

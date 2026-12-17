@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}{{ product.name }} — KeshbekMarket{% endblock %}
+{% block content %}
+
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-xs text-slate-500 mb-4">
+  <a href="{% url 'catalog:home' %}" class="hover:text-brand-600">Bosh sahifa</a>
+  <span>/</span>
+  <a href="{% url 'catalog:category_detail' product.category.slug %}" class="hover:text-brand-600">{{ product.category.name }}</a>
+  <span>/</span>
+  <span class="text-slate-800 font-medium truncate">{{ product.name }}</span>
+</nav>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-8 shadow-sm">
+  <!-- Left: Images -->
+  <div class="lg:col-span-6 space-y-3">
+    <div class="aspect-square bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl overflow-hidden flex items-center justify-center border border-slate-100">
+      {% if product.main_image %}
+        <img id="main-product-img" src="{{ product.main_image.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover" />
+      {% else %}
+        <div class="flex flex-col items-center justify-center text-brand-300">
+          <svg class="w-24 h-24 mb-2" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+          <span class="text-sm font-semibold text-brand-400">{{ product.category.name }}</span>
+        </div>
+      {% endif %}
+    </div>
+    {% if product.images.count > 1 %}
+      <div class="grid grid-cols-5 gap-2">
+        {% for img in product.images.all %}
+          <button type="button" onclick="document.getElementById('main-product-img').src='{{ img.image.url }}'" class="aspect-square rounded-xl overflow-hidden border-2 border-transparent hover:border-brand-600 focus:border-brand-600 transition">
+            <img src="{{ img.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover" />
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Right: Details & Action -->
+  <div class="lg:col-span-6 flex flex-col justify-between gap-5">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <a href="{% url 'shops:shop_detail' product.shop.slug %}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold hover:bg-brand-100">
+          <span>{{ product.shop.name }}</span>
+          <span class="text-[10px] opacity-75">&rarr;</span>
+        </a>
+        <span class="text-xs font-semibold {% if product.stock > 0 %}text-emerald-700{% else %}text-red-600{% endif %}">
+          {% if product.stock > 0 %}Omborda {{ product.stock }} dona bor{% else %}Tugagan{% endif %}
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">{{ product.name }}</h1>
+
+      <div class="flex items-baseline gap-3">
+        <span class="text-3xl sm:text-4xl font-extrabold text-slate-900">{{ product.sale_price|intcomma }}</span>
+        <span class="text-lg font-bold text-slate-500">so'm</span>
+      </div>
+
+      {% if product.is_cashback_package %}
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0 text-sm">
+            {{ product.cashback_percent|floatformat:0 }}%
+          </div>
+          <div class="text-xs sm:text-sm">
+            <div class="font-bold text-emerald-900">Keshbek paketi — Do'stingiz uchun {{ prices.cashback|intcomma }} so'm bonus!</div>
+            <div class="text-emerald-700 mt-0.5">Taklif havolangiz orqali xarid qilinsa, balansingizga tushadi va paket xaridiga 100% ishlatiladi.</div>
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Delivery card -->
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-slate-900">BTS Pochta yetkazib berishi</span>
+          <button type="button" onclick="openRegionModal()" class="text-xs font-bold text-brand-600 hover:underline">Hududni o'zgartirish</button>
+        </div>
+        {% if current_region %}
+          {% if delivers_to_current_region %}
+            <div class="flex items-center gap-2 text-emerald-700 font-semibold text-xs sm:text-sm">
+              <span>&#10003;</span>
+              <span>{{ current_region.name }} hududiga yetkaziladi</span>
+            </div>
+            {% if delivery_rate %}
+              <div class="text-xs text-slate-600 flex flex-wrap gap-4">
+                <span>Pochta puli: <strong class="text-slate-900">{{ delivery_estimate|intcomma }} so'm</strong></span>
+                <span>Muddat: <strong class="text-slate-900">{{ delivery_rate.days_min }}–{{ delivery_rate.days_max }} kun</strong></span>
+                <span>Og'irlik: <strong class="text-slate-900">{{ product.weight_grams }} g</strong></span>
+              </div>
+            {% endif %}
+          {% else %}
+            <div class="text-red-600 font-semibold text-xs sm:text-sm">
+              Ushbu market {{ current_region.name }} hududiga yetkazib bermaydi.
+            </div>
+          {% endif %}
+        {% else %}
+          <div class="text-xs text-slate-600">
+            Aniq pochta narxini ko'rish uchun <button type="button" onclick="openRegionModal()" class="text-brand-600 font-bold underline">hududingizni tanlang</button>.
+          </div>
+        {% endif %}
+      </div>
+
+      {% if product.description %}
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Tovar haqida</h3>
+          <div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{{ product.description }}</div>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Buy CTA -->
+    <div class="pt-4 border-t border-slate-100">
+      {% if product.stock > 0 and delivers_to_current_region %}
+        <form method="post" action="{% url 'orders:cart_add' product.id %}" class="flex items-center gap-3">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{% url 'orders:cart_detail' %}" />
+          <div class="flex items-center border border-slate-300 rounded-xl bg-slate-50">
+            <button type="button" onclick="const i=this.nextElementSibling; if(i.value>1) i.value--;" class="px-3.5 py-3 font-bold text-slate-700 hover:text-brand-600">-</button>
+            <input type="number" name="qty" value="1" min="1" max="{{ product.stock }}" class="w-12 bg-transparent text-center font-bold text-sm focus:outline-none" />
+            <button type="button" onclick="const i=this.previousElementSibling; if(parseInt(i.value)<{{ product.stock }}) i.value++;" class="px-3.5 py-3 font-bold text-slate-700 hover:text-brand-600">+</button>
+          </div>
+          <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow-lg shadow-brand-600/25 transition cursor-pointer">
+            Savatga qo'shish
+          </button>
+        </form>
+      {% elif not delivers_to_current_region %}
+        <button type="button" onclick="openRegionModal()" class="w-full py-3.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-sm font-bold hover:bg-amber-100">
+          Boshqa hududni tanlash
+        </button>
+      {% else %}
+        <div class="py-3.5 text-center rounded-xl bg-slate-100 text-slate-500 text-sm font-semibold">Hozirda omborda mavjud emas</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if related_products %}
+<section class="mt-10">
+  <h2 class="text-xl font-extrabold text-slate-900 mb-4">O'xshash tovarlar</h2>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+    {% for product in related_products %}
+      {% include "catalog/_product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

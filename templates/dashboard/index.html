@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Admin Dashboard — KeshbekMarket{% endblock %}
+{% block content %}
+
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Hisobotlar va Boshqaruv</h1>
+      <p class="text-xs text-slate-500">Sotuv, foyda, keshbek/partnyor qarzlari va buyurtmalar oqimi</p>
+    </div>
+    <form method="get" class="flex flex-wrap items-center gap-2 text-sm bg-white p-2 rounded-2xl border border-slate-200/80 shadow-sm">
+      <input type="date" name="date_from" value="{{ date_from|date:'Y-m-d' }}" class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold" />
+      <span class="text-slate-400">&mdash;</span>
+      <input type="date" name="date_to" value="{{ date_to|date:'Y-m-d' }}" class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold" />
+      <button type="submit" class="px-4 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-700">Ko'rish</button>
+    </form>
+  </div>
+
+  <!-- Sales KPIs -->
+  <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-5 shadow-sm">
+      <div class="text-xs font-semibold text-slate-500">Sotuv (Revenue)</div>
+      <div class="text-xl font-extrabold mt-1 text-slate-900">{{ sales.revenue|intcomma }} so'm</div>
+    </div>
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-5 shadow-sm">
+      <div class="text-xs font-semibold text-slate-500">Tannarx + Dostavka</div>
+      <div class="text-xl font-extrabold mt-1 text-slate-900">{{ sales.cost|intcomma }} so'm</div>
+    </div>
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-5 shadow-sm">
+      <div class="text-xs font-semibold text-slate-500">Keshbek (10%)</div>
+      <div class="text-xl font-extrabold mt-1 text-amber-600">{{ sales.cashback|intcomma }} so'm</div>
+    </div>
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-5 shadow-sm">
+      <div class="text-xs font-semibold text-slate-500">Partnyor (7%)</div>
+      <div class="text-xl font-extrabold mt-1 text-indigo-600">{{ sales.partner|intcomma }} so'm</div>
+    </div>
+    <div class="bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-3xl p-5 shadow-md shadow-emerald-600/20">
+      <div class="text-xs font-semibold opacity-85">Sof foyda</div>
+      <div class="text-xl font-extrabold mt-1">{{ sales.profit|intcomma }} so'm</div>
+    </div>
+  </div>
+
+  <!-- Liabilities, Returns, Ads -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-5 space-y-2 text-sm shadow-sm">
+      <h2 class="font-extrabold text-base text-slate-900">Qarzlar (Keshbek &amp; Partnyor)</h2>
+      <div class="flex justify-between"><span>Keshbek (ishlatish mumkin):</span><strong>{{ liabilities.cashback_available|intcomma }} so'm</strong></div>
+      <div class="flex justify-between text-slate-500"><span>Keshbek (kutilmoqda):</span><span>{{ liabilities.cashback_pending|intcomma }} so'm</span></div>
+      <div class="flex justify-between"><span>Partnyor (to'lashga tayyor):</span><strong>{{ liabilities.partner_available|intcomma }} so'm</strong></div>
+      <div class="flex justify-between text-slate-500"><span>Partnyor (kutilmoqda):</span><span>{{ liabilities.partner_pending|intcomma }} so'm</span></div>
+    </div>
+
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-5 space-y-2 text-sm shadow-sm">
+      <h2 class="font-extrabold text-base text-slate-900">Qaytarilgan buyurtmalar</h2>
+      <div class="text-2xl font-extrabold text-red-600">{{ returns.count }} ta</div>
+      <div class="text-slate-600">Jami summa: <strong>{{ returns.total|intcomma }} so'm</strong></div>
+    </div>
+
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-5 space-y-2 text-sm shadow-sm">
+      <h2 class="font-extrabold text-base text-slate-900">Reklama va CAC</h2>
+      <div class="flex justify-between"><span>Reklama xarajati:</span><strong>{{ ad_stats.spend|intcomma }} so'm</strong></div>
+      <div class="flex justify-between"><span>Yangi mijozlar:</span><strong>{{ ad_stats.new_customers }}</strong></div>
+      <div class="flex justify-between"><span>1 mijoz narxi (CAC):</span><strong>{{ ad_stats.cac|intcomma }} so'm</strong></div>
+    </div>
+  </div>
+
+  <!-- Recent Orders & Actions -->
+  <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
+    <h2 class="font-extrabold text-lg text-slate-900 mb-4">Oxirgi buyurtmalar</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs sm:text-sm text-left">
+        <thead class="text-xs text-slate-500 border-b border-slate-100">
+          <tr>
+            <th class="py-2.5">ID</th>
+            <th class="py-2.5">Mijoz</th>
+            <th class="py-2.5">Viloyat</th>
+            <th class="py-2.5">Summa</th>
+            <th class="py-2.5">Holat</th>
+            <th class="py-2.5">Treking / Amal</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for o in recent_orders %}
+            <tr>
+              <td class="py-3 font-extrabold">#{{ o.id }}</td>
+              <td class="py-3">{{ o.full_name }} ({{ o.phone }})</td>
+              <td class="py-3">{{ o.region.name }}</td>
+              <td class="py-3 font-bold">{{ o.total|intcomma }}</td>
+              <td class="py-3">{{ o.get_status_display }}</td>
+              <td class="py-3">
+                {% if o.status == 'paid' %}
+                  <form method="post" class="inline-flex gap-1.5">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="ship_order" />
+                    <input type="hidden" name="order_id" value="{{ o.id }}" />
+                    <input type="text" name="bts_tracking" placeholder="BTS treking" class="w-28 rounded-lg border border-slate-200 px-2.5 py-1 text-xs" />
+                    <button type="submit" class="px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold">Yuborish</button>
+                  </form>
+                {% elif o.status == 'shipped' %}
+                  <form method="post" class="inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="deliver_order" />
+                    <input type="hidden" name="order_id" value="{{ o.id }}" />
+                    <button type="submit" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Yetkazildi</button>
+                  </form>
+                {% elif o.status == 'delivered' %}
+                  <form method="post" class="inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="return_order" />
+                    <input type="hidden" name="order_id" value="{{ o.id }}" />
+                    <button type="submit" class="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold">Qaytarildi</button>
+                  </form>
+                {% else %}
+                  <span class="text-slate-400">{{ o.bts_tracking|default:"-" }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Partners & Ad Spend -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-6 space-y-4 shadow-sm">
+      <h2 class="font-extrabold text-lg text-slate-900">Partnyor arizalari va to'lovlar</h2>
+      {% if pending_partners %}
+        <div class="space-y-2">
+          {% for p in pending_partners %}
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2 text-sm">
+              <div>
+                <div class="font-bold">{{ p.user.phone }} ({{ p.code }})</div>
+                <div class="text-xs text-slate-600">{{ p.about|truncatechars:80 }}</div>
+              </div>
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="approve_partner" />
+                <input type="hidden" name="partner_id" value="{{ p.id }}" />
+                <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Tasdiqlash</button>
+              </form>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-sm text-slate-500">Yangi partnyor arizalari yo'q.</div>
+      {% endif %}
+
+      {% if ready_partner_payouts %}
+        <div class="pt-3 border-t border-slate-100">
+          <h3 class="font-bold text-sm mb-2">To'lashga tayyor daromadlar</h3>
+          {% for e in ready_partner_payouts %}
+            <div class="flex items-center justify-between py-2 text-sm border-b border-slate-100">
+              <div>{{ e.partner.code }} (Buyurtma #{{ e.order_id }}) — <strong>{{ e.amount|intcomma }} so'm</strong></div>
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="pay_partner_earnings" />
+                <input type="hidden" name="partner_id" value="{{ e.partner_id }}" />
+                <button type="submit" class="px-3 py-1 rounded-xl bg-slate-900 text-white text-xs font-bold">To'landi</button>
+              </form>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-6 space-y-4 shadow-sm">
+      <h2 class="font-extrabold text-lg text-slate-900">Reklama xarajati kiritish</h2>
+      <form method="post" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_ad_spend" />
+        <input type="date" name="date" value="{{ date_to|date:'Y-m-d' }}" class="rounded-xl border border-slate-200 px-3 py-2" required />
+        <input type="text" name="channel" value="Instagram/Telegram" class="rounded-xl border border-slate-200 px-3 py-2" required />
+        <input type="number" name="amount" placeholder="Summa (so'm)" class="rounded-xl border border-slate-200 px-3 py-2" required />
+        <input type="text" name="note" placeholder="Izoh" class="rounded-xl border border-slate-200 px-3 py-2" />
+        <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-brand-600 text-white font-bold">Qo'shish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top & Low Stock -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
+      <h2 class="font-extrabold text-lg text-slate-900 mb-3">Eng ko'p sotilgan tovarlar</h2>
+      <ul class="divide-y divide-slate-100 text-sm">
+        {% for tp in top_products %}
+          <li class="py-2.5 flex justify-between">
+            <span>{{ tp.product__name }}</span>
+            <span><strong>{{ tp.total_qty }} ta</strong> ({{ tp.total_revenue|intcomma }} so'm)</span>
+          </li>
+        {% empty %}
+          <li class="text-slate-500">Hali sotuvlar yo'q.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
+      <h2 class="font-extrabold text-lg text-slate-900 mb-3">Qoldig'i kam tovarlar (&le; 5)</h2>
+      <ul class="divide-y divide-slate-100 text-sm">
+        {% for p in low_stock %}
+          <li class="py-2.5 flex justify-between">
+            <span>{{ p.name }} ({{ p.shop.name }})</span>
+            <span class="font-extrabold text-red-600">{{ p.stock }} ta</span>
+          </li>
+        {% empty %}
+          <li class="text-slate-500">Hamma tovarlar yetarli.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
