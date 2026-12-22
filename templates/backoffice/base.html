@@ -25,6 +25,9 @@
         <a href="{% url 'backoffice:roles' %}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {% if request.resolver_match.url_name == 'roles' %}bg-slate-800 text-white font-semibold{% endif %}">
           Xodimlar va rollar
         </a>
+        <a href="{% url 'backoffice:faq_dashboard' %}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {% if 'faq' in request.resolver_match.url_name %}bg-slate-800 text-white font-semibold{% endif %}">
+          Savol-javoblar (FAQ)
+        </a>
         <a href="{% url 'backoffice:audit_list' %}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {% if request.resolver_match.url_name == 'audit_list' %}bg-slate-800 text-white font-semibold{% endif %}">
           Audit jurnali
         </a>

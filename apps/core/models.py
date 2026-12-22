@@ -30,6 +30,12 @@ class SiteSettings(models.Model):
         related_name="+",
         verbose_name="Kirish sahifasidagi reklama tovarlar (2-slayd)",
     )
+    # FAQ va qo'llab-quvvatlash uchun dinamik o'zgaruvchilar (bo'sh bo'lsa bo'sh chiqadi)
+    company_name = models.CharField("Kompaniya nomi", max_length=160, blank=True, default="")
+    support_telegram = models.CharField("Qo'llab-quvvatlash Telegram", max_length=120, blank=True, default="")
+    support_phone = models.CharField("Qo'llab-quvvatlash telefoni", max_length=40, blank=True, default="")
+    support_hours = models.CharField("Ish vaqti", max_length=120, blank=True, default="")
+    faq_return_days = models.CharField("Qaytarish muddati (kun)", max_length=20, blank=True, default="")
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

@@ -1,0 +1,170 @@
+{% extends "backoffice/base.html" %}
+{% block title %}{% if is_new %}Yangi savol{% else %}Savolni tahrirlash{% endif %} — KeshbekAdmin{% endblock %}
+{% block page_title %}{% if is_new %}Yangi savol yaratish{% else %}Savol-javobni tahrirlash{% endif %}{% endblock %}
+{% block content %}
+{% include "backoffice/faq/_subnav.html" with can_create=True %}
+
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+  <!-- Asosiy forma -->
+  <form method="post" class="xl:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+    {% csrf_token %}
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Bo'lim *</label>
+        <select name="category" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+          {% for cat in categories %}
+            <option value="{{ cat.pk }}" {% if item and item.category_id == cat.pk %}selected{% endif %}>{{ cat.title_uz }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Slug (URL)</label>
+        <input type="text" name="slug" value="{{ item.slug|default:'' }}" placeholder="avtomatik-yaratiladi"
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono" />
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">Savol (O'zbekcha) *</label>
+      <input type="text" name="question_uz" value="{% if item %}{{ item.question_uz }}{% else %}{{ prefill_question }}{% endif %}" required
+        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">Javob (O'zbekcha) * <span class="text-slate-400 font-normal">(<code>**qalin**</code>, <code>`kod`</code>, <code>- ro'yxat</code>)</span></label>
+      <textarea
+        id="answer-uz-input"
+        name="answer_uz"
+        rows="7"
+        required
+        hx-post="{% url 'backoffice:faq_preview' %}"
+        hx-trigger="keyup changed delay:400ms"
+        hx-target="#faq-live-preview"
+        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono leading-relaxed"
+      >{{ item.answer_uz|default:'' }}</textarea>
+    </div>
+
+    <details class="border border-slate-200 rounded-xl p-4">
+      <summary class="text-xs font-bold text-slate-700 cursor-pointer">Ruscha tarjima (ixtiyoriy)</summary>
+      <div class="mt-3 space-y-3">
+        <input type="text" name="question_ru" value="{{ item.question_ru|default:'' }}" placeholder="Вопрос на русском"
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+        <textarea name="answer_ru" rows="4" placeholder="Ответ на русском"
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono">{{ item.answer_ru|default:'' }}</textarea>
+      </div>
+    </details>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Auditoriya</label>
+        <select name="audience" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          {% for val, label in audiences %}
+            <option value="{{ val }}" {% if item and item.audience == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Holat</label>
+        <select name="status" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          {% for val, label in statuses %}
+            <option value="{{ val }}" {% if item and item.status == val %}selected{% endif %} {% if val == 'published' and not can_publish %}disabled{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Tartib</label>
+        <input type="number" name="order" value="{{ item.order|default:0 }}" min="0"
+          class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+      <div class="flex items-end pb-2">
+        <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+          <input type="checkbox" name="is_pinned" value="1" {% if item and item.is_pinned %}checked{% endif %} class="w-4 h-4 rounded" />
+          Yuqoriga qadash
+        </label>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">O'zgarish izohi (versiyalar tarixiga yoziladi)</label>
+      <input type="text" name="change_note" placeholder="Masalan: qaytarish muddati yangilandi"
+        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+    </div>
+
+    {% if other_items %}
+      <details class="border border-slate-200 rounded-xl p-4">
+        <summary class="text-xs font-bold text-slate-700 cursor-pointer">Tegishli savollar ({{ selected_related|length }})</summary>
+        <div class="mt-3 max-h-48 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          {% for o in other_items %}
+            <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer">
+              <input type="checkbox" name="related" value="{{ o.pk }}" {% if o.pk in selected_related %}checked{% endif %} />
+              <span class="truncate">{{ o.question_uz }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+      <div class="flex flex-wrap items-center gap-2">
+        {% if item %}
+          <a href="{% url 'backoffice:faq_item_revisions' item.pk %}" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+            Versiyalar tarixi
+          </a>
+          <span class="text-xs text-slate-500 px-2">
+            {{ item.view_count }} ko'rish &bull; 👍 {{ item.helpful_yes }} / 👎 {{ item.helpful_no }}
+          </span>
+        {% endif %}
+      </div>
+      <button type="submit" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold">
+        Saqlash
+      </button>
+    </div>
+  </form>
+
+  <!-- O'ng panel: Jonli ko'rish va dinamik o'zgaruvchilar -->
+  <div class="xl:col-span-4 space-y-5">
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+      <div class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Jonli ko'rinish (Preview)</div>
+      <div id="faq-live-preview">
+        {% include "backoffice/faq/_preview.html" with preview_html=preview_html unknown_vars=unknown_vars %}
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+      <div class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Dinamik o'zgaruvchilar</div>
+      <p class="text-[11px] text-slate-500">Bosish orqali javob matniga qo'shing:</p>
+      <div class="space-y-1.5">
+        {% for v in var_list %}
+          <button type="button" onclick="insertFaqVar('{{ v.name }}')"
+            class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg border border-slate-200 hover:border-violet-400 hover:bg-violet-50 text-xs transition">
+            <code class="font-mono text-violet-700">&#123;&#123;{{ v.name }}&#125;&#125;</code>
+            <span class="text-slate-500 truncate ml-2">{% if v.value %}{{ v.value }}{% else %}(bo'sh){% endif %}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if item and can_delete %}
+      <form method="post" action="{% url 'backoffice:faq_item_delete' item.pk %}" onsubmit="return confirm('Savolni butunlay o\'chirmoqchimisiz?');">
+        {% csrf_token %}
+        <button type="submit" class="w-full py-2.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">
+          Savolni o'chirish
+        </button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  function insertFaqVar(name) {
+    const el = document.getElementById('answer-uz-input');
+    const token = '{{' + name + '}}';
+    const start = el.selectionStart || el.value.length;
+    const end = el.selectionEnd || el.value.length;
+    el.value = el.value.slice(0, start) + token + el.value.slice(end);
+    el.focus();
+    el.dispatchEvent(new Event('keyup'));
+  }
+</script>
+{% endblock %}

@@ -13,6 +13,7 @@ urlpatterns = [
     path("", include("apps.payments.urls")),
     path("", include("apps.cashback.urls")),
     path("", include("apps.partners.urls")),
+    path("", include("apps.faq.urls")),
 ]
 
 if settings.DEBUG:

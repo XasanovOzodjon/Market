@@ -1,0 +1,13 @@
+{% if unknown_vars %}
+  <div class="mb-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
+    <strong>Ogohlantirish:</strong> noma'lum o'zgaruvchilar (bo'sh chiqariladi):
+    <code>{{ unknown_vars|join:", " }}</code>
+  </div>
+{% endif %}
+<div class="text-sm space-y-2 leading-relaxed">
+  {% if preview_html %}
+    {{ preview_html }}
+  {% else %}
+    <span class="text-slate-400 text-xs">Javob matnini yozsangiz shu yerda ko'rinadi...</span>
+  {% endif %}
+</div>

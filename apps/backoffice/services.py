@@ -19,6 +19,7 @@ MODULES = [
     ("legal", "Huquqiy hujjatlar"),
     ("settings", "Sozlamalar"),
     ("content", "Kontent"),
+    ("faq", "Yordam markazi (FAQ)"),
     ("staff", "Xodimlar va rollar"),
     ("audit", "Audit jurnali"),
     ("reports", "Hisobotlar"),
@@ -43,6 +44,7 @@ DEFAULT_ROLES = [
             "orders": ["view", "edit", "export"],
             "delivery": ["view", "edit"],
             "customers": ["view", "edit", "export"],
+            "faq": ["view", "create", "edit"],
             "reports": ["view", "export"],
         },
     },
@@ -55,6 +57,7 @@ DEFAULT_ROLES = [
             "orders": ["view", "edit"],
             "delivery": ["view"],
             "customers": ["view"],
+            "faq": ["view"],
         },
     },
     {
@@ -80,6 +83,7 @@ DEFAULT_ROLES = [
             "categories": ["view", "create", "edit"],
             "content": ["view", "create", "edit", "delete"],
             "legal": ["view", "create", "edit"],
+            "faq": ["view", "create", "edit", "publish", "delete"],
         },
     },
 ]
@@ -87,7 +91,7 @@ DEFAULT_ROLES = [
 
 def ensure_default_roles() -> None:
     for entry in DEFAULT_ROLES:
-        Role.objects.get_or_create(
+        role, created = Role.objects.get_or_create(
             code=entry["code"],
             defaults={
                 "name": entry["name"],
@@ -96,6 +100,17 @@ def ensure_default_roles() -> None:
                 "permissions": entry["permissions"],
             },
         )
+        # Mavjud tizim rollariga yangi qo'shilgan modullar (masalan: faq) yetishmasa to'ldiramiz
+        if not created and role.is_system and role.code != "superadmin":
+            perms = dict(role.permissions or {})
+            updated = False
+            for mod_key, mod_actions in entry["permissions"].items():
+                if mod_key not in perms:
+                    perms[mod_key] = mod_actions
+                    updated = True
+            if updated:
+                role.permissions = perms
+                role.save(update_fields=["permissions"])
 
 
 def get_or_create_staff_profile(user) -> StaffProfile:

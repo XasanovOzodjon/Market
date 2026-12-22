@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block title %}Yordam markazi (FAQ) — KeshbekMarket{% endblock %}
+{% block content %}
+<div class="space-y-8">
+
+  <!-- Hero qidiruv bo'limi -->
+  <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2B0663] via-[#4C0CA8] to-[#1A1347] text-white p-7 sm:p-10 shadow-xl">
+    <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-fuchsia-500/25 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-indigo-400/25 blur-3xl pointer-events-none"></div>
+    <div class="relative z-10 max-w-2xl mx-auto text-center space-y-4">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-emerald-200">
+        Yordam markazi
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Qanday yordam bera olamiz?</h1>
+      <p class="text-sm text-white/75">Buyurtma, yetkazib berish, to'lov, qaytarish va keshbek bo'yicha eng ko'p so'raladigan savollar.</p>
+
+      <!-- HTMX jonli qidiruv -->
+      <form method="get" action="{% url 'faq:index' %}" class="relative max-w-xl mx-auto pt-2">
+        <div class="flex items-center bg-white rounded-2xl p-1.5 shadow-2xl">
+          <svg class="w-5 h-5 text-slate-400 ml-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input
+            type="search"
+            name="q"
+            value="{{ query }}"
+            placeholder="Savolingizni yozing (masalan: keshbek, qaytarish, to'lov)..."
+            hx-get="{% url 'faq:search' %}"
+            hx-trigger="keyup changed delay:300ms, search"
+            hx-target="#faq-live-results"
+            hx-vals='{"lang": "{{ language }}"}'
+            class="flex-1 bg-transparent px-3 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
+          />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shrink-0">
+            Qidirish
+          </button>
+        </div>
+      </form>
+
+      {% if categories_data %}
+        <div class="flex flex-wrap justify-center gap-2 pt-2">
+          {% for entry in categories_data|slice:":7" %}
+            <a href="#cat-{{ entry.category.slug }}" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium transition">
+              {{ entry.title }} <span class="text-white/55">({{ entry.items|length }})</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- HTMX jonli qidiruv natijalari -->
+  <div id="faq-live-results">
+    {% if query %}
+      {% include "faq/_search_results.html" with query=query results=search_results language=language %}
+    {% endif %}
+  </div>
+
+  <!-- Qadalgan / Mashhur savollar -->
+  {% if pinned_items and not query %}
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-900">Eng ko'p so'raladigan savollar</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for item in pinned_items %}
+          <a href="{% url 'faq:detail' item.category.slug item.slug %}"
+            class="bg-white rounded-2xl border border-slate-200/80 p-5 hover:border-brand-400 hover:shadow-md transition flex flex-col justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[10px] font-bold mb-2">
+                {{ item.category.title_uz }}
+              </span>
+              <h3 class="font-bold text-sm text-slate-900 leading-snug">{{ item.display_question }}</h3>
+            </div>
+            <div class="text-xs font-bold text-brand-600">Javobni o'qish &rarr;</div>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- Bo'limlar bo'yicha barcha savollar -->
+  {% if categories_data %}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Yon menyu (desktop) -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-28 bg-white rounded-3xl border border-slate-200/80 p-4 space-y-1 shadow-sm">
+        <div class="px-3 py-1.5 text-xs font-extrabold text-slate-400 uppercase tracking-wider">Bo'limlar</div>
+        {% for entry in categories_data %}
+          <a href="#cat-{{ entry.category.slug }}" class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
+            <span class="truncate">{{ entry.title }}</span>
+            <span class="text-xs text-slate-400 ml-2">{{ entry.items|length }}</span>
+          </a>
+        {% endfor %}
+      </aside>
+
+      <!-- Akkordeon ro'yxati -->
+      <div class="lg:col-span-9 space-y-6">
+        {% for entry in categories_data %}
+          <section id="cat-{{ entry.category.slug }}" class="scroll-mt-28 bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">{{ entry.title }}</h2>
+              <a href="{% url 'faq:category' entry.category.slug %}" class="text-xs font-bold text-brand-600 hover:underline shrink-0">
+                Bo'limni ochish &rarr;
+              </a>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+              {% for item in entry.items %}
+                <details id="q-{{ item.slug }}" class="group py-3" {% if forloop.first and forloop.parentloop.first %}open{% endif %}>
+                  <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-semibold text-sm sm:text-base text-slate-900 hover:text-brand-700 transition">
+                    <span class="flex items-center gap-2">
+                      {% if item.is_pinned %}
+                        <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">TOP</span>
+                      {% endif %}
+                      {{ item.display_question }}
+                    </span>
+                    <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </summary>
+                  <div class="mt-3 text-sm space-y-3 pl-0 sm:pl-1">
+                    <div class="space-y-2">{{ item.rendered_answer }}</div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                      {% include "faq/_feedback_widget.html" with item=item user_vote=item.user_vote %}
+                      <div class="flex items-center gap-3 text-xs">
+                        <!-- Havolani nusxalash: ikonka + faqat tugma ustiga olib borganda chiqadigan tooltip (named group/copy) -->
+                        <div class="relative group/copy inline-flex items-center">
+                          <button
+                            type="button"
+                            onclick="copyFaqLink('{% url 'faq:detail' entry.category.slug item.slug %}')"
+                            aria-label="Havolani nusxalash"
+                            class="w-8 h-8 rounded-lg border border-slate-200 bg-white text-slate-400 hover:text-brand-600 hover:border-brand-300 hover:bg-brand-50 flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+                          >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                            </svg>
+                          </button>
+                          <span class="pointer-events-none opacity-0 invisible translate-y-1 group-hover/copy:opacity-100 group-hover/copy:visible group-hover/copy:translate-y-0 group-focus-within/copy:opacity-100 group-focus-within/copy:visible group-focus-within/copy:translate-y-0 transition-all duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white shadow-lg z-20">
+                            Havolani nusxalash
+                          </span>
+                        </div>
+                        <a href="{% url 'faq:detail' entry.category.slug item.slug %}" class="font-bold text-brand-600 hover:underline">
+                          Batafsil &rarr;
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              {% endfor %}
+            </div>
+          </section>
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div class="bg-white rounded-3xl border border-slate-200/80 p-10 text-center space-y-2">
+      <div class="text-lg font-extrabold text-slate-900">Hozircha e'lon qilingan savollar yo'q</div>
+      <p class="text-sm text-slate-500">Tez orada bu bo'lim foydali savol-javoblar bilan to'ldiriladi.</p>
+    </div>
+  {% endif %}
+
+  <!-- Qo'llab-quvvatlash CTA kartasi -->
+  <section class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+    <div>
+      <h2 class="text-lg font-extrabold text-slate-900">Javob topmadingizmi?</h2>
+      <p class="text-sm text-slate-500 mt-1">
+        Qo'llab-quvvatlash jamoamiz sizga yordam berishga tayyor.
+        {% if faq_vars.support_hours %}<span class="text-slate-700 font-medium">Ish vaqti: {{ faq_vars.support_hours }}</span>{% endif %}
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-2.5">
+      {% if faq_vars.support_telegram %}
+        <a href="https://t.me/{{ faq_vars.support_telegram|cut:'@' }}" target="_blank" rel="noopener"
+          class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold transition">
+          Telegram: {{ faq_vars.support_telegram }}
+        </a>
+      {% endif %}
+      {% if faq_vars.support_phone %}
+        <a href="tel:{{ faq_vars.support_phone }}"
+          class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">
+          {{ faq_vars.support_phone }}
+        </a>
+      {% endif %}
+    </div>
+  </section>
+</div>
+
+<script>
+  function copyFaqLink(path) {
+    const url = window.location.origin + path;
+    navigator.clipboard.writeText(url).then(() => {
+      if (typeof showToast === 'function') showToast('Savol havolasi nusxalandi');
+    });
+  }
+</script>
+{% endblock %}

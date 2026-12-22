@@ -202,6 +202,7 @@
       </div>
       <div class="space-y-1.5 text-xs text-slate-600">
         <div class="font-bold text-slate-900 mb-2">Ma'lumotlar</div>
+        <div><a href="{% url 'faq:index' %}" class="hover:text-brand-600">Yordam markazi (FAQ)</a></div>
         <div><a href="{% url 'accounts:offer' %}" class="hover:text-brand-600">Ommaviy oferta</a></div>
         <div><a href="{% url 'accounts:privacy' %}" class="hover:text-brand-600">Maxfiylik siyosati</a></div>
         <div class="text-slate-500">{{ site_settings.auth_trust_items|default:"Click • Payme • Uzum Bank • BTS Pochta" }}</div>

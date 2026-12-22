@@ -1,0 +1,75 @@
+{% extends "backoffice/base.html" %}
+{% block title %}FAQ fikr va qidiruvlar — KeshbekAdmin{% endblock %}
+{% block page_title %}Mijozlar fikrlari va qidiruv analitikasi{% endblock %}
+{% block content %}
+{% include "backoffice/faq/_subnav.html" with can_create=True %}
+
+<div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-5">
+  <div class="flex gap-2 border-b border-slate-100 pb-3 text-xs font-bold">
+    <a href="?tab=feedback" class="px-3.5 py-1.5 rounded-lg {% if tab != 'search' %}bg-violet-600 text-white{% else %}bg-slate-100 text-slate-700{% endif %}">Fikr-mulohazalar</a>
+    <a href="?tab=search" class="px-3.5 py-1.5 rounded-lg {% if tab == 'search' %}bg-violet-600 text-white{% else %}bg-slate-100 text-slate-700{% endif %}">Qidiruv analitikasi</a>
+  </div>
+
+  {% if tab == "search" %}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div>
+        <h3 class="font-bold text-sm text-rose-700 mb-3">Javob topilmagan qidiruvlar</h3>
+        <div class="divide-y divide-slate-100">
+          {% for row in zero_queries %}
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="text-sm font-medium">«{{ row.query }}» <span class="text-xs text-rose-600 font-bold ml-1">{{ row.cnt }}x</span></span>
+              <a href="{% url 'backoffice:faq_item_create' %}?q={{ row.query|urlencode }}" class="text-xs font-bold text-violet-700 hover:underline">+ Savol qo'shish</a>
+            </div>
+          {% empty %}
+            <div class="py-6 text-xs text-slate-400">Javobsiz qidiruvlar yo'q.</div>
+          {% endfor %}
+        </div>
+      </div>
+      <div>
+        <h3 class="font-bold text-sm text-slate-900 mb-3">Eng ko'p qidirilgan so'zlar</h3>
+        <div class="divide-y divide-slate-100">
+          {% for row in top_queries %}
+            <div class="py-2.5 flex items-center justify-between text-sm">
+              <span class="font-medium">«{{ row.query }}»</span>
+              <span class="text-xs text-slate-500 font-bold">{{ row.cnt }} marta</span>
+            </div>
+          {% empty %}
+            <div class="py-6 text-xs text-slate-400">Hali qidiruv tarixi yo'q.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="flex gap-2 text-xs">
+      <a href="?tab=feedback" class="px-3 py-1 rounded-full border {% if not helpful_filter %}border-slate-900 bg-slate-900 text-white{% else %}border-slate-200{% endif %}">Hammasi</a>
+      <a href="?tab=feedback&helpful=1" class="px-3 py-1 rounded-full border {% if helpful_filter == '1' %}border-emerald-600 bg-emerald-600 text-white{% else %}border-slate-200{% endif %}">👍 Foydali</a>
+      <a href="?tab=feedback&helpful=0" class="px-3 py-1 rounded-full border {% if helpful_filter == '0' %}border-rose-600 bg-rose-600 text-white{% else %}border-slate-200{% endif %}">👎 Yaxshilash kerak</a>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="text-xs text-slate-500 border-b border-slate-100">
+          <tr>
+            <th class="py-2">Vaqt</th>
+            <th class="py-2">Savol</th>
+            <th class="py-2">Baho</th>
+            <th class="py-2">Izoh</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for fb in feedback_list %}
+            <tr>
+              <td class="py-2.5 text-xs text-slate-500 whitespace-nowrap">{{ fb.created_at|date:"d.m.Y H:i" }}</td>
+              <td class="py-2.5"><a href="{% url 'backoffice:faq_item_edit' fb.item.pk %}" class="font-semibold text-violet-700 hover:underline">{{ fb.item.question_uz }}</a></td>
+              <td class="py-2.5 text-xs font-bold">{% if fb.is_helpful %}<span class="text-emerald-700">👍 Ha</span>{% else %}<span class="text-rose-600">👎 Yo'q</span>{% endif %}</td>
+              <td class="py-2.5 text-xs text-slate-700">{{ fb.comment|default:"-" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" class="py-6 text-center text-slate-400">Fikrlar yo'q.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

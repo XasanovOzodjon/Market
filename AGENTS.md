@@ -45,6 +45,7 @@ Har bir agent **faqat** o'ziga biriktirilgan papka va fayllarni o'zgartiradi:
 | **Agent-Admin** | `apps/backoffice/`, `apps/dashboard/`, `templates/backoffice/`, `templates/dashboard/`, `static/backoffice/` | `adm.` boshqaruv paneli, rollar (RBAC), 2FA, audit jurnali, dashboard, hisobotlar, eksport. |
 | **Agent-Legal** | `apps/legal/`, `templates/legal/`, `tests/test_legal*.py` | Huquqiy hujjatlar (`offer`, `privacy`, `partner_terms`), versiya nazorati, rozilik (`UserConsent`), `/offer/`, `/privacy/`, arxiv sahifalari. |
 | **Agent-Partner** | `apps/partners_portal/`, `templates/partners_portal/`, `templates/partner_base.html`, `tests/test_partners_portal*.py` | `partner.` sayti: kirish, ariza, kabinet, havola/QR, anonim mijoz daromadlari. |
+| **Agent-FAQ** | `apps/faq/`, `templates/faq/`, `tests/test_faq*.py` | Yordam markazi modellari, ochiq FAQ sahifalari, qidiruv, fikr-mulohaza va seed ma'lumotlari. |
 | **Agent-Review** | *(O'zgartirish huquqi yo'q — faqat o'qiydi)* | Kod sifati, xavfsizlik, testlar, qoidalarga rioya qilinishini tekshiradi va `TASKS.md` ga izoh yozadi. |
 
 > **Ziddiyat hal qilindi:** `apps/dashboard/` (v1 da yaratilgan) va `apps/backoffice/` birgalikda `Agent-Admin` ga tegishli. `apps/partners/` dagi modellar/servislar `Agent-Core` da qoladi; `partner.` interfeysi esa `Agent-Partner` (`apps/partners_portal/`) da rivojlantiriladi. Batafsil: `PROGRESS.md`.
