@@ -165,6 +165,24 @@ def test_admin_2fa_setup_is_cli_only_and_verify_flow_with_8h_session(client, sta
     assert client.post("/2fa/", {"code": get_totp_code(secret)}, HTTP_HOST=ADMIN_HOST).status_code == 302
 
 
+def test_createsuperuser_rolls_back_if_2fa_cancelled(monkeypatch, db):
+    from io import StringIO
+    from apps.backoffice.management.commands import createsuperuser as cmd_mod
+
+    def fake_parent_handle(self, *args, **options):
+        User.objects.create_superuser(phone="+998907778800", username="temp_admin", password="StrongPassword123!")
+
+    def fake_interrupt(*args, **kwargs):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(cmd_mod.BaseCreateSuperuserCommand, "handle", fake_parent_handle)
+    monkeypatch.setattr(cmd_mod, "interactive_bind_2fa", fake_interrupt)
+
+    cmd = cmd_mod.Command(stdout=StringIO())
+    cmd.handle(interactive=True)
+    assert not User.objects.filter(phone="+998907778800").exists()
+
+
 def test_admin_login_rate_limit(client, stage1_users):
     for _ in range(settings.ADMIN_LOGIN_MAX_ATTEMPTS):
         resp = client.post(

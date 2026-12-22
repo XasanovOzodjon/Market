@@ -73,4 +73,17 @@ class Command(BaseCreateSuperuserCommand):
                 .first()
             )
         if new_user is not None:
-            interactive_bind_2fa(new_user, self.stdout, self.style)
+            try:
+                bound = interactive_bind_2fa(new_user, self.stdout, self.style)
+            except (KeyboardInterrupt, EOFError):
+                bound = False
+                self.stdout.write("")
+            if not bound:
+                # Yarim yaratilgan (2FA ulanmagan) superadmin bazada qolib ketmasin
+                phone_label = new_user.phone
+                new_user.delete()
+                self.stdout.write(
+                    self.style.WARNING(
+                        f"Bekor qilindi — {phone_label} saqlanmadi. Qaytadan `createsuperuser` bajarishingiz mumkin."
+                    )
+                )
