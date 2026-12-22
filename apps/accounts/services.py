@@ -7,17 +7,57 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 from apps.core.utils import get_client_ip
-from .models import PhoneOTP, normalize_phone
+from .models import OTPBlockedIP, PhoneOTP, normalize_phone
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
 
 
 def generate_otp_code() -> str:
+    """DEBUG rejimida barcha SMS kodlar settings.DEBUG_OTP_CODE (123466) bo'ladi."""
+    if getattr(settings, "DEBUG", False):
+        return str(getattr(settings, "DEBUG_OTP_CODE", "123466"))
     return f"{secrets.randbelow(900000) + 100000}"
 
 
-def send_otp(phone: str) -> PhoneOTP:
+def get_active_ip_block(ip: str | None) -> OTPBlockedIP | None:
+    """IP manzil hozirda OTP bo'yicha bloklanganligini tekshiradi."""
+    if not ip:
+        return None
+    return (
+        OTPBlockedIP.objects.filter(ip=ip, blocked_until__gt=timezone.now())
+        .order_by("-blocked_until")
+        .first()
+    )
+
+
+def _format_block_error(block: OTPBlockedIP) -> str:
+    remaining_seconds = max(1, int((block.blocked_until - timezone.now()).total_seconds()))
+    remaining_minutes = max(1, -(-remaining_seconds // 60))
+    return (
+        f"Ko'p noto'g'ri urinish sababli IP manzilingiz vaqtincha bloklangan. "
+        f"{remaining_minutes} daqiqadan keyin qayta urinib ko'ring."
+    )
+
+
+def block_ip_for_otp(
+    ip: str | None,
+    minutes: int | None = None,
+    reason: str = "SMS kod urinishlari limiti tugadi",
+) -> OTPBlockedIP | None:
+    """Urinishlar tugaganda IP manzilni belgilangan daqiqaga (standart: 30) bloklaydi."""
+    if not ip:
+        return None
+    block_minutes = minutes if minutes is not None else getattr(settings, "SMS_OTP_BLOCK_MINUTES", 30)
+    until = timezone.now() + timedelta(minutes=block_minutes)
+    return OTPBlockedIP.objects.create(ip=ip, blocked_until=until, reason=reason)
+
+
+def send_otp(phone: str, ip: str | None = None) -> PhoneOTP:
+    active_block = get_active_ip_block(ip)
+    if active_block:
+        raise ValidationError(_format_block_error(active_block))
+
     phone = normalize_phone(phone)
     rate_limit = getattr(settings, "SMS_RATE_LIMIT_SECONDS", 60)
     cutoff = timezone.now() - timedelta(seconds=rate_limit)
@@ -105,9 +145,14 @@ def register_or_get_user(
     return user, created
 
 
-@transaction.atomic
-def verify_otp_code(phone: str, code: str) -> PhoneOTP:
-    """Faqat SMS kodini tekshiradi va ishlatilgan deb belgilaydi."""
+def verify_otp_code(phone: str, code: str, ip: str | None = None) -> PhoneOTP:
+    """SMS kodini tekshiradi.
+    Muhim: bu funksiya @transaction.atomic bilan o'ralmaydi — aks holda
+    ValidationError chiqqanda attempts+=1 va OTPBlockedIP rollback bo'lib ketadi."""
+    active_block = get_active_ip_block(ip)
+    if active_block:
+        raise ValidationError(_format_block_error(active_block))
+
     phone = normalize_phone(phone)
     otp = PhoneOTP.objects.filter(phone=phone, is_used=False).order_by("-created_at").first()
     if otp is None:
@@ -116,13 +161,28 @@ def verify_otp_code(phone: str, code: str) -> PhoneOTP:
         raise ValidationError("Kod muddati tugagan. Yangi kod so'rang.")
 
     max_attempts = getattr(settings, "SMS_OTP_MAX_ATTEMPTS", 5)
+    block_minutes = getattr(settings, "SMS_OTP_BLOCK_MINUTES", 30)
+
     if otp.attempts >= max_attempts:
-        raise ValidationError("Urinishlar soni tugadi. Yangi kod so'rang.")
+        otp.is_used = True
+        otp.save(update_fields=["is_used"])
+        block_ip_for_otp(ip, minutes=block_minutes)
+        raise ValidationError(
+            f"Urinishlar soni tugadi. IP manzilingiz {block_minutes} daqiqaga bloklandi."
+        )
 
     if otp.code != (code or "").strip():
         otp.attempts += 1
-        otp.save(update_fields=["attempts"])
         remaining = max_attempts - otp.attempts
+        if remaining <= 0:
+            # Urinishlar tugadi: OTP yopiladi va IP 30 daqiqaga bloklanadi
+            otp.is_used = True
+            otp.save(update_fields=["attempts", "is_used"])
+            block_ip_for_otp(ip, minutes=block_minutes)
+            raise ValidationError(
+                f"Urinishlar soni tugadi. IP manzilingiz {block_minutes} daqiqaga bloklandi."
+            )
+        otp.save(update_fields=["attempts"])
         raise ValidationError(f"Kod noto'g'ri. Qolgan urinishlar: {remaining}")
 
     otp.is_used = True
@@ -170,10 +230,10 @@ def complete_registration(
     return user, created
 
 
-@transaction.atomic
 def verify_otp_and_login(request, phone: str, code: str, full_name: str = "", region=None):
     phone = normalize_phone(phone)
-    verify_otp_code(phone, code)
+    ip = get_client_ip(request)
+    verify_otp_code(phone, code, ip=ip)
 
     user, created = register_or_get_user(
         phone=phone,

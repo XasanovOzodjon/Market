@@ -303,3 +303,80 @@ def test_no_xitoy_mentions_and_admin_configurable_login_settings(client, auth_da
     sess["admin_2fa_verified"] = True
     sess.save()
     assert admin_client.get("/settings/", HTTP_HOST="adm.keshbekmarket.local").status_code == 403
+
+
+def test_debug_mode_always_uses_123466_otp(db):
+    from django.test import override_settings
+    from apps.accounts.services import generate_otp_code
+
+    with override_settings(DEBUG=True):
+        assert generate_otp_code() == "123466"
+        otp = send_otp("+998901239988")
+        assert otp.code == "123466"
+
+    with override_settings(DEBUG=False):
+        code = generate_otp_code()
+        assert len(code) == 6 and code.isdigit()
+
+
+def test_otp_attempts_decrement_and_block_ip_for_30_minutes(client, auth_data):
+    from datetime import timedelta
+    from django.test import override_settings
+    from django.utils import timezone
+    from apps.accounts.models import OTPBlockedIP, PhoneOTP
+
+    phone = "+998904445566"
+    bad_ip = "203.0.113.10"
+    other_ip = "203.0.113.20"
+
+    with override_settings(DEBUG=True):
+        otp = send_otp(phone, ip=bad_ip)
+        assert otp.code == "123466"
+
+        # 4 marta noto'g'ri kod -> qolgan urinishlar 4 -> 3 -> 2 -> 1 bo'lib kamayadi
+        for expected_remaining in (4, 3, 2, 1):
+            resp = client.post(
+                reverse("accounts:login"),
+                {"action": "verify_otp", "phone": phone, "code": "000000"},
+                HTTP_HOST=PUBLIC_HOST,
+                REMOTE_ADDR=bad_ip,
+            )
+            html = resp.content.decode("utf-8")
+            assert f"Qolgan urinishlar: {expected_remaining}" in html
+            otp.refresh_from_db()
+            assert otp.attempts == 5 - expected_remaining
+            assert not OTPBlockedIP.objects.filter(ip=bad_ip).exists()
+
+        # 5-noto'g'ri urinish -> OTP yopiladi va IP 30 daqiqaga bloklanadi
+        resp_block = client.post(
+            reverse("accounts:login"),
+            {"action": "verify_otp", "phone": phone, "code": "000000"},
+            HTTP_HOST=PUBLIC_HOST,
+            REMOTE_ADDR=bad_ip,
+        )
+        assert "30 daqiqaga bloklandi" in resp_block.content.decode("utf-8")
+        otp.refresh_from_db()
+        assert otp.attempts == 5
+        assert otp.is_used is True
+
+        block = OTPBlockedIP.objects.get(ip=bad_ip)
+        diff_min = (block.blocked_until - timezone.now()).total_seconds() / 60
+        assert 28 <= diff_min <= 31
+
+        # Bloklangan IP boshqa raqamga ham SMS so'ray olmaydi
+        resp_send_blocked = client.post(
+            reverse("accounts:login"),
+            {"action": "send_otp", "phone": "+998909998877"},
+            HTTP_HOST=PUBLIC_HOST,
+            REMOTE_ADDR=bad_ip,
+        )
+        assert "bloklangan" in resp_send_blocked.content.decode("utf-8").lower()
+
+        # Boshqa IP bemalol SMS ola oladi
+        otp_other = send_otp("+998909998877", ip=other_ip)
+        assert otp_other.code == "123466"
+
+        # Blok muddati o'tgach eski IP yana ishlaydi
+        OTPBlockedIP.objects.filter(ip=bad_ip).update(blocked_until=timezone.now() - timedelta(minutes=1))
+        otp_after = send_otp("+998905556611", ip=bad_ip)
+        assert otp_after.code == "123466"

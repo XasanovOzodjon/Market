@@ -128,3 +128,27 @@ class PhoneOTP(models.Model):
     @classmethod
     def default_expiry(cls, seconds: int = 300):
         return timezone.now() + timedelta(seconds=seconds)
+
+
+class OTPBlockedIP(models.Model):
+    """OTP urinishlari tugagandan keyin vaqtincha bloklangan IP manzillar."""
+
+    ip = models.GenericIPAddressField("IP manzil", db_index=True)
+    blocked_until = models.DateTimeField("Blok tugash vaqti", db_index=True)
+    reason = models.CharField(
+        "Sabab",
+        max_length=120,
+        default="SMS kod urinishlari limiti tugadi",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-blocked_until"]
+        verbose_name = "Bloklangan IP (OTP)"
+        verbose_name_plural = "Bloklangan IPlar (OTP)"
+
+    def is_active(self) -> bool:
+        return self.blocked_until > timezone.now()
+
+    def __str__(self):
+        return f"{self.ip} (gacha: {self.blocked_until:%d.%m.%Y %H:%M})"

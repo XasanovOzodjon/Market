@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import PhoneOTP, User
+from .models import OTPBlockedIP, PhoneOTP, User
 
 
 @admin.register(User)
@@ -45,3 +45,12 @@ class PhoneOTPAdmin(admin.ModelAdmin):
     list_filter = ("is_used",)
     search_fields = ("phone",)
     readonly_fields = ("phone", "code", "attempts", "is_used", "created_at", "expires_at")
+
+
+@admin.register(OTPBlockedIP)
+class OTPBlockedIPAdmin(admin.ModelAdmin):
+    """Bloklangan IP manzillarni ko'rish va zarur bo'lsa blokdan chiqarish."""
+
+    list_display = ("ip", "blocked_until", "reason", "created_at")
+    search_fields = ("ip", "reason")
+    readonly_fields = ("created_at",)

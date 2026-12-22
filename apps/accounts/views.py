@@ -8,10 +8,11 @@ from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from apps.catalog.models import Product
 from apps.core.models import SiteSettings
+from apps.core.utils import get_client_ip
 from apps.shops.context_processors import get_current_region
 from apps.shops.models import Region
 from .models import normalize_phone
-from .services import complete_registration, send_otp, verify_otp_code
+from .services import complete_registration, get_active_ip_block, send_otp, verify_otp_code
 
 User = get_user_model()
 OTP_VERIFIED_TTL_SECONDS = 900  # 15 daqiqa
@@ -83,6 +84,7 @@ def login_view(request):
 
     if request.method == "POST":
         action = request.POST.get("action", "send_otp")
+        client_ip = get_client_ip(request)
 
         if action == "send_otp":
             phone = normalize_phone(request.POST.get("phone", ""))
@@ -90,7 +92,7 @@ def login_view(request):
                 messages.error(request, "To'g'ri telefon raqam kiriting (masalan +998901234567).")
             else:
                 try:
-                    otp = send_otp(phone)
+                    otp = send_otp(phone, ip=client_ip)
                     request.session["otp_phone"] = phone
                     request.session["otp_step"] = "verify"
                     request.session.pop("otp_verified_phone", None)
@@ -109,7 +111,7 @@ def login_view(request):
                 step = "phone"
             else:
                 try:
-                    otp = send_otp(phone)
+                    otp = send_otp(phone, ip=client_ip)
                     step = "verify"
                     phone_value = phone
                     if settings.DEBUG:
@@ -124,11 +126,17 @@ def login_view(request):
             phone = normalize_phone(request.POST.get("phone") or phone_value)
             code = request.POST.get("code", "")
             try:
-                verify_otp_code(phone, code)
+                verify_otp_code(phone, code, ip=client_ip)
             except ValidationError as exc:
                 messages.error(request, exc.message)
-                step = "verify"
-                phone_value = phone
+                # Agar IP bloklangan bo'lsa, 1-bosqichga qaytaramiz
+                if get_active_ip_block(client_ip):
+                    _clear_otp_session(request.session)
+                    step = "phone"
+                    phone_value = ""
+                else:
+                    step = "verify"
+                    phone_value = phone
             else:
                 existing = User.objects.filter(phone=phone).first()
                 if existing is not None:
