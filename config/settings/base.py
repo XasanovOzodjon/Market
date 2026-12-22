@@ -15,6 +15,8 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 
 INSTALLED_APPS = [
     "django.contrib.admin",
+    # createsuperuser buyrug'ini 2FA bilan kengaytirish uchun auth dan oldin turadi
+    "apps.backoffice",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -32,7 +34,6 @@ INSTALLED_APPS = [
     "apps.cashback",
     "apps.partners",
     "apps.dashboard",
-    "apps.backoffice",
     "apps.faq",
 ]
 
