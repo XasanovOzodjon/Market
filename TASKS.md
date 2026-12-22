@@ -75,6 +75,7 @@ Ish tartibi: **0-bosqich (ASOS)** ketma-ket `Agent-Core` tomonidan bajariladi. U
 | T-082 | Admin FAQ bo'limlari va savol-javob CRUD, Markdown preview, nashr/arxiv, ruxsat/audit | Agent-FAQ | todo | T-080, T-012 | `faq.publish` va kontent menejer oqimi testlari o'tgan |
 | T-083 | Versiyalar diff/rollback, ommaviy amallar, import/eksport, statistika va hisobotlar | Agent-FAQ | todo | T-082 | Xavfsiz boshqaruv va statistik testlar o'tgan |
 | T-084 | Seed FAQ matnlarini tekshirish, yordam komponentlari va sayt integratsiyasi | Agent-FAQ | todo | T-081, T-082, T-060 | Seed qoralama, help link va regressiya testlari o'tgan |
+| T-085 | FAQ uchun uz/ru/en demo sahifa va `/{til}/faq` URL yo'llari | Agent-FAQ | done | T-080 | Uch til testi va lokal HTTP tekshiruvi o'tgan |
 
 ## 6-yo'nalish: Tekshiruv va QA (Agent-Review)
 
@@ -95,7 +96,7 @@ Agentlar boshqa agent egallagan fayllarda (ayniqsa `config/`, `models.py`, migra
 | Sana | So'ragan agent | Kimga | Vazifa ID | Kerakli o'zgarish | Holat |
 |---|---|---|---|---|---|
 | 2026-12-22 | — | Agent-Core | — | *(Yangi so'rovlar shu yerga qo'shiladi)* | — |
-| 2026-12-22 | Agent-FAQ | Agent-Core | T-080 | `apps.faq` ni `INSTALLED_APPS` ga ulash (FAQ modellarini migratsiya/test qilish uchun). T-081 bosqichida `urls_public.py` va `urls_partner.py` ga FAQ route, T-082 da admin route ulanishi so'raladi. | Ochiq |
+| 2026-12-22 | Agent-FAQ | Agent-Core | T-080 | `apps.faq` ni `INSTALLED_APPS` ga ulash (FAQ modellarini migratsiya/test qilish uchun). T-081 bosqichida `urls_public.py` va `urls_partner.py` ga FAQ route, T-082 da admin route ulanishi so'raladi. | `apps.faq` bajarildi; qolgan route'lar keyingi bosqichlarda |
 | 2026-12-22 | Agent-FAQ | Agent-Core | T-080 | `SiteSettings` ga FAQ qiymatlari uchun `faq_return_days`, `faq_cashback_percent`, `faq_cashback_hold_days`, `faq_cashback_expire_months`, `faq_partner_percent`, `support_telegram`, `support_phone`, `support_hours`, `company_name`, `site_name` maydonlarini qo'shish. | Ochiq |
 
 ## Ochiq savollar

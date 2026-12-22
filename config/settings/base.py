@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "apps.partners",
     "apps.dashboard",
     "apps.backoffice",
+    "apps.faq",
 ]
 
 MIDDLEWARE = [
