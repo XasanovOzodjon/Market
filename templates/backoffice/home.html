@@ -18,6 +18,16 @@
     </div>
   </div>
 
+  <!-- Tezkor havolalar -->
+  <div class="flex flex-wrap gap-2.5">
+    <a href="{% url 'backoffice:faq_dashboard' %}" class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">
+      Savol-javoblar (FAQ) boshqaruvi &rarr;
+    </a>
+    <a href="{% url 'backoffice:settings' %}" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold">
+      Sayt sozlamalari
+    </a>
+  </div>
+
   {% if can_view_audit %}
   <div class="bg-white rounded-2xl border border-slate-200 p-5">
     <div class="flex items-center justify-between mb-3">

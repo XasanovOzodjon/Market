@@ -1,0 +1,126 @@
+{% extends "backoffice/base.html" %}
+{% block title %}FAQ savol-javoblar — KeshbekAdmin{% endblock %}
+{% block page_title %}Savol-javoblar ro'yxati{% endblock %}
+{% block content %}
+{% include "backoffice/faq/_subnav.html" %}
+
+<div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+  <!-- Filtrlar -->
+  <form method="get" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+    <input type="text" name="q" value="{{ q }}" placeholder="Savol yoki slug qidirish..."
+      class="lg:col-span-2 rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
+    <select name="category" class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+      <option value="">Barcha bo'limlar</option>
+      {% for cat in categories %}
+        <option value="{{ cat.pk }}" {% if selected_category == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat.title_uz }}</option>
+      {% endfor %}
+    </select>
+    <select name="status" class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+      <option value="">Barcha holatlar</option>
+      {% for val, label in statuses %}
+        <option value="{{ val }}" {% if selected_status == val %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <select name="audience" class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+      <option value="">Barcha auditoriya</option>
+      {% for val, label in audiences %}
+        <option value="{{ val }}" {% if selected_audience == val %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <div class="flex gap-2">
+      <select name="sort" class="flex-1 rounded-xl border border-slate-200 px-2.5 py-2 text-xs">
+        <option value="order" {% if selected_sort == "order" %}selected{% endif %}>Tartib</option>
+        <option value="views" {% if selected_sort == "views" %}selected{% endif %}>Ko'rishlar</option>
+        <option value="updated" {% if selected_sort == "updated" %}selected{% endif %}>Yangilangan</option>
+        <option value="dislikes" {% if selected_sort == "dislikes" %}selected{% endif %}>Salbiy (👎)</option>
+      </select>
+      <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Filtr</button>
+    </div>
+  </form>
+
+  <!-- Ommaviy amallar va jadval -->
+  <form method="post" class="space-y-3">
+    {% csrf_token %}
+    {% if can_edit %}
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <select name="bulk_action" class="rounded-lg border border-slate-200 px-3 py-1.5">
+          <option value="">Ommaviy amal...</option>
+          {% if can_publish %}<option value="publish">E'lon qilish</option>{% endif %}
+          <option value="draft">Qoralamaga qaytarish</option>
+          <option value="archive">Arxivlash</option>
+          <option value="pin">Yuqoriga qadash</option>
+          <option value="unpin">Qadashdan olish</option>
+        </select>
+        <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800">Qo'llash</button>
+      </div>
+    {% endif %}
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="text-xs text-slate-500 border-b border-slate-100">
+          <tr>
+            <th class="py-2.5 w-8"><input type="checkbox" onclick="document.querySelectorAll('.row-chk').forEach(c => c.checked = this.checked)" /></th>
+            <th class="py-2.5">Savol</th>
+            <th class="py-2.5">Bo'lim</th>
+            <th class="py-2.5">Auditoriya</th>
+            <th class="py-2.5">Holat</th>
+            <th class="py-2.5">Statistika</th>
+            <th class="py-2.5">Versiya</th>
+            <th class="py-2.5 text-right">Amallar</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for item in page_obj %}
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-3"><input type="checkbox" name="selected_ids" value="{{ item.pk }}" class="row-chk" /></td>
+              <td class="py-3 max-w-sm">
+                <a href="{% url 'backoffice:faq_item_edit' item.pk %}" class="font-semibold text-slate-900 hover:text-violet-700">
+                  {% if item.is_pinned %}<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold mr-1">TOP</span>{% endif %}
+                  {{ item.question_uz }}
+                </a>
+                <div class="text-[11px] text-slate-400 font-mono">{{ item.slug }}</div>
+              </td>
+              <td class="py-3 text-xs text-slate-600">{{ item.category.title_uz }}</td>
+              <td class="py-3 text-xs">{{ item.get_audience_display }}</td>
+              <td class="py-3 text-xs">
+                <span class="px-2 py-0.5 rounded-full font-bold
+                  {% if item.status == 'published' %}bg-emerald-100 text-emerald-800
+                  {% elif item.status == 'archived' %}bg-slate-200 text-slate-700
+                  {% else %}bg-amber-100 text-amber-800{% endif %}">
+                  {{ item.get_status_display }}
+                </span>
+              </td>
+              <td class="py-3 text-xs text-slate-500 whitespace-nowrap">
+                {{ item.view_count }} ko'rish &bull; 👍{{ item.helpful_yes }} / 👎{{ item.helpful_no }}
+              </td>
+              <td class="py-3 text-xs">
+                <a href="{% url 'backoffice:faq_item_revisions' item.pk %}" class="font-mono text-violet-700 hover:underline">v{{ item.rev_count }}</a>
+              </td>
+              <td class="py-3 text-right text-xs whitespace-nowrap space-x-2">
+                <a href="{% url 'backoffice:faq_item_edit' item.pk %}" class="font-bold text-slate-700 hover:text-violet-700">Tahrirlash</a>
+                <a href="{% url 'backoffice:faq_item_revisions' item.pk %}" class="font-semibold text-slate-400 hover:text-slate-700">Tarix</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="8" class="py-8 text-center text-slate-400">Savol topilmadi.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </form>
+
+  {% if page_obj.has_other_pages %}
+    <div class="flex items-center justify-between pt-2 text-xs text-slate-600">
+      <span>Sahifa {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      <div class="flex gap-2">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}&q={{ q }}&category={{ selected_category }}&status={{ selected_status }}&audience={{ selected_audience }}&sort={{ selected_sort }}" class="px-3 py-1 rounded border border-slate-200 hover:bg-slate-50">Oldingi</a>
+        {% endif %}
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}&q={{ q }}&category={{ selected_category }}&status={{ selected_status }}&audience={{ selected_audience }}&sort={{ selected_sort }}" class="px-3 py-1 rounded border border-slate-200 hover:bg-slate-50">Keyingi</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

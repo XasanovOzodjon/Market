@@ -292,6 +292,11 @@ def site_settings_edit(request):
             request.POST.get("security_tooltip_title", "").strip() or "Himoyalangan ulanish"
         )
         cfg.security_tooltip_text = request.POST.get("security_tooltip_text", "").strip()
+        cfg.company_name = request.POST.get("company_name", "").strip()
+        cfg.support_telegram = request.POST.get("support_telegram", "").strip()
+        cfg.support_phone = request.POST.get("support_phone", "").strip()
+        cfg.support_hours = request.POST.get("support_hours", "").strip()
+        cfg.faq_return_days = request.POST.get("faq_return_days", "").strip()
         cfg.save()
 
         selected_ids = []

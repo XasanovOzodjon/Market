@@ -25,6 +25,7 @@ urlpatterns += [
         path("privacy/", account_views.privacy_view, name="privacy"),
         path("offer/", account_views.offer_view, name="offer"),
     ], "accounts"))),
+    path("", include("apps.faq.urls")),
     path("partner/", include(([
         path("apply/", partner_views.partner_apply, name="apply"),
         path("", partner_views.partner_cabinet, name="cabinet"),

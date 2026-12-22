@@ -1,0 +1,31 @@
+<div id="faq-fb-{{ item.pk }}" class="flex flex-wrap items-center gap-2 text-xs">
+  {% if user_vote is not None %}
+    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold">
+      &#10003; Fikringiz uchun rahmat!
+    </span>
+    {% if user_vote == False and not already_voted %}
+      <form hx-post="{% url 'faq:feedback' item.pk %}" hx-target="#faq-fb-{{ item.pk }}" hx-swap="outerHTML" class="flex items-center gap-1.5">
+        {% csrf_token %}
+        <input type="hidden" name="is_helpful" value="0" />
+        <input type="text" name="comment" placeholder="Nimani yaxshilash kerak?" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs w-48 focus:outline-none focus:border-brand-500" />
+        <button type="submit" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-semibold">Yuborish</button>
+      </form>
+    {% endif %}
+  {% else %}
+    <span class="text-slate-500 font-medium">Foydali bo'ldimi?</span>
+    <form hx-post="{% url 'faq:feedback' item.pk %}" hx-target="#faq-fb-{{ item.pk }}" hx-swap="outerHTML" class="inline">
+      {% csrf_token %}
+      <input type="hidden" name="is_helpful" value="1" />
+      <button type="submit" class="px-3 py-1 rounded-lg border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700 font-semibold transition">
+        &#128077; Ha{% if item.helpful_yes %} ({{ item.helpful_yes }}){% endif %}
+      </button>
+    </form>
+    <form hx-post="{% url 'faq:feedback' item.pk %}" hx-target="#faq-fb-{{ item.pk }}" hx-swap="outerHTML" class="inline">
+      {% csrf_token %}
+      <input type="hidden" name="is_helpful" value="0" />
+      <button type="submit" class="px-3 py-1 rounded-lg border border-slate-200 hover:border-rose-400 hover:bg-rose-50 hover:text-rose-700 font-semibold transition">
+        &#128078; Yo'q{% if item.helpful_no %} ({{ item.helpful_no }}){% endif %}
+      </button>
+    </form>
+  {% endif %}
+</div>

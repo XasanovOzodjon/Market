@@ -1,0 +1,31 @@
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <div class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200">
+    <a href="{% url 'backoffice:faq_dashboard' %}"
+      class="px-3.5 py-2 rounded-xl text-xs font-bold transition {% if request.resolver_match.url_name == 'faq_dashboard' %}bg-slate-900 text-white{% else %}text-slate-600 hover:bg-slate-100{% endif %}">
+      Umumiy ko'rinish
+    </a>
+    <a href="{% url 'backoffice:faq_item_list' %}"
+      class="px-3.5 py-2 rounded-xl text-xs font-bold transition {% if request.resolver_match.url_name in 'faq_item_list,faq_item_create,faq_item_edit,faq_item_revisions' %}bg-slate-900 text-white{% else %}text-slate-600 hover:bg-slate-100{% endif %}">
+      Savol-javoblar
+    </a>
+    <a href="{% url 'backoffice:faq_categories' %}"
+      class="px-3.5 py-2 rounded-xl text-xs font-bold transition {% if request.resolver_match.url_name == 'faq_categories' %}bg-slate-900 text-white{% else %}text-slate-600 hover:bg-slate-100{% endif %}">
+      Bo'limlar
+    </a>
+    <a href="{% url 'backoffice:faq_feedback' %}"
+      class="px-3.5 py-2 rounded-xl text-xs font-bold transition {% if request.resolver_match.url_name == 'faq_feedback' %}bg-slate-900 text-white{% else %}text-slate-600 hover:bg-slate-100{% endif %}">
+      Fikr va qidiruvlar
+    </a>
+  </div>
+
+  <div class="flex flex-wrap gap-2">
+    <a href="{% url 'backoffice:faq_export' %}" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">
+      CSV eksport
+    </a>
+    {% if can_create %}
+      <a href="{% url 'backoffice:faq_item_create' %}" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">
+        + Yangi savol
+      </a>
+    {% endif %}
+  </div>
+</div>

@@ -10,6 +10,11 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         "auth_trust_items",
         "security_tooltip_title",
         "security_tooltip_text",
+        "company_name",
+        "support_telegram",
+        "support_phone",
+        "support_hours",
+        "faq_return_days",
         "auth_featured_products",
         "updated_at",
     )
