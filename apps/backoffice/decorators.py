@@ -21,8 +21,8 @@ def staff_required(module: str | None = None, action: str = "view"):
             if require_2fa:
                 profile = get_or_create_staff_profile(request.user)
                 if not profile.totp_enabled:
-                    request.session["admin_preauth_user_id"] = request.user.pk
-                    return redirect("backoffice:2fa_setup")
+                    # Saytda 2FA ulash taqiqlangan — faqat terminal orqali (createsuperuser / setup_admin_2fa)
+                    return redirect("backoffice:login")
                 if not request.session.get("admin_2fa_verified"):
                     request.session["admin_preauth_user_id"] = request.user.pk
                     return redirect("backoffice:2fa_verify")

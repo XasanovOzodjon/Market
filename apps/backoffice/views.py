@@ -22,7 +22,7 @@ from .services import (
     record_login_attempt,
     user_has_perm,
 )
-from .totp import build_otpauth_uri, generate_totp_secret, verify_totp_code
+from .totp import verify_totp_code
 
 User = get_user_model()
 PREAUTH_TTL_SECONDS = 300
@@ -101,59 +101,28 @@ def admin_login(request):
             _complete_admin_login(request, user, profile, verified_2fa=False)
             return redirect("backoffice:home")
 
+        if not (profile.totp_enabled and profile.totp_secret):
+            # Admin 2FA faqat terminal orqali (createsuperuser / setup_admin_2fa) ulanadi
+            log_audit(
+                request,
+                actor=user,
+                action="login_blocked_no_2fa",
+                object_type="user",
+                object_id=user.pk,
+                object_repr=user.phone,
+            )
+            messages.error(
+                request,
+                "Bu admin akkauntga 2FA hali ulanmagan. Server terminalida "
+                "`python manage.py setup_admin_2fa <telefon>` buyrug'ini bajaring.",
+            )
+            return render(request, "backoffice/login.html", {"phone": phone}, status=403)
+
         request.session["admin_preauth_user_id"] = user.pk
         request.session["admin_preauth_at"] = time.time()
-
-        if profile.totp_enabled and profile.totp_secret:
-            return redirect("backoffice:2fa_verify")
-        return redirect("backoffice:2fa_setup")
-
-    return render(request, "backoffice/login.html")
-
-
-def admin_2fa_setup(request):
-    user = _get_preauth_user(request)
-    if user is None and request.user.is_authenticated and (request.user.is_staff or request.user.is_superuser):
-        user = request.user
-    if user is None:
-        return redirect("backoffice:login")
-
-    profile = get_or_create_staff_profile(user)
-    if profile.totp_enabled and profile.totp_secret:
         return redirect("backoffice:2fa_verify")
 
-    secret = request.session.get("admin_totp_setup_secret")
-    if not secret:
-        secret = generate_totp_secret()
-        request.session["admin_totp_setup_secret"] = secret
-
-    otpauth_uri = build_otpauth_uri(secret, user.phone, issuer="KeshbekMarket Admin")
-
-    if request.method == "POST":
-        code = request.POST.get("code", "").strip()
-        if not verify_totp_code(secret, code):
-            record_login_attempt(user.phone, get_client_ip(request), succeeded=False, kind="2fa")
-            messages.error(request, "2FA kodi noto'g'ri. Authenticator ilovasidagi 6 raqamli kodni kiriting.")
-            return render(
-                request,
-                "backoffice/2fa_setup.html",
-                {"secret": secret, "otpauth_uri": otpauth_uri, "user_phone": user.phone},
-                status=400,
-            )
-
-        profile.totp_secret = secret
-        profile.totp_enabled = True
-        profile.save(update_fields=["totp_secret", "totp_enabled"])
-        log_audit(request, actor=user, action="2fa_enabled", object_type="staff_profile", object_id=profile.pk, object_repr=user.phone)
-        _complete_admin_login(request, user, profile, verified_2fa=True)
-        messages.success(request, "2FA muvaffaqiyatli yoqildi!")
-        return redirect("backoffice:home")
-
-    return render(
-        request,
-        "backoffice/2fa_setup.html",
-        {"secret": secret, "otpauth_uri": otpauth_uri, "user_phone": user.phone},
-    )
+    return render(request, "backoffice/login.html")
 
 
 def admin_2fa_verify(request):
@@ -163,7 +132,11 @@ def admin_2fa_verify(request):
 
     profile = get_or_create_staff_profile(user)
     if not profile.totp_enabled or not profile.totp_secret:
-        return redirect("backoffice:2fa_setup")
+        messages.error(
+            request,
+            "2FA hali terminal orqali ulanmagan. `python manage.py setup_admin_2fa <telefon>` buyrug'ini bajaring.",
+        )
+        return redirect("backoffice:login")
 
     ip = get_client_ip(request)
     if request.method == "POST":

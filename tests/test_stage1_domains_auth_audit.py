@@ -91,48 +91,70 @@ def test_staff_cannot_login_to_public_via_otp(client, stage1_users):
     assert "_auth_user_id" not in client.session
 
 
-def test_admin_2fa_setup_and_verify_flow_with_8h_session(client, stage1_users):
+def test_admin_2fa_setup_is_cli_only_and_verify_flow_with_8h_session(client, stage1_users):
+    from io import StringIO
+    from django.core.management.base import OutputWrapper
+    from django.core.management.color import no_style
+    from apps.backoffice.management.commands.setup_admin_2fa import interactive_bind_2fa
+    from apps.backoffice.totp import get_totp_code
+
     staff = stage1_users["superadmin"]
 
-    # 1. Password login -> redirect to 2FA setup
+    # 1. Saytda /2fa/setup/ umuman yo'q (404)
+    assert client.get("/2fa/setup/", HTTP_HOST=ADMIN_HOST).status_code == 404
+
+    # 2. 2FA terminal orqali ulanmagan admin /login/ da bloklanadi (403)
+    blocked = client.post(
+        "/login/",
+        {"phone": staff.phone, "password": "StrongPassword123!"},
+        HTTP_HOST=ADMIN_HOST,
+    )
+    assert blocked.status_code == 403
+    assert "setup_admin_2fa" in blocked.content.decode("utf-8")
+    assert client.get("/", HTTP_HOST=ADMIN_HOST).status_code == 302
+
+    # 3. Terminal (createsuperuser / setup_admin_2fa) orqali doimiy bitta kalit ulash
+    buf = StringIO()
+    out = OutputWrapper(buf)
+    captured_secret = {}
+
+    def fake_input(_prompt):
+        # Chiqishdan maxfiy kalitni olamiz va to'g'ri 6 raqamli kodni qaytaramiz
+        for line in buf.getvalue().splitlines():
+            if line.startswith("Maxfiy kalit"):
+                captured_secret["val"] = line.split(":", 1)[1].strip()
+        return get_totp_code(captured_secret["val"])
+
+    assert interactive_bind_2fa(staff, out, no_style(), input_fn=fake_input) is True
+    secret = captured_secret["val"]
+    assert AuditLog.objects.filter(action="2fa_enabled_cli", object_repr=staff.phone).exists()
+
+    # 4. Endi har safar adm. ga kirishda: telefon + parol -> /2fa/ (6 raqamli kod)
     r1 = client.post(
         "/login/",
         {"phone": staff.phone, "password": "StrongPassword123!"},
         HTTP_HOST=ADMIN_HOST,
     )
     assert r1.status_code == 302
-    assert r1.url == reverse("backoffice:2fa_setup", urlconf="config.urls_admin")
+    assert r1.url == reverse("backoffice:2fa_verify", urlconf="config.urls_admin")
 
-    # Cannot access backoffice home before 2FA setup completed
-    assert client.get("/", HTTP_HOST=ADMIN_HOST).status_code == 302
+    # Noto'g'ri kod rad etiladi
+    assert client.post("/2fa/", {"code": "000000"}, HTTP_HOST=ADMIN_HOST).status_code == 401
 
-    # 2. Setup page generates secret
-    setup_get = client.get("/2fa/setup/", HTTP_HOST=ADMIN_HOST)
-    assert setup_get.status_code == 200
-    secret = client.session["admin_totp_setup_secret"]
-
-    # Wrong code fails
-    bad = client.post("/2fa/setup/", {"code": "000000"}, HTTP_HOST=ADMIN_HOST)
-    assert bad.status_code == 400
-
-    # Valid code enables 2FA and logs in with 8h session expiry
-    valid_code = get_totp_code(secret)
-    ok = client.post("/2fa/setup/", {"code": valid_code}, HTTP_HOST=ADMIN_HOST)
+    # To'g'ri kod -> 8 soatlik sessiya bilan kiradi
+    ok = client.post("/2fa/", {"code": get_totp_code(secret)}, HTTP_HOST=ADMIN_HOST)
     assert ok.status_code == 302
     assert ok.url == "/"
     assert client.session["_site_role"] == "admin"
     assert client.session["admin_2fa_verified"] is True
     assert client.session.get_expiry_age() <= settings.ADMIN_SESSION_MAX_AGE
-
-    # Admin home works
     assert client.get("/", HTTP_HOST=ADMIN_HOST).status_code == 200
 
-    # Replaying admin session on public host must log out / not act as staff
+    # Admin sessiyasini public domenda qayta ishlatib bo'lmaydi
     client.get("/", HTTP_HOST=PUBLIC_HOST)
     assert "_auth_user_id" not in client.session
 
-    # 3. Fresh login after 2FA enabled -> redirects to /2fa/ verify
-    client.logout()
+    # Qayta login -> yana 2FA so'raydi
     r2 = client.post(
         "/login/",
         {"phone": staff.phone, "password": "StrongPassword123!"},
@@ -140,7 +162,6 @@ def test_admin_2fa_setup_and_verify_flow_with_8h_session(client, stage1_users):
     )
     assert r2.status_code == 302
     assert r2.url == reverse("backoffice:2fa_verify", urlconf="config.urls_admin")
-    assert client.post("/2fa/", {"code": "000000"}, HTTP_HOST=ADMIN_HOST).status_code == 401
     assert client.post("/2fa/", {"code": get_totp_code(secret)}, HTTP_HOST=ADMIN_HOST).status_code == 302
 
 
