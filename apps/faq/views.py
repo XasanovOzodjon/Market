@@ -13,72 +13,6 @@ from .services import (
     search_faq_items,
 )
 
-LANGUAGES = {"uz": "O'zbekcha", "ru": "Русский", "en": "English"}
-
-DEMO_CONTENT = {
-    "uz": {
-        "title": "Yordam markazi",
-        "subtitle": "KeshbekMarket haqida eng ko'p so'raladigan savollarga javoblar.",
-        "search": "Savolingizni qidiring...",
-        "search_label": "Savollar ichidan qidiring",
-        "empty": "Mos savol topilmadi. Boshqa so'z bilan qidirib ko'ring.",
-        "contact_title": "Javob topmadingizmi?",
-        "contact_text": "Qo'llab-quvvatlash jamoamizga murojaat qiling.",
-        "contact_button": "Biz bilan bog'lanish",
-        "categories": [
-            {
-                "slug": "buyurtmalar",
-                "title": "Buyurtmalar va yetkazib berish",
-                "items": [
-                    {
-                        "slug": "buyurtma-berish",
-                        "question": "Qanday buyurtma beraman?",
-                        "answer": "Kerakli tovarni savatga qo'shing, yetkazib berish ma'lumotlarini kiriting va buyurtmani to'lov bilan tasdiqlang. Buyurtma holatini shaxsiy kabinetingizda kuzatishingiz mumkin.",
-                    },
-                ],
-            },
-        ],
-    },
-    "ru": {
-        "title": "Центр помощи",
-        "subtitle": "Ответы на популярные вопросы о KeshbekMarket.",
-        "search": "Найти вопрос...",
-        "search_label": "Поиск по вопросам",
-        "empty": "Ничего не найдено. Попробуйте другое слово.",
-        "contact_title": "Не нашли ответ?",
-        "contact_text": "Напишите нашей службе поддержки.",
-        "contact_button": "Связаться с нами",
-        "categories": [
-            {
-                "slug": "buyurtmalar",
-                "title": "Заказы и доставка",
-                "items": [
-                    {"slug": "buyurtma-berish", "question": "Как оформить заказ?", "answer": "Добавьте товар в корзину, укажите данные доставки и подтвердите заказ оплатой."},
-                ],
-            },
-        ],
-    },
-    "en": {
-        "title": "Help center",
-        "subtitle": "Answers to common questions about KeshbekMarket.",
-        "search": "Search questions...",
-        "search_label": "Search questions",
-        "empty": "No matching questions. Try another search term.",
-        "contact_title": "Still need help?",
-        "contact_text": "Get in touch with our support team.",
-        "contact_button": "Contact us",
-        "categories": [
-            {
-                "slug": "buyurtmalar",
-                "title": "Orders and delivery",
-                "items": [
-                    {"slug": "buyurtma-berish", "question": "How do I place an order?", "answer": "Add an item to your cart, enter delivery details, and confirm the order with payment."},
-                ],
-            },
-        ],
-    },
-}
-
 
 def _audience_mode(request) -> str:
     return "partner" if getattr(request, "site_role", "public") == "partner" else "customer"
@@ -112,7 +46,7 @@ def _voted_item_ids(request) -> dict[int, bool]:
 
 
 def faq_home(request, language: str = "uz"):
-    """Asosiy Yordam markazi sahifasi — real bazadagi e'lon qilingan savollar."""
+    """Asosiy Yordam markazi sahifasi — faqat real bazadagi e'lon qilingan savollar."""
     if language not in ("uz", "ru", "en"):
         raise Http404
 
@@ -323,16 +257,3 @@ def faq_feedback(request, item_id: int):
     if request.headers.get("Accept", "").startswith("application/json"):
         return JsonResponse({"ok": True, "already_voted": already_voted})
     return redirect("faq:detail", category_slug=item.category.slug, item_slug=item.slug)
-
-
-def faq_demo(request, language):
-    """Eski /uz/faq, /ru/faq, /en/faq manzillari bilan moslik."""
-    if language not in DEMO_CONTENT:
-        raise Http404
-    if language in ("uz", "ru") and public_faq_queryset(_audience_mode(request)).exists():
-        return faq_home(request, language=language)
-    return render(
-        request,
-        "faq/demo.html",
-        {"language": language, "languages": LANGUAGES, **DEMO_CONTENT[language]},
-    )
