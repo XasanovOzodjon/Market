@@ -252,6 +252,7 @@ def faq_feedback(request, item_id: int):
                 "user_vote": existing.is_helpful if existing else is_helpful,
                 "just_voted": not already_voted,
                 "already_voted": already_voted,
+                "comment_saved": bool(comment),
             },
         )
     if request.headers.get("Accept", "").startswith("application/json"):
