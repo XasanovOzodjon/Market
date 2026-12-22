@@ -45,6 +45,10 @@ def test_auth_page_is_standalone_with_animated_promo_showcase(client, auth_data)
     assert "promo-slide" in body
     # Asosiy maqsad va Xavfsizlik tooltipi
     assert "100% ni Keshbek" in body
+    assert "Keng tanlov" in body
+    assert "Keshbek bonus" in body
+    assert "Tez yetkazish" in body
+    assert "Oson qaytarish" in body
     assert "Butun O'zbekiston bo'ylab" in body
     assert "Xavfsizlik" in body
     assert "Himoyalangan ulanish" in body
