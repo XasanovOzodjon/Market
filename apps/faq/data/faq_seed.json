@@ -1,0 +1,443 @@
+[
+  {
+    "slug": "royxatdan-otish",
+    "title_uz": "Ro'yxatdan o'tish",
+    "audience": "customer",
+    "items": [
+      {
+        "slug": "royxatdan-otish-uchun-nima-kerak",
+        "question_uz": "Ro'yxatdan o'tish uchun nima kerak?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Telefon raqamingiz kifoya. Saytga kirib «Kirish» tugmasini bosing, raqamingizni kiriting va SMS orqali kelgan kodni yozing. Ro'yxatdan o'tishda Maxfiylik siyosati va Ommaviy ofertaga rozilik belgisini qo'yishingiz kerak bo'ladi."
+      },
+      {
+        "slug": "sms-kod-kelmasa-nima-qilish-kerak",
+        "question_uz": "SMS kod kelmasa nima qilish kerak?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Raqamni to'g'ri kiritganingizni tekshiring va bir daqiqa kuting. Kod kelmasa, qayta so'rang. Hali ham kelmasa, `{{support_telegram}}` ga yozing."
+      },
+      {
+        "slug": "profil-malumotlarini-qanday-ozgartiraman",
+        "question_uz": "Profil ma'lumotlarini qanday o'zgartiraman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Shaxsiy kabinetga kiring va «Sozlamalar» bo'limida ism, manzil va boshqa ma'lumotlarni tahrirlang. Telefon raqamini o'zgartirish uchun qo'llab-quvvatlash xizmatiga murojaat qiling."
+      },
+      {
+        "slug": "rozilik-tarixim-qayerda-korinadi",
+        "question_uz": "Rozilik tarixim qayerda ko'rinadi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Kabinetdagi «Mening rozilik tarixim» bo'limida qaysi hujjatning qaysi versiyasiga qachon rozilik berganingiz ko'rinadi. U yerdan rozilikni qaytarib olish yoki ma'lumotni o'chirishni so'rash mumkin."
+      }
+    ]
+  },
+  {
+    "slug": "buyurtma-berish",
+    "title_uz": "Buyurtma berish",
+    "audience": "customer",
+    "items": [
+      {
+        "slug": "qanday-buyurtma-beraman",
+        "question_uz": "Qanday buyurtma beraman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Tovarni savatga qo'shing, savatga o'ting va «Rasmiylashtirish» tugmasini bosing. Yetkazib berish viloyati, manzil va qabul qiluvchi ma'lumotlarini kiriting, pochta narxini ko'ring va to'lang."
+      },
+      {
+        "slug": "mening-viloyatimga-yetkaziladimi",
+        "question_uz": "Mening viloyatimga yetkaziladimi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Har bir do'kon yetkazib berish hududini belgilaydi: faqat ayrim viloyatlarga yoki butun O'zbekistonga. Bosh sahifada viloyatingizni tanlang, siz uchun mavjud do'kon va tovarlar ko'rinadi."
+      },
+      {
+        "slug": "buyurtmani-qanday-bekor-qilaman",
+        "question_uz": "Buyurtmani qanday bekor qilaman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "«Mening buyurtmalarim» bo'limida buyurtmani tanlab, bekor qilish tugmasini bosing. Buyurtma yuborilgan bo'lsa, bekor qilib bo'lmaydi, lekin tovarni qaytarish qoidalari amal qiladi. To'langan bo'lsa, pul qaytariladi."
+      },
+      {
+        "slug": "buyurtmaga-tovar-qoshib-yoki-olib-tashlab-boladimi",
+        "question_uz": "Buyurtmaga tovar qo'shib yoki olib tashlab bo'ladimi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "To'langan buyurtmani o'zgartirib bo'lmaydi. Qo'shimcha tovar kerak bo'lsa, alohida buyurtma bering."
+      }
+    ]
+  },
+  {
+    "slug": "tolov",
+    "title_uz": "To'lov",
+    "audience": "customer",
+    "items": [
+      {
+        "slug": "qanday-tolov-usullari-bor",
+        "question_uz": "Qanday to'lov usullari bor?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "[Click, Payme, Uzum] orqali onlayn to'lov. Boshqa usullar qo'shilsa, shu yerda ko'rsatiladi."
+      },
+      {
+        "slug": "tolov-otdi-lekin-buyurtma-holati-ozgarmadi-nima-qilaman",
+        "question_uz": "To'lov o'tdi, lekin buyurtma holati o'zgarmadi. Nima qilaman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Holat bir necha daqiqada yangilanadi. Yangilanmasa, to'lov cheki va buyurtma raqami bilan `{{support_telegram}}` ga yozing."
+      },
+      {
+        "slug": "kartamdan-pul-yechildi-buyurtma-bekor-boldi-pul-qachon-qaytadi",
+        "question_uz": "Kartamdan pul yechildi, buyurtma bekor bo'ldi. Pul qachon qaytadi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Pul to'lov qilingan kartaga qaytariladi. Muddat [___ ish kuni], bankka bog'liq. Kechiksa, buyurtma raqami bilan murojaat qiling."
+      }
+    ]
+  },
+  {
+    "slug": "yetkazib-berish",
+    "title_uz": "Yetkazib berish",
+    "audience": "customer",
+    "items": [
+      {
+        "slug": "tovar-qanday-yetkaziladi",
+        "question_uz": "Tovar qanday yetkaziladi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "[BTS Pochta] orqali Sizning manzilingizga yoki topshirish punktiga yuboriladi. Buyurtma yuborilgach, kabinetda treking raqami ko'rinadi."
+      },
+      {
+        "slug": "yetkazib-berish-qancha-turadi",
+        "question_uz": "Yetkazib berish qancha turadi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Pochta haqi tovar narxidan **alohida** hisoblanadi va buyurtma rasmiylashtirishda ko'rsatiladi. U viloyat va tovar og'irligiga bog'liq."
+      },
+      {
+        "slug": "yetkazib-berish-qancha-vaqt-oladi",
+        "question_uz": "Yetkazib berish qancha vaqt oladi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Odatda [___] kun, viloyatga qarab. Aniq muddat buyurtma rasmiylashtirishda ko'rsatiladi. Muddat pochta xizmatiga bog'liq va kafolatlanmaydi."
+      },
+      {
+        "slug": "buyurtmamni-qanday-kuzataman",
+        "question_uz": "Buyurtmamni qanday kuzataman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "«Mening buyurtmalarim» bo'limida buyurtma holati va treking raqami ko'rinadi. Treking raqami bilan BTS saytida ham kuzatish mumkin."
+      },
+      {
+        "slug": "yetkazib-berish-manzili-yoki-telefonini-qanday-ozgartiraman",
+        "question_uz": "Yetkazib berish manzili yoki telefonini qanday o'zgartiraman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Buyurtma yuborilgunga qadar `{{support_telegram}}` ga buyurtma raqami bilan yozing. Yuborilgandan keyin o'zgartirish pochta xizmatiga bog'liq."
+      }
+    ]
+  },
+  {
+    "slug": "buyurtmani-qabul-qilish",
+    "title_uz": "Buyurtmani qabul qilish",
+    "audience": "customer",
+    "items": [
+      {
+        "slug": "buyurtmani-qanday-qabul-qilaman",
+        "question_uz": "Buyurtmani qanday qabul qilaman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Tovarni olishda qadoqni tekshiring. Zarar yoki nomuvofiqlik bo'lsa, topshirish punktida shu zahoti xodimga ayting va ariza yozdiring, keyin bizga murojaat qiling."
+      },
+      {
+        "slug": "tovarni-olishga-ulgurmasam-nima-boladi",
+        "question_uz": "Tovarni olishga ulgurmasam nima bo'ladi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Buyurtma punktda [___] kun saqlanadi. Muddatdan keyin tovar qaytarib yuborilishi mumkin. Muddat uzaytirilishi kerak bo'lsa, oldindan `{{support_telegram}}` ga yozing."
+      }
+    ]
+  },
+  {
+    "slug": "tovar-va-pulni-qaytarish",
+    "title_uz": "Tovar va pulni qaytarish",
+    "audience": "customer",
+    "items": [
+      {
+        "slug": "tovar-mos-kelmadi-uni-qaytarish-mumkinmi",
+        "question_uz": "Tovar mos kelmadi. Uni qaytarish mumkinmi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Ha. Sifatli tovarni olganingizdan keyin **{{return_days}} kun** ichida qaytarishingiz mumkin. Shart: tovar ishlatilmagan, ko'rinishi, yorliqlari va qadog'i saqlangan, xarid tasdig'i bor. Qaytarish uchun kabinetdagi «Qaytarish» bo'limida ariza qoldiring."
+      },
+      {
+        "slug": "tovar-nuqsonli-chiqdi-nima-qilaman",
+        "question_uz": "Tovar nuqsonli chiqdi. Nima qilaman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Nuqsonli tovarni qonunda belgilangan muddat ichida qaytarishingiz yoki almashtirishingiz mumkin. Buyurtma raqami va nuqson rasmi bilan murojaat qiling. Nuqsonli tovarda qaytarish xarajatini biz qoplaymiz."
+      },
+      {
+        "slug": "qanday-tovarlar-qaytarilmaydi",
+        "question_uz": "Qanday tovarlar qaytarilmaydi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Qonunda belgilangan ro'yxatga kiruvchi sifatli tovarlar qaytarilmaydi va almashtirilmaydi: [atir-upa va kosmetika va boshqalar; yurist ro'yxatni tasdiqlagandan keyin to'ldiring]. Bunday tovar kartochkasida «sifatli bo'lsa qaytarilmaydi» deb yozilgan bo'ladi. Nuqsonli bo'lsa, qaytarish mumkin."
+      },
+      {
+        "slug": "sifat-etirozi-nima",
+        "question_uz": "Sifat e'tirozi nima?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Sifat e'tirozi, tovarda boshidan bo'lgan nuqson. Masalan, yangi quloqchin ishlamasa, bu nuqson. Foydalanish davomida tushirib sindirilgan bo'lsa, bu nuqson emas va bunday tovar qaytarilmaydi."
+      },
+      {
+        "slug": "qaytarishda-pochta-haqi-kim-tolaydi",
+        "question_uz": "Qaytarishda pochta haqi kim to'laydi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Sifatli tovarni qaytarishda pochta xarajatini xaridor to'laydi. Nuqsonli tovarda xarajatni biz qoplaymiz."
+      },
+      {
+        "slug": "tovar-qaytarilsa-pulim-qachon-qaytadi",
+        "question_uz": "Tovar qaytarilsa pulim qachon qaytadi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Qaytarish tasdiqlangach, pul to'lov qilgan usulingizga qaytariladi, taxminan [___ ish kuni] ichida. Bankka qarab hisobingizga kechroq tushishi mumkin."
+      },
+      {
+        "slug": "qaytarsam-keshbek-nima-boladi",
+        "question_uz": "Qaytarsam keshbek nima bo'ladi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Tovar qaytarilsa, shu buyurtmadan hisoblangan keshbek va partnyor mukofoti bekor qilinadi. Agar siz shu buyurtmada keshbek ishlatgan bo'lsangiz, ishlatilgan summa balansingizga qaytariladi."
+      }
+    ]
+  },
+  {
+    "slug": "keshbek",
+    "title_uz": "Keshbek",
+    "audience": "customer",
+    "items": [
+      {
+        "slug": "keshbek-nima",
+        "question_uz": "Keshbek nima?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Keshbek, do'stingiz bizdan tovar sotib olsa, balansingizga tushadigan bonus. Bu naqd pul emas, uni faqat saytimizdagi xaridda ishlatasiz."
+      },
+      {
+        "slug": "keshbek-qanday-ishlaydi",
+        "question_uz": "Keshbek qanday ishlaydi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Referal havolangiz orqali do'stingiz ro'yxatdan o'tib, «keshbek paketi» deb belgilangan tovarni sotib olsa va to'lovni amalga oshirsa, sizga tovar narxining **{{cashback_percent}}%** miqdorida keshbek hisoblanadi. 10 ta do'st shu paketni olsa, paket narxigacha (100% gacha) keshbek yig'ishingiz mumkin."
+      },
+      {
+        "slug": "keshbek-qaysi-tovarlarga-beriladi",
+        "question_uz": "Keshbek qaysi tovarlarga beriladi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Faqat «keshbek paketi» belgisi bor tovarlarga. Belgi tovar kartochkasida ko'rinadi."
+      },
+      {
+        "slug": "keshbek-qachon-tushadi",
+        "question_uz": "Keshbek qachon tushadi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Do'stingiz to'lovni amalga oshirgandan keyin keshbek «kutilmoqda» holatida ko'rinadi. Qaytarish muddati (**{{cashback_hold_days}} kun**) o'tgach, tovar qaytarilmagan bo'lsa, balansingizda ishlatish mumkin bo'ladi."
+      },
+      {
+        "slug": "keshbekni-qanday-ishlataman",
+        "question_uz": "Keshbekni qanday ishlataman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Buyurtma rasmiylashtirishda «Keshbek ishlatish» ni tanlang. Keshbek bilan tovar narxining 100% gacha to'lash mumkin (tegishli keshbek paketi narxigacha). Pochta haqi keshbek bilan to'lanmaydi."
+      },
+      {
+        "slug": "keshbekni-naqd-pulga-yechib-olsam-boladimi",
+        "question_uz": "Keshbekni naqd pulga yechib olsam bo'ladimi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Yo'q. Keshbek faqat saytdagi xaridda ishlatiladi va boshqa odamga berilmaydi."
+      },
+      {
+        "slug": "keshbek-qancha-vaqt-amal-qiladi",
+        "question_uz": "Keshbek qancha vaqt amal qiladi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Hisoblangan kundan boshlab **{{cashback_expire_months}} oy**. Muddat o'tgach, ishlatilmagan qism bekor bo'ladi."
+      },
+      {
+        "slug": "dostim-qaytarsa-keshbegim-nima-boladi",
+        "question_uz": "Do'stim qaytarsa, keshbegim nima bo'ladi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Do'stingiz tovarni qaytarsa yoki buyurtma bekor bo'lsa, shu buyurtmadan hisoblangan keshbek bekor qilinadi. Agar u allaqachon ishlatilgan bo'lsa, summa keyingi buyurtmalaringizdan ushlab qolinishi mumkin."
+      },
+      {
+        "slug": "dostim-buyurtma-bergan-keshbek-kelmadi-nega",
+        "question_uz": "Do'stim buyurtma bergan, keshbek kelmadi. Nega?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Ehtimol, buyurtma hali to'lanmagan yoki qaytarish muddati o'tmagan, yoki do'stingiz boshqa tovar sotib olgan (keshbek paketi emas). Referal havolangiz orqali ro'yxatdan o'tganini tekshiring. Muammo hal bo'lmasa, `{{support_telegram}}` ga yozing."
+      },
+      {
+        "slug": "referal-havolamni-qayerdan-olaman",
+        "question_uz": "Referal havolamni qayerdan olaman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Kabinetdagi «Keshbek» bo'limida shaxsiy havola va kodingiz ko'rinadi."
+      }
+    ]
+  },
+  {
+    "slug": "partnyorlik-dasturi",
+    "title_uz": "Partnyorlik dasturi",
+    "audience": "both",
+    "items": [
+      {
+        "slug": "partnyorlik-dasturi-nima",
+        "question_uz": "Partnyorlik dasturi nima?",
+        "audience": "both",
+        "status": "draft",
+        "answer_uz": "Bu alohida dastur: sizning havolangiz orqali ro'yxatdan o'tgan odam keyinchalik nima sotib olishidan qat'i nazar, sizga uning xaridlaridan **{{partner_percent}}%** to'lanadi. Dasturda ishtirok etish uchun ariza beriladi."
+      },
+      {
+        "slug": "partnyor-bolish-uchun-nima-qilaman",
+        "question_uz": "Partnyor bo'lish uchun nima qilaman?",
+        "audience": "both",
+        "status": "draft",
+        "answer_uz": "`partner.keshbekmarket.uz` saytida ro'yxatdan o'ting va ariza qoldiring. Arizani ko'rib chiqamiz va natijani xabar qilamiz. Tasdiqlansa, shaxsiy havolangiz beriladi."
+      },
+      {
+        "slug": "partnyor-foizi-qaysi-summadan-hisoblanadi",
+        "question_uz": "Partnyor foizi qaysi summadan hisoblanadi?",
+        "audience": "both",
+        "status": "draft",
+        "answer_uz": "Faqat tovar narxidan. Pochta haqidan foiz hisoblanmaydi."
+      },
+      {
+        "slug": "mukofot-qachon-tolanadi",
+        "question_uz": "Mukofot qachon to'lanadi?",
+        "audience": "both",
+        "status": "draft",
+        "answer_uz": "Ulangan odam to'lovni amalga oshirgach mukofot «kutilmoqda» holatida turadi. Qaytarish muddati o'tgach to'lashga tayyor bo'ladi. To'lov [oyiga bir marta, har oyning ___-sanasigacha] siz ko'rsatgan kartaga amalga oshiriladi."
+      },
+      {
+        "slug": "ulangan-mijozning-malumotlarini-koraman",
+        "question_uz": "Ulangan mijozning ma'lumotlarini ko'raman?",
+        "audience": "both",
+        "status": "draft",
+        "answer_uz": "Yo'q. Maxfiylik uchun mijozning telefoni, manzili va to'liq ismi ko'rsatilmaydi. Siz anonim identifikator, buyurtma sanasi, summa va o'z mukofotingizni ko'rasiz."
+      },
+      {
+        "slug": "mijoz-qaytarsa-mukofotim-bekor-boladimi",
+        "question_uz": "Mijoz qaytarsa, mukofotim bekor bo'ladimi?",
+        "audience": "both",
+        "status": "draft",
+        "answer_uz": "Ha. Tovar qaytarilsa, shu buyurtmadan hisoblangan partnyor mukofoti bekor qilinadi."
+      }
+    ]
+  },
+  {
+    "slug": "mahsulotlar",
+    "title_uz": "Mahsulotlar",
+    "audience": "customer",
+    "items": [
+      {
+        "slug": "tovar-haqida-qoshimcha-malumotni-qayerdan-olaman",
+        "question_uz": "Tovar haqida qo'shimcha ma'lumotni qayerdan olaman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Tovar kartochkasidagi tavsifda xususiyatlari va foydalanish qoidalari yoziladi. Savolingiz qolsa, `{{support_telegram}}` ga yozing."
+      },
+      {
+        "slug": "tovar-sifatiga-kafolat-bormi",
+        "question_uz": "Tovar sifatiga kafolat bormi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Kafolat muddati tovar kartochkasida ko'rsatilgan. Ko'rsatilmagan bo'lsa, qonunda belgilangan muddatlar amal qiladi."
+      },
+      {
+        "slug": "tovar-omborda-tugab-qolsa-nima-boladi",
+        "question_uz": "Tovar omborda tugab qolsa nima bo'ladi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Buyurtma berilganda qoldiq yetishmasa, buyurtma bekor qilinadi va to'langan pul to'liq qaytariladi."
+      },
+      {
+        "slug": "xitoydan-kelgan-tovarlar-sifatiga-ishonsa-boladimi",
+        "question_uz": "Xitoydan kelgan tovarlar sifatiga ishonsa bo'ladimi?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Biz tovarni yuborishdan oldin tekshiramiz. Nuqson aniqlansa, tovarni almashtiramiz yoki pulni qaytaramiz. [Sifat nazorati tartibini bu yerda qisqacha yozing.]"
+      }
+    ]
+  },
+  {
+    "slug": "sharhlar",
+    "title_uz": "Sharhlar",
+    "audience": "customer",
+    "items": [
+      {
+        "slug": "qanday-sharh-qoldiraman",
+        "question_uz": "Qanday sharh qoldiraman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Kabinetdagi «Mening buyurtmalarim» bo'limida kerakli tovarni tanlab, «Sharh qoldirish» tugmasini bosing, baho bering va matn yozing."
+      },
+      {
+        "slug": "nega-sharhim-korinmayapti",
+        "question_uz": "Nega sharhim ko'rinmayapti?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Sharhlar avval ko'rib chiqiladi. Haqorat, reklama yoki tovarga aloqasiz matn nashr etilmaydi. Buyurtma bilan bog'liq muammolar uchun `{{support_telegram}}` ga yozing."
+      }
+    ]
+  },
+  {
+    "slug": "xavfsizlik-va-firibgarlar",
+    "title_uz": "Xavfsizlik va firibgarlar",
+    "audience": "customer",
+    "items": [
+      {
+        "slug": "firibgarlardan-qanday-ehtiyot-bolaman",
+        "question_uz": "Firibgarlardan qanday ehtiyot bo'laman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Biz sizdan hech qachon kartaga pul o'tkazishni yoki karta kodini (CVV, SMS kod) so'ramaymiz. To'lov faqat rasmiy saytimiz `keshbekmarket.uz` da amalga oshiriladi. Keshbek yoki partnyorlik evaziga oldindan pul so'rasa, bu firibgarlik."
+      },
+      {
+        "slug": "rasmiy-sahifalaringiz-qaysilar",
+        "question_uz": "Rasmiy sahifalaringiz qaysilar?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Rasmiy sayt: `keshbekmarket.uz`. Rasmiy Telegram va Instagram: [___]. Boshqa nomdagi sahifalar bizniki emas."
+      },
+      {
+        "slug": "aldangan-bolsam-nima-qilaman",
+        "question_uz": "Aldangan bo'lsam nima qilaman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Skrinshot va havolalarni saqlang, kartangiz ma'lumotini kiritgan bo'lsangiz bankka murojaat qilib kartani bloklang, huquqni muhofaza qilish organlariga murojaat qiling va bizga ham xabar bering."
+      }
+    ]
+  },
+  {
+    "slug": "aloqa",
+    "title_uz": "Aloqa",
+    "audience": "customer",
+    "items": [
+      {
+        "slug": "qollab-quvvatlash-bilan-qanday-boglanaman",
+        "question_uz": "Qo'llab-quvvatlash bilan qanday bog'lanaman?",
+        "audience": "customer",
+        "status": "draft",
+        "answer_uz": "Telegram: `{{support_telegram}}`. Telefon: `{{support_phone}}`. Ish vaqti: `{{support_hours}}`. Murojaatda buyurtma raqamingizni yozing.\n\n---"
+      }
+    ]
+  }
+]

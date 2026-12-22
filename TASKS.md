@@ -66,7 +66,17 @@ Ish tartibi: **0-bosqich (ASOS)** ketma-ket `Agent-Core` tomonidan bajariladi. U
 | T-062 | Real SMS provayder (Eskiz.uz / Playmobile) integratsiyasi | Agent-Core | blocked | Ochiq savol #4 | Test rejimda SMS yuborish va rate limit o'tgan |
 | T-063 | Rasmiy merchant protokollari (Click Prepare/Complete, Payme JSON-RPC, Uzum) | Agent-Core | blocked | Ochiq savol #5 | Sandbox webhook testlari o'tgan |
 
-## 5-yo'nalish: Tekshiruv va QA (Agent-Review)
+## 5-yo'nalish: Yordam markazi / FAQ (Agent-FAQ)
+
+| ID | Vazifa | Agent (egasi) | Holat | Bog'liqlik | "Tayyor" mezoni |
+|---|---|---|---|---|---|
+| T-080 | FAQ modellari, sozlama o'zgaruvchilari servisi, versiyalar, xavfsiz seed buyrug'i | Agent-FAQ | review | — | Modellar, seed va unit testlar tayyor; app ulanishi bo'yicha so'rov Core'ga berilgan |
+| T-081 | Ochiq FAQ sahifalari: auditoriya, qidiruv, feedback, SEO, cache va til | Agent-FAQ | todo | T-080 | Public va partner sahifalari testlari o'tgan |
+| T-082 | Admin FAQ bo'limlari va savol-javob CRUD, Markdown preview, nashr/arxiv, ruxsat/audit | Agent-FAQ | todo | T-080, T-012 | `faq.publish` va kontent menejer oqimi testlari o'tgan |
+| T-083 | Versiyalar diff/rollback, ommaviy amallar, import/eksport, statistika va hisobotlar | Agent-FAQ | todo | T-082 | Xavfsiz boshqaruv va statistik testlar o'tgan |
+| T-084 | Seed FAQ matnlarini tekshirish, yordam komponentlari va sayt integratsiyasi | Agent-FAQ | todo | T-081, T-082, T-060 | Seed qoralama, help link va regressiya testlari o'tgan |
+
+## 6-yo'nalish: Tekshiruv va QA (Agent-Review)
 
 | ID | Vazifa | Agent (egasi) | Holat | Bog'liqlik | "Tayyor" mezoni |
 |---|---|---|---|---|---|
@@ -75,6 +85,7 @@ Ish tartibi: **0-bosqich (ASOS)** ketma-ket `Agent-Core` tomonidan bajariladi. U
 | T-072 | `apps/backoffice` (`T-030`–`T-042`) tekshiruvi: RBAC, audit, narx formulasi, eksport | Agent-Review | todo | T-042 | Review izohi yozildi |
 | T-073 | `apps/partners_portal` (`T-050`–`T-052`) tekshiruvi: PII sizmasligi (telefon/manzil/ism), rozilik | Agent-Review | todo | T-052 | Review izohi yozildi |
 | T-074 | Yakuniy release review (barcha testlar, xavfsizlik, `DEBUG=False`, backup rejasi) | Agent-Review | todo | T-061, T-071, T-072, T-073 | Release tayyorlik xulosasi yozildi |
+| T-075 | Yordam markazi tekshiruvi: Markdown XSS, auditoriya, RBAC, PII va qidiruv | Agent-Review | todo | T-084 | FAQ xavfsizlik review izohi yozildi |
 
 ---
 
@@ -84,6 +95,8 @@ Agentlar boshqa agent egallagan fayllarda (ayniqsa `config/`, `models.py`, migra
 | Sana | So'ragan agent | Kimga | Vazifa ID | Kerakli o'zgarish | Holat |
 |---|---|---|---|---|---|
 | 2026-12-22 | — | Agent-Core | — | *(Yangi so'rovlar shu yerga qo'shiladi)* | — |
+| 2026-12-22 | Agent-FAQ | Agent-Core | T-080 | `apps.faq` ni `INSTALLED_APPS` ga ulash (FAQ modellarini migratsiya/test qilish uchun). T-081 bosqichida `urls_public.py` va `urls_partner.py` ga FAQ route, T-082 da admin route ulanishi so'raladi. | Ochiq |
+| 2026-12-22 | Agent-FAQ | Agent-Core | T-080 | `SiteSettings` ga FAQ qiymatlari uchun `faq_return_days`, `faq_cashback_percent`, `faq_cashback_hold_days`, `faq_cashback_expire_months`, `faq_partner_percent`, `support_telegram`, `support_phone`, `support_hours`, `company_name`, `site_name` maydonlarini qo'shish. | Ochiq |
 
 ## Ochiq savollar
 Inson yoki yurist tasdiqlashi kerak bo'lgan savollar (taxmin qilinmaydi):
