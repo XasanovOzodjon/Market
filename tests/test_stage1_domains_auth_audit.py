@@ -95,7 +95,7 @@ def test_admin_2fa_setup_is_cli_only_and_verify_flow_with_8h_session(client, sta
     from io import StringIO
     from django.core.management.base import OutputWrapper
     from django.core.management.color import no_style
-    from apps.backoffice.management.commands.setup_admin_2fa import interactive_bind_2fa
+    from apps.backoffice.management.commands.createsuperuser import interactive_bind_2fa
     from apps.backoffice.totp import get_totp_code
 
     staff = stage1_users["superadmin"]
@@ -110,7 +110,7 @@ def test_admin_2fa_setup_is_cli_only_and_verify_flow_with_8h_session(client, sta
         HTTP_HOST=ADMIN_HOST,
     )
     assert blocked.status_code == 403
-    assert "setup_admin_2fa" in blocked.content.decode("utf-8")
+    assert "createsuperuser" in blocked.content.decode("utf-8")
     assert client.get("/", HTTP_HOST=ADMIN_HOST).status_code == 302
 
     # 3. Terminal (createsuperuser / setup_admin_2fa) orqali doimiy bitta kalit ulash

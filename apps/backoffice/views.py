@@ -113,8 +113,7 @@ def admin_login(request):
             )
             messages.error(
                 request,
-                "Bu admin akkauntga 2FA hali ulanmagan. Server terminalida "
-                "`python manage.py setup_admin_2fa <telefon>` buyrug'ini bajaring.",
+                "Bu admin akkauntga 2FA ulanmagan. Superuser yaratishda (`python manage.py createsuperuser`) terminalda ulang.",
             )
             return render(request, "backoffice/login.html", {"phone": phone}, status=403)
 
@@ -134,7 +133,7 @@ def admin_2fa_verify(request):
     if not profile.totp_enabled or not profile.totp_secret:
         messages.error(
             request,
-            "2FA hali terminal orqali ulanmagan. `python manage.py setup_admin_2fa <telefon>` buyrug'ini bajaring.",
+            "2FA ulanmagan. Superuser yaratishda (`python manage.py createsuperuser`) terminalda ulang.",
         )
         return redirect("backoffice:login")
 
