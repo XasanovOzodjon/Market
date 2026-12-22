@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.humanize",
     "rest_framework",
+    "apps.core",
     "apps.accounts",
     "apps.shops",
     "apps.catalog",
@@ -31,20 +32,23 @@ INSTALLED_APPS = [
     "apps.cashback",
     "apps.partners",
     "apps.dashboard",
+    "apps.backoffice",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.core.middleware.DomainRoutingMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "apps.core.middleware.SiteIsolationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "apps.accounts.middleware.ReferralCaptureMiddleware",
 ]
 
-ROOT_URLCONF = "config.urls"
+ROOT_URLCONF = "config.urls_public"
 
 TEMPLATES = [
     {
@@ -59,6 +63,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "apps.shops.context_processors.region_context",
                 "apps.orders.context_processors.cart_context",
+                "apps.core.context_processors.site_settings_context",
             ],
         },
     },
@@ -75,6 +80,56 @@ DATABASES = {
 }
 
 AUTH_USER_MODEL = "accounts.User"
+
+AUTHENTICATION_BACKENDS = [
+    "apps.accounts.backends.CustomerAuthBackend",
+    "apps.accounts.backends.StaffAuthBackend",
+]
+
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.Argon2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
+]
+
+# Domenlar va sessiya ajratish (host-only cookies!)
+SESSION_COOKIE_DOMAIN = None
+CSRF_COOKIE_DOMAIN = None
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = False  # JS fetch/HTMX X-CSRFToken uchun
+
+PUBLIC_HOSTS = env.list(
+    "PUBLIC_HOSTS",
+    default=["keshbekmarket.uz", "www.keshbekmarket.uz", "keshbekmarket.local", "localhost", "127.0.0.1", "testserver"],
+)
+ADMIN_HOSTS = env.list(
+    "ADMIN_HOSTS",
+    default=["adm.keshbekmarket.uz", "adm.keshbekmarket.local"],
+)
+PARTNER_HOSTS = env.list(
+    "PARTNER_HOSTS",
+    default=["partner.keshbekmarket.uz", "partner.keshbekmarket.local"],
+)
+CSRF_TRUSTED_ORIGINS = env.list(
+    "CSRF_TRUSTED_ORIGINS",
+    default=[
+        "https://keshbekmarket.uz",
+        "https://www.keshbekmarket.uz",
+        "https://adm.keshbekmarket.uz",
+        "https://partner.keshbekmarket.uz",
+        "http://keshbekmarket.local:8000",
+        "http://adm.keshbekmarket.local:8000",
+        "http://partner.keshbekmarket.local:8000",
+    ],
+)
+
+# Admin panel xavfsizligi
+ENABLE_DJANGO_ADMIN = env.bool("ENABLE_DJANGO_ADMIN", default=False)
+ADMIN_REQUIRE_2FA = env.bool("ADMIN_REQUIRE_2FA", default=True)
+ADMIN_ALLOWED_IPS = env.list("ADMIN_ALLOWED_IPS", default=[])
+ADMIN_LOGIN_MAX_ATTEMPTS = env.int("ADMIN_LOGIN_MAX_ATTEMPTS", default=5)
+ADMIN_LOGIN_WINDOW_MINUTES = env.int("ADMIN_LOGIN_WINDOW_MINUTES", default=15)
+ADMIN_SESSION_MAX_AGE = env.int("ADMIN_SESSION_MAX_AGE", default=8 * 3600)
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},

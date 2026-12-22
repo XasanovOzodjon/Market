@@ -1,0 +1,61 @@
+{% extends "backoffice/base.html" %}
+{% block title %}Audit jurnali — KeshbekAdmin{% endblock %}
+{% block page_title %}Audit jurnali (o'zgartirib bo'lmaydi){% endblock %}
+{% block content %}
+<div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+  <form method="get" class="flex flex-wrap gap-2">
+    <input type="text" name="q" value="{{ q }}" placeholder="Telefon, IP yoki obyekt..."
+      class="flex-1 min-w-[200px] rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
+    <select name="action" class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+      <option value="">Barcha amallar</option>
+      {% for a in actions %}
+        <option value="{{ a }}" {% if selected_action == a %}selected{% endif %}>{{ a }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold">Filtr</button>
+  </form>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm text-left">
+      <thead class="text-xs text-slate-500 border-b border-slate-100">
+        <tr>
+          <th class="py-2">Vaqt</th>
+          <th class="py-2">Bajaruvchi</th>
+          <th class="py-2">Amal</th>
+          <th class="py-2">Obyekt</th>
+          <th class="py-2">O'zgarishlar</th>
+          <th class="py-2">IP</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for log in page_obj %}
+          <tr>
+            <td class="py-2 text-xs text-slate-500 whitespace-nowrap">{{ log.created_at|date:"d.m.Y H:i:s" }}</td>
+            <td class="py-2 font-medium">{{ log.actor_phone|default:"-" }}</td>
+            <td class="py-2"><span class="px-2 py-0.5 rounded bg-slate-100 text-xs font-mono">{{ log.action }}</span></td>
+            <td class="py-2 text-xs">{{ log.object_type }} {{ log.object_id }} {{ log.object_repr }}</td>
+            <td class="py-2 text-xs font-mono text-slate-500 max-w-xs truncate">{{ log.changes }}</td>
+            <td class="py-2 text-xs font-mono text-slate-500">{{ log.ip|default:"-" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="py-6 text-center text-slate-400">Yozuv topilmadi.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.has_other_pages %}
+    <div class="flex items-center justify-between pt-2 text-xs text-slate-600">
+      <span>Sahifa {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      <div class="flex gap-2">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}&q={{ q }}&action={{ selected_action }}" class="px-3 py-1 rounded border border-slate-200 hover:bg-slate-50">Oldingi</a>
+        {% endif %}
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}&q={{ q }}&action={{ selected_action }}" class="px-3 py-1 rounded border border-slate-200 hover:bg-slate-50">Keyingi</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

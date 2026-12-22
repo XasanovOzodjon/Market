@@ -64,17 +64,9 @@
       </div>
 
       <div class="flex items-center gap-4 shrink-0">
-        <a href="{% url 'partners:apply' %}" class="hidden sm:inline-flex items-center gap-1 text-slate-600 hover:text-brand-600 font-medium transition">
-          <span>Partnyor bo'lish</span>
-          <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 font-bold text-[10px]">7%</span>
-        </a>
-        {% if user.is_staff %}
-          <a href="{% url 'dashboard:home' %}" class="inline-flex items-center gap-1 text-brand-600 font-bold hover:text-brand-700">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
-            Hisobotlar
-          </a>
-          <a href="/admin/" class="text-slate-700 font-semibold hover:text-brand-600">Admin</a>
-        {% endif %}
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-slate-600 font-medium">
+          Butun O'zbekiston bo'ylab xizmatlar
+        </span>
       </div>
     </div>
   </div>
@@ -199,7 +191,7 @@
           <span class="font-extrabold text-slate-900">KeshbekMarket</span>
         </div>
         <p class="text-slate-500 text-xs leading-relaxed">
-          Xitoydan sifatli tovarlarni to'g'ridan-to'g'ri arzon narxda yetkazib beruvchi platforma. BTS Pochta orqali butun O'zbekiston bo'ylab.
+          {{ site_settings.site_tagline|default:"Sifatli tovarlar va 100% keshbek" }}. Butun O'zbekiston bo'ylab tez va ishonchli yetkazib berish.
         </p>
       </div>
       <div class="space-y-1.5 text-xs text-slate-600">
@@ -209,10 +201,10 @@
         <div><a href="{% url 'orders:order_list' %}" class="hover:text-brand-600">Buyurtmalarim</a></div>
       </div>
       <div class="space-y-1.5 text-xs text-slate-600">
-        <div class="font-bold text-slate-900 mb-2">Hamkorlik va to'lovlar</div>
-        <div><a href="{% url 'partners:apply' %}" class="hover:text-brand-600">Partnyorlik dasturi (7%)</a></div>
-        <div class="text-slate-500">To'lovlar: Click &bull; Payme &bull; Uzum Bank</div>
-        <div class="text-slate-500">Yetkazib berish: BTS Pochta</div>
+        <div class="font-bold text-slate-900 mb-2">Ma'lumotlar</div>
+        <div><a href="{% url 'accounts:offer' %}" class="hover:text-brand-600">Ommaviy oferta</a></div>
+        <div><a href="{% url 'accounts:privacy' %}" class="hover:text-brand-600">Maxfiylik siyosati</a></div>
+        <div class="text-slate-500">{{ site_settings.auth_trust_items|default:"Click • Payme • Uzum Bank • BTS Pochta" }}</div>
       </div>
     </div>
   </footer>

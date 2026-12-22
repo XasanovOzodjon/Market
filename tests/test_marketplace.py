@@ -499,20 +499,37 @@ def test_otp_login_with_referral_and_partner_links(client, setup_data):
     with pytest.raises(ValidationError):
         send_otp("+998907778899")
 
-    resp = client.post(
+    # 2-bosqich: faqat SMS kod tekshiriladi, yangi foydalanuvchi hali yaratilmaydi
+    resp_verify = client.post(
         reverse("accounts:login"),
         {
             "action": "verify_otp",
             "phone": "+998907778899",
             "code": otp.code,
-            "full_name": "Yangi Mijoz",
-            "region": d["samarqand"].pk,
+        },
+    )
+    assert resp_verify.status_code == 200
+    assert not User.objects.filter(phone="+998907778899").exists()
+
+    # 3-bosqich: ism, familiya, GPS viloyat va rozilik bilan ro'yxatdan o'tish
+    resp = client.post(
+        reverse("accounts:login"),
+        {
+            "action": "complete_registration",
+            "first_name": "Yangi",
+            "last_name": "Mijoz",
+            "region_id": d["samarqand"].pk,
+            "accept_terms": "1",
         },
     )
     assert resp.status_code == 302
     new_user = User.objects.get(phone="+998907778899")
+    assert new_user.first_name == "Yangi"
+    assert new_user.last_name == "Mijoz"
+    assert new_user.region == d["samarqand"]
     assert new_user.referred_by == d["referrer"]
     assert new_user.partner == d["approved_partner"]
+    assert new_user.terms_accepted_at is not None
 
 
 @override_settings(ALLOW_SELF_REFERRAL=False)
@@ -548,8 +565,21 @@ def test_pages_smoke_check(client, setup_data):
         assert client.get(url).status_code == 200
 
     staff = User.objects.create_superuser(phone="+998909999999", password="secret")
-    client.force_login(staff)
-    assert client.get(reverse("dashboard:home")).status_code == 200
+    client.force_login(staff, backend="apps.accounts.backends.StaffAuthBackend")
+    session = client.session
+    session["_site_role"] = "admin"
+    session["admin_2fa_verified"] = True
+    session.save()
+    from apps.backoffice.models import StaffProfile
+    from apps.backoffice.totp import generate_totp_secret
+    StaffProfile.objects.update_or_create(
+        user=staff,
+        defaults={"totp_secret": generate_totp_secret(), "totp_enabled": True},
+    )
+    assert client.get(
+        reverse("dashboard:home", urlconf="config.urls_admin"),
+        HTTP_HOST="adm.keshbekmarket.local",
+    ).status_code == 200
 
 
 def test_silent_region_selection_and_online_geolocation(client, setup_data):

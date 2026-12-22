@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Boshqaruv paneli — KeshbekMarket{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen antialiased">
+  <div class="min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 text-slate-200 hidden md:flex flex-col shrink-0">
+      <div class="px-5 py-5 border-b border-slate-800">
+        <div class="font-extrabold text-lg text-white">Keshbek<span class="text-violet-400">Admin</span></div>
+        <div class="text-[11px] text-slate-400 mt-0.5">adm.keshbekmarket.uz</div>
+      </div>
+      <nav class="flex-1 p-3 space-y-1 text-sm">
+        <a href="{% url 'backoffice:home' %}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {% if request.resolver_match.url_name == 'home' %}bg-slate-800 text-white font-semibold{% endif %}">
+          Bosh sahifa
+        </a>
+        <a href="{% url 'dashboard:home' %}" class="block px-3 py-2 rounded-lg hover:bg-slate-800">
+          Hisobotlar (v1)
+        </a>
+        <a href="{% url 'backoffice:roles' %}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {% if request.resolver_match.url_name == 'roles' %}bg-slate-800 text-white font-semibold{% endif %}">
+          Xodimlar va rollar
+        </a>
+        <a href="{% url 'backoffice:audit_list' %}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {% if request.resolver_match.url_name == 'audit_list' %}bg-slate-800 text-white font-semibold{% endif %}">
+          Audit jurnali
+        </a>
+        <a href="{% url 'backoffice:settings' %}" class="block px-3 py-2 rounded-lg hover:bg-slate-800 {% if request.resolver_match.url_name == 'settings' %}bg-slate-800 text-white font-semibold{% endif %}">
+          Sayt sozlamalari
+        </a>
+      </nav>
+      <div class="p-4 border-t border-slate-800 text-xs space-y-2">
+        <div class="text-slate-300 font-semibold truncate">{{ request.user.phone }}</div>
+        {% if request.user.staff_profile.role %}
+          <div class="text-violet-300">{{ request.user.staff_profile.role.name }}</div>
+        {% endif %}
+        <form method="post" action="{% url 'backoffice:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="w-full text-left px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium">
+            Chiqish
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between">
+        <div class="font-bold text-slate-800">{% block page_title %}Boshqaruv paneli{% endblock %}</div>
+        <div class="text-xs text-slate-500">Sessiya: 8 soat &bull; 2FA himoyalangan</div>
+      </header>
+
+      {% if messages %}
+        <div class="px-6 pt-4 space-y-2">
+          {% for msg in messages %}
+            <div class="px-4 py-2.5 rounded-xl text-sm border
+              {% if msg.tags == 'error' %}bg-red-50 text-red-800 border-red-200
+              {% elif msg.tags == 'warning' %}bg-amber-50 text-amber-800 border-amber-200
+              {% elif msg.tags == 'success' %}bg-emerald-50 text-emerald-800 border-emerald-200
+              {% else %}bg-blue-50 text-blue-800 border-blue-200{% endif %}">
+              {{ msg }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <main class="flex-1 p-6">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "backoffice/base.html" %}
+{% block title %}Ruxsat yo'q — KeshbekAdmin{% endblock %}
+{% block page_title %}403 — Ruxsat berilmagan{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white rounded-2xl border border-red-200 p-8 text-center space-y-3">
+  <div class="text-4xl font-extrabold text-red-600">403</div>
+  <h2 class="text-lg font-bold text-slate-900">Bu bo'limga kirish ruxsatingiz yo'q</h2>
+  <p class="text-xs text-slate-500">Kerakli ruxsat: <code>{{ module }}.{{ action }}</code></p>
+  <a href="{% url 'backoffice:home' %}" class="inline-block mt-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold">Bosh sahifaga qaytish</a>
+</div>
+{% endblock %}

@@ -1,7 +1,7 @@
 from datetime import date, timedelta
 from decimal import Decimal
 from django.contrib import messages
-from django.contrib.admin.views.decorators import staff_member_required
+from apps.backoffice.decorators import staff_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from apps.orders.models import Order
@@ -19,7 +19,7 @@ from .stats import (
 )
 
 
-@staff_member_required
+@staff_required("dashboard", "view")
 def dashboard_home(request):
     today = timezone.localdate()
     default_from = today - timedelta(days=30)

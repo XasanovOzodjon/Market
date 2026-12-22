@@ -53,14 +53,14 @@
         <div class="text-3xl font-extrabold">{{ cashback_balance|intcomma }} so'm</div>
         <div class="text-xs font-semibold opacity-90 mt-3">Taklif havolasi va tarix &rarr;</div>
       </a>
-      <a href="{% url 'partners:cabinet' %}" class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm hover:border-brand-400 transition flex flex-col justify-between">
+      <a href="{% url 'orders:order_list' %}" class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm hover:border-brand-400 transition flex flex-col justify-between">
         <div>
-          <div class="text-xs font-semibold text-brand-600 mb-1">Partnyorlik (7%)</div>
+          <div class="text-xs font-semibold text-brand-600 mb-1">Buyurtmalarim</div>
           <div class="text-xl font-extrabold text-slate-900">
-            {% if user.partner_profile %}{{ user.partner_profile.get_status_display }}{% else %}Ariza topshirish{% endif %}
+            {{ recent_orders|length }} ta oxirgi buyurtma
           </div>
         </div>
-        <div class="text-xs font-bold text-brand-600 mt-3">Partnyor kabinetiga o'tish &rarr;</div>
+        <div class="text-xs font-bold text-brand-600 mt-3">Buyurtmalar tarixini ko'rish &rarr;</div>
       </a>
     </div>
 

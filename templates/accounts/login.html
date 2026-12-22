@@ -1,89 +1,722 @@
-{% extends "base.html" %}
-{% block title %}Kirish — KeshbekMarket{% endblock %}
-{% block content %}
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirish va ro'yxatdan o'tish — KeshbekMarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#f5f0ff',
+              100: '#ece3ff',
+              200: '#d8c7ff',
+              500: '#8b2cf5',
+              600: '#7000ff',
+              700: '#5900cc',
+              800: '#4600a3',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
 
-<div class="max-w-md mx-auto my-6 bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm">
-  <div class="text-center mb-6">
-    <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white font-extrabold flex items-center justify-center text-xl shadow-md shadow-brand-600/20">
-      K
-    </div>
-    <h1 class="text-2xl font-extrabold text-slate-900">Kirish yoki ro'yxatdan o'tish</h1>
-    <p class="text-xs text-slate-500 mt-1">Telefon raqam va SMS kod orqali xavfsiz kirish</p>
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -22px) scale(1.06); }
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes progressBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .orb-1 { animation: floatOrb 9s ease-in-out infinite; }
+    .orb-2 { animation: floatOrb 12s ease-in-out infinite reverse; }
+    .orb-3 { animation: floatOrb 15s ease-in-out infinite 1.5s; }
+    .float-slow { animation: floatCard 5.5s ease-in-out infinite; }
+    .float-slow-delay { animation: floatCard 6.5s ease-in-out infinite 1.2s; }
+
+    .promo-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .promo-slide.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .slide-dot .dot-fill {
+      width: 0%;
+    }
+    .slide-dot.is-active .dot-fill {
+      animation: progressBar 4.5s linear forwards;
+    }
+    .showcase-paused .slide-dot.is-active .dot-fill {
+      animation-play-state: paused;
+    }
+    @keyframes stepFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .step-animate { animation: stepFadeIn 0.35s ease-out both; }
+  </style>
+</head>
+<body class="bg-[#F4F5FA] text-slate-900 min-h-screen antialiased">
+
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+
+    <!-- LEFT: Desktop Animated Promotional & Product Showcase -->
+    <aside id="promo-showcase" class="hidden lg:flex lg:col-span-6 xl:col-span-7 relative overflow-hidden bg-gradient-to-br from-[#2B0663] via-[#4C0CA8] to-[#1A1347] text-white flex-col justify-between p-10 xl:p-14 select-none">
+
+      <!-- Floating ambient glow orbs -->
+      <div class="orb-1 absolute -top-24 -left-24 w-96 h-96 rounded-full bg-fuchsia-500/25 blur-3xl pointer-events-none"></div>
+      <div class="orb-2 absolute bottom-10 -right-20 w-[28rem] h-[28rem] rounded-full bg-indigo-400/25 blur-3xl pointer-events-none"></div>
+      <div class="orb-3 absolute top-1/2 left-1/3 w-72 h-72 rounded-full bg-violet-400/20 blur-3xl pointer-events-none"></div>
+
+      <!-- Subtle grid overlay -->
+      <div class="absolute inset-0 opacity-[0.06] pointer-events-none"
+        style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 44px 44px;"></div>
+
+      <!-- Top brand bar -->
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="{% if site_role == 'partner' %}{% url 'partners:cabinet' %}{% else %}{% url 'catalog:home' %}{% endif %}" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center font-extrabold text-xl shadow-lg group-hover:scale-105 transition">
+            K
+          </div>
+          <div>
+            <div class="text-xl font-extrabold tracking-tight leading-none">
+              Keshbek<span class="text-fuchsia-300">Market</span>
+            </div>
+            <div class="text-[11px] text-white/70 font-medium mt-1">
+              {{ site_settings.site_tagline|default:"Sifatli tovarlar va 100% keshbek" }}
+            </div>
+          </div>
+        </a>
+        {% if site_role != "partner" %}
+          <a href="{% url 'catalog:home' %}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-xs font-semibold transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Bosh sahifaga
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- Animated rotating slides area -->
+      <div class="relative z-10 my-auto py-8">
+        <div class="relative min-h-[380px] xl:min-h-[410px]">
+
+          <!-- Slide 1: Main Goal — 100% Cashback -->
+          <div class="promo-slide is-active flex flex-col justify-center gap-6" data-slide-index="0">
+            <div class="inline-flex self-start items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-emerald-200 text-xs font-bold backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              KeshbekMarket
+            </div>
+            <h2 class="text-4xl xl:text-5xl font-extrabold leading-[1.12] tracking-tight max-w-xl">
+              Xaridingizdan <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-300 to-fuchsia-300">100% ni Keshbek</span> sifatida oling
+            </h2>
+            <p class="text-base text-white/75 max-w-lg leading-relaxed">
+              Do'stlaringizni taklif qiling, keshbek to'plang va undan keyingi xaridlarda to'liq foydalaning.
+            </p>
+            <div class="flex flex-wrap gap-3 max-w-lg pt-1">
+              <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-5 py-3.5">
+                <div class="text-2xl font-extrabold text-emerald-300">100%</div>
+                <div class="text-[11px] text-white/75 mt-0.5">Keshbek bilan xarid</div>
+              </div>
+              <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-5 py-3.5">
+                <div class="text-2xl font-extrabold text-amber-300">Qulay</div>
+                <div class="text-[11px] text-white/75 mt-0.5">Tezkor buyurtma</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Featured Promo Products (real DB items when available) -->
+          <div class="promo-slide flex flex-col justify-center gap-6" data-slide-index="1">
+            <div class="inline-flex self-start items-center gap-2 px-3.5 py-1.5 rounded-full bg-fuchsia-400/15 border border-fuchsia-300/30 text-fuchsia-200 text-xs font-bold backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-fuchsia-300 animate-pulse"></span>
+              Ommabop keshbek paketlari
+            </div>
+            <h2 class="text-3xl xl:text-4xl font-extrabold leading-[1.15] tracking-tight max-w-xl">
+              Eng sara takliflar — <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">sifatli va arzon tovarlar</span>
+            </h2>
+
+            {% if featured_products %}
+              <div class="grid grid-cols-2 xl:grid-cols-3 gap-3.5 max-w-2xl">
+                {% for p in featured_products|slice:":3" %}
+                  <div class="{% if forloop.counter == 2 %}float-slow-delay{% else %}float-slow{% endif %} rounded-2xl bg-white/95 text-slate-900 p-3 shadow-2xl shadow-black/25 border border-white/40 flex flex-col justify-between">
+                    <div class="relative aspect-[4/3] rounded-xl bg-slate-100 overflow-hidden mb-2.5 flex items-center justify-center">
+                      {% with img=p.main_image %}
+                        {% if img %}
+                          <img src="{{ img.image.url }}" alt="{{ p.name }}" class="w-full h-full object-cover" />
+                        {% else %}
+                          <svg class="w-10 h-10 text-violet-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        {% endif %}
+                      {% endwith %}
+                      {% if p.is_cashback_package %}
+                        <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold shadow">
+                          +{{ p.cashback_percent|floatformat:0 }}% keshbek
+                        </span>
+                      {% endif %}
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-slate-900 line-clamp-2 leading-snug">{{ p.name }}</div>
+                      <div class="mt-1.5 flex items-center justify-between">
+                        <span class="text-sm font-extrabold text-brand-700">{{ p.sale_price|intcomma }} so'm</span>
+                      </div>
+                      <div class="text-[10px] text-slate-400 truncate mt-0.5">{{ p.shop.name }}</div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="grid grid-cols-3 gap-3.5 max-w-xl">
+                <div class="float-slow rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-4">
+                  <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-200 flex items-center justify-center mb-3 font-extrabold">%</div>
+                  <div class="font-bold text-sm">Smart Gadgets</div>
+                  <div class="text-xs text-white/65 mt-1">10% keshbek paketlari</div>
+                </div>
+                <div class="float-slow-delay rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-4">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-200 flex items-center justify-center mb-3 font-extrabold">&#9733;</div>
+                  <div class="font-bold text-sm">Uy-ro'zg'or</div>
+                  <div class="text-xs text-white/65 mt-1">Hamyonbop narxlar</div>
+                </div>
+                <div class="float-slow rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-4">
+                  <div class="w-9 h-9 rounded-xl bg-sky-400/20 text-sky-200 flex items-center justify-center mb-3 font-extrabold">&#10003;</div>
+                  <div class="font-bold text-sm">Aksessuarlar</div>
+                  <div class="text-xs text-white/65 mt-1">Tezkor yetkazish</div>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Slide 3: Nationwide Service -->
+          <div class="promo-slide flex flex-col justify-center gap-6" data-slide-index="2">
+            <div class="inline-flex self-start items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-400/15 border border-sky-300/30 text-sky-200 text-xs font-bold backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
+              BTS Pochta
+            </div>
+            <h2 class="text-3xl xl:text-5xl font-extrabold leading-[1.12] tracking-tight max-w-xl">
+              Butun O'zbekiston bo'ylab <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-teal-300 to-emerald-300">xizmatlar</span>
+            </h2>
+            <p class="text-base text-white/75 max-w-lg leading-relaxed">
+              Istalgan hududga tez va ishonchli yetkazib berish. Buyurtmalaringizni qulay tarzda kuzatib boring.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1 max-w-xl">
+              <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+                <span class="w-9 h-9 rounded-xl bg-sky-400/20 text-sky-200 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-bold">14 ta hudud</div>
+                  <div class="text-[11px] text-white/65">Butun respublika bo'ylab</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+                <span class="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-200 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-bold">Qulay to'lov</div>
+                  <div class="text-[11px] text-white/65">Click · Payme · Uzum</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide indicator dots with animated progress -->
+        <div class="flex items-center gap-2.5 mt-6">
+          <button type="button" onclick="goToSlide(0)" class="slide-dot is-active h-1.5 w-14 rounded-full bg-white/25 overflow-hidden cursor-pointer" aria-label="1-slayd">
+            <span class="dot-fill block h-full bg-white rounded-full"></span>
+          </button>
+          <button type="button" onclick="goToSlide(1)" class="slide-dot h-1.5 w-14 rounded-full bg-white/25 overflow-hidden cursor-pointer" aria-label="2-slayd">
+            <span class="dot-fill block h-full bg-white rounded-full"></span>
+          </button>
+          <button type="button" onclick="goToSlide(2)" class="slide-dot h-1.5 w-14 rounded-full bg-white/25 overflow-hidden cursor-pointer" aria-label="3-slayd">
+            <span class="dot-fill block h-full bg-white rounded-full"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom trust bar -->
+      <div class="relative z-10 flex items-center justify-between text-xs text-white/65 border-t border-white/10 pt-5">
+        <span>{{ site_settings.auth_trust_items|default:"Click • Payme • Uzum Bank • BTS Pochta" }}</span>
+        <div class="relative group inline-flex items-center">
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/90 font-semibold transition cursor-help focus:outline-none focus:ring-2 focus:ring-white/40">
+            <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            Xavfsizlik
+          </button>
+          <div class="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-200 absolute right-0 bottom-full mb-2.5 w-64 rounded-2xl bg-slate-950/95 backdrop-blur-md border border-white/15 p-3.5 text-[11px] text-white/85 leading-relaxed shadow-2xl z-30">
+            <div class="font-bold text-white mb-1">{{ site_settings.security_tooltip_title|default:"Himoyalangan ulanish" }}</div>
+            {{ site_settings.security_tooltip_text|default:"Barcha ulanishlar shifrlangan va shaxsiy ma'lumotlaringiz zamonaviy xavfsizlik choralari bilan himoyalangan." }}
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: Dedicated Auth Card -->
+    <main class="lg:col-span-6 xl:col-span-5 flex flex-col justify-between min-h-screen p-5 sm:p-8 lg:p-10">
+
+      <!-- Mobile header -->
+      <div class="flex lg:hidden items-center justify-between mb-6">
+        <a href="{% if site_role == 'partner' %}{% url 'partners:cabinet' %}{% else %}{% url 'catalog:home' %}{% endif %}" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white font-extrabold flex items-center justify-center text-base shadow-sm">
+            K
+          </div>
+          <span class="text-lg font-extrabold text-slate-900">Keshbek<span class="text-brand-600">Market</span></span>
+        </a>
+        {% if site_role != "partner" %}
+          <a href="{% url 'catalog:home' %}" class="text-xs font-semibold text-slate-500 hover:text-brand-600">Bosh sahifa</a>
+        {% endif %}
+      </div>
+
+      <!-- Centered form card -->
+      <div class="w-full max-w-md mx-auto my-auto">
+        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-900/[0.04] step-animate">
+
+          <!-- Step indicator -->
+          <div class="flex items-center justify-between gap-2 mb-7">
+            <div class="flex items-center gap-2 flex-1">
+              <span class="w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0
+                {% if step == 'phone' %}bg-brand-600 text-white shadow-sm shadow-brand-600/30{% else %}bg-emerald-500 text-white{% endif %}">
+                {% if step == 'phone' %}1{% else %}&#10003;{% endif %}
+              </span>
+              <span class="text-[11px] font-bold {% if step == 'phone' %}text-slate-900{% else %}text-emerald-700{% endif %}">Telefon</span>
+              <span class="flex-1 h-0.5 rounded-full {% if step != 'phone' %}bg-emerald-400{% else %}bg-slate-200{% endif %}"></span>
+            </div>
+
+            <div class="flex items-center gap-2 flex-1">
+              <span class="w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0
+                {% if step == 'verify' %}bg-brand-600 text-white shadow-sm shadow-brand-600/30{% elif step == 'complete_profile' %}bg-emerald-500 text-white{% else %}bg-slate-100 text-slate-400{% endif %}">
+                {% if step == 'complete_profile' %}&#10003;{% else %}2{% endif %}
+              </span>
+              <span class="text-[11px] font-bold {% if step == 'verify' %}text-slate-900{% elif step == 'complete_profile' %}text-emerald-700{% else %}text-slate-400{% endif %}">SMS</span>
+              <span class="flex-1 h-0.5 rounded-full {% if step == 'complete_profile' %}bg-emerald-400{% else %}bg-slate-200{% endif %}"></span>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0
+                {% if step == 'complete_profile' %}bg-brand-600 text-white shadow-sm shadow-brand-600/30{% else %}bg-slate-100 text-slate-400{% endif %}">
+                3
+              </span>
+              <span class="text-[11px] font-bold {% if step == 'complete_profile' %}text-slate-900{% else %}text-slate-400{% endif %}">Profil</span>
+            </div>
+          </div>
+
+          <!-- Header -->
+          <div class="mb-6">
+            {% if step == "phone" %}
+              <h1 class="text-2xl font-extrabold text-slate-900">Xush kelibsiz!</h1>
+              <p class="text-sm text-slate-500 mt-1">Davom etish uchun telefon raqamingizni kiriting</p>
+            {% elif step == "verify" %}
+              <h1 class="text-2xl font-extrabold text-slate-900">SMS kodni kiriting</h1>
+              <p class="text-sm text-slate-500 mt-1">
+                <strong class="text-slate-800">{{ phone }}</strong> raqamiga 6 xonali kod yuborildi
+              </p>
+            {% elif step == "complete_profile" %}
+              <h1 class="text-2xl font-extrabold text-slate-900">Ma'lumotlaringiz</h1>
+              <p class="text-sm text-slate-500 mt-1">Ro'yxatdan o'tishni yakunlash uchun ism va familiyangizni kiriting</p>
+            {% endif %}
+          </div>
+
+          <!-- Referral banner -->
+          {% if ref_code %}
+            <div class="mb-4 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 space-y-1 font-medium">
+              <div>Taklif kodi faol: <strong>{{ ref_code }}</strong></div>
+            </div>
+          {% endif %}
+
+          <!-- Flash messages -->
+          {% if messages %}
+            <div class="mb-4 space-y-2">
+              {% for msg in messages %}
+                <div class="px-3.5 py-2.5 rounded-xl text-xs font-medium border
+                  {% if msg.tags == 'error' %}bg-red-50 text-red-800 border-red-200
+                  {% elif msg.tags == 'warning' %}bg-amber-50 text-amber-800 border-amber-200
+                  {% elif msg.tags == 'success' %}bg-emerald-50 text-emerald-800 border-emerald-200
+                  {% else %}bg-blue-50 text-blue-800 border-blue-200{% endif %}">
+                  {{ msg }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <!-- Debug OTP helper -->
+          {% if debug_otp %}
+            <div class="mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between">
+              <span>Test SMS kodi (DEBUG):</span>
+              <strong class="text-base tracking-widest">{{ debug_otp }}</strong>
+            </div>
+          {% endif %}
+
+          {% if step == "verify" %}
+            <!-- STEP 2: ONLY 6-digit SMS Code (no name/region asked here!) -->
+            <form method="post" class="space-y-4">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="verify_otp" />
+              <input type="hidden" name="phone" value="{{ phone }}" />
+              {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}" />{% endif %}
+
+              <div>
+                <label for="otp-code-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Tasdiqlash kodi</label>
+                <input
+                  id="otp-code-input"
+                  type="text"
+                  name="code"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  maxlength="6"
+                  required
+                  autofocus
+                  placeholder="000000"
+                  class="w-full rounded-2xl border border-slate-300 bg-slate-50/60 px-4 py-3.5 text-center text-2xl font-extrabold tracking-[0.4em] text-slate-900 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition"
+                />
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow-lg shadow-brand-600/25 transition">
+                Tasdiqlash
+              </button>
+            </form>
+
+            <div class="mt-4 flex items-center justify-between text-xs pt-4 border-t border-slate-100">
+              <form method="post" id="resend-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="resend_otp" />
+                <input type="hidden" name="phone" value="{{ phone }}" />
+                {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}" />{% endif %}
+                <button type="submit" id="resend-btn" class="font-semibold text-brand-600 hover:text-brand-700 disabled:text-slate-400 disabled:cursor-not-allowed">
+                  Qayta yuborish
+                </button>
+              </form>
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="reset_phone" />
+                <button type="submit" class="font-semibold text-slate-500 hover:text-slate-800">
+                  Boshqa raqam kiritish
+                </button>
+              </form>
+            </div>
+
+          {% elif step == "complete_profile" %}
+            <!-- STEP 3: New users ONLY — First Name, Last Name, GPS auto region, Consent -->
+            <div class="mb-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">
+              <span>&#10003;</span>
+              <span>{{ phone }} tasdiqlandi</span>
+            </div>
+
+            <form method="post" class="space-y-4" id="complete-reg-form">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="complete_registration" />
+              <input type="hidden" name="region_id" id="signup-region-id" value="{{ detected_region.id|default:'' }}" />
+              {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}" />{% endif %}
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="first-name-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Ism</label>
+                  <input
+                    id="first-name-input"
+                    type="text"
+                    name="first_name"
+                    value="{{ first_name }}"
+                    required
+                    autofocus
+                    placeholder="Ali"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition"
+                  />
+                </div>
+                <div>
+                  <label for="last-name-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Familiya</label>
+                  <input
+                    id="last-name-input"
+                    type="text"
+                    name="last_name"
+                    value="{{ last_name }}"
+                    required
+                    placeholder="Valiyev"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition"
+                  />
+                </div>
+              </div>
+
+              <!-- Auto GPS Location Card (NO manual dropdown!) -->
+              <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div id="gps-icon-wrap" class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-11a6 6 0 1112 0c0 5.314-6 11-6 11z"/>
+                      <circle cx="12" cy="10" r="2.2" fill="currentColor"/>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-semibold text-slate-500">Hudud</div>
+                    <div id="gps-region-label" class="text-sm font-bold text-slate-900 truncate">
+                      {% if detected_region %}{{ detected_region.name }}{% else %}Aniqlanmoqda...{% endif %}
+                    </div>
+                  </div>
+                </div>
+                {% if site_role != "partner" %}
+                  <button type="button" onclick="detectSignupLocation(true)" id="gps-retry-btn"
+                    class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-[11px] font-bold text-brand-700 transition">
+                    Qayta aniqlash
+                  </button>
+                {% endif %}
+              </div>
+              <p id="gps-helper-text" class="hidden text-[11px] text-slate-500 -mt-2 px-1"></p>
+
+              <!-- Privacy & Offer Consent Checkbox (UNCHECKED by default!) -->
+              <label for="accept_terms" class="flex items-start gap-2.5 p-3 rounded-2xl border border-slate-200 hover:border-brand-300 bg-white cursor-pointer transition">
+                <input
+                  id="accept_terms"
+                  type="checkbox"
+                  name="accept_terms"
+                  value="1"
+                  required
+                  class="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 shrink-0"
+                />
+                <span class="text-xs text-slate-600 leading-relaxed">
+                  Davom etgan holda men
+                  <a href="{% url 'accounts:privacy' %}" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline hover:text-brand-800">Shaxsiy ma'lumotlarni qayta ishlash siyosati</a>ga
+                  rozilik bildiraman va
+                  <a href="{% url 'accounts:offer' %}" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline hover:text-brand-800">Ommaviy oferta</a>
+                  bilan roziman.
+                </span>
+              </label>
+
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow-lg shadow-brand-600/25 transition">
+                Ro'yxatdan o'tishni yakunlash
+              </button>
+            </form>
+
+            <form method="post" class="mt-4 text-center">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="reset_phone" />
+              <button type="submit" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Boshqa raqam kiritish</button>
+            </form>
+
+          {% else %}
+            <!-- STEP 1: Phone Input -->
+            <form method="post" class="space-y-4">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="send_otp" />
+              {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}" />{% endif %}
+
+              <div>
+                <label for="phone-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Telefon raqam</label>
+                <input
+                  id="phone-input"
+                  type="tel"
+                  name="phone"
+                  required
+                  autofocus
+                  placeholder="+998 90 123 45 67"
+                  class="w-full rounded-2xl border border-slate-300 bg-slate-50/60 px-4 py-3.5 text-base font-semibold text-slate-900 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition"
+                />
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow-lg shadow-brand-600/25 transition">
+                SMS kod olish
+              </button>
+            </form>
+          {% endif %}
+        </div>
+
+        <p class="text-center text-[11px] text-slate-400 mt-5">
+          &copy; KeshbekMarket &bull;
+          <a href="{% url 'accounts:offer' %}" class="hover:text-brand-600 underline">Ommaviy oferta</a> &bull;
+          <a href="{% url 'accounts:privacy' %}" class="hover:text-brand-600 underline">Maxfiylik siyosati</a>
+        </p>
+      </div>
+
+      <div class="hidden lg:block"></div>
+    </main>
   </div>
 
-  {% if ref_code or partner_code %}
-    <div class="mb-4 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 space-y-1 font-medium">
-      {% if ref_code %}<div>Taklif kodi faol: <strong>{{ ref_code }}</strong></div>{% endif %}
-      {% if partner_code %}<div>Partnyor kodi faol: <strong>{{ partner_code }}</strong></div>{% endif %}
-    </div>
-  {% endif %}
+  <script>
+    // 1. Desktop animated promo carousel
+    (function initPromoSlider() {
+      const showcase = document.getElementById('promo-showcase');
+      if (!showcase) return;
+      const slides = showcase.querySelectorAll('.promo-slide');
+      const dots = showcase.querySelectorAll('.slide-dot');
+      if (slides.length <= 1) return;
 
-  {% if debug_otp %}
-    <div class="mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between">
-      <span>Test SMS kodi (DEBUG):</span>
-      <strong class="text-base tracking-widest">{{ debug_otp }}</strong>
-    </div>
-  {% endif %}
+      let active = 0;
+      let timer = null;
+      let paused = false;
 
-  {% if step == "verify" %}
-    <form method="post" class="space-y-4">
-      {% csrf_token %}
-      <input type="hidden" name="action" value="verify_otp" />
-      <input type="hidden" name="phone" value="{{ phone }}" />
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Telefon raqam</label>
-        <input type="text" value="{{ phone }}" disabled class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700" />
-      </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">SMS kod (6 raqam)</label>
-        <input type="text" name="code" required autofocus placeholder="123456" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm tracking-widest font-bold focus:border-brand-600 focus:outline-none" />
-      </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Ism va familiya (yangi mijozlar uchun)</label>
-        <input type="text" name="full_name" placeholder="Ali Valiyev" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none" />
-      </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Viloyat</label>
-        <select name="region" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
-          <option value="">Tanlang...</option>
-          {% for r in regions %}
-            <option value="{{ r.id }}" {% if current_region and current_region.id == r.id %}selected{% endif %}>{{ r.name }}</option>
-          {% endfor %}
-        </select>
-      </div>
-      <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow-md shadow-brand-600/20 transition">
-        Tasdiqlash va kirish
-      </button>
-    </form>
-    <form method="post" class="mt-3 text-center">
-      {% csrf_token %}
-      <input type="hidden" name="action" value="reset_phone" />
-      <button type="submit" class="text-xs font-semibold text-slate-500 hover:text-brand-600">Boshqa raqam kiritish</button>
-    </form>
-  {% else %}
-    <form method="post" class="space-y-4">
-      {% csrf_token %}
-      <input type="hidden" name="action" value="send_otp" />
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Telefon raqam</label>
-        <input type="tel" name="phone" required placeholder="+998901234567" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-medium focus:border-brand-600 focus:outline-none" />
-      </div>
-      <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow-md shadow-brand-600/20 transition">
-        SMS kod olish
-      </button>
-    </form>
-  {% endif %}
+      window.goToSlide = function(idx) {
+        active = (idx + slides.length) % slides.length;
+        slides.forEach((el, i) => el.classList.toggle('is-active', i === active));
+        dots.forEach((dot, i) => {
+          dot.classList.remove('is-active');
+          void dot.offsetWidth; // restart progress animation
+          if (i === active) dot.classList.add('is-active');
+        });
+        restartTimer();
+      };
 
-  <details class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-600">
-    <summary class="cursor-pointer font-semibold hover:text-brand-600">Parol bilan kirish (admin / xodimlar uchun)</summary>
-    <form method="post" class="mt-3 space-y-3">
-      {% csrf_token %}
-      <input type="hidden" name="action" value="password_login" />
-      <input type="text" name="phone" placeholder="+998901234567" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" required />
-      <input type="password" name="password" placeholder="Parol" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" required />
-      <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Kirish</button>
-    </form>
-  </details>
-</div>
+      function restartTimer() {
+        if (timer) clearTimeout(timer);
+        if (!paused) {
+          timer = setTimeout(() => window.goToSlide(active + 1), 4500);
+        }
+      }
 
-{% endblock %}
+      showcase.addEventListener('mouseenter', () => {
+        paused = true;
+        showcase.classList.add('showcase-paused');
+        if (timer) clearTimeout(timer);
+      });
+      showcase.addEventListener('mouseleave', () => {
+        paused = false;
+        showcase.classList.remove('showcase-paused');
+        restartTimer();
+      });
+
+      restartTimer();
+    })();
+
+    // 2. Step 2 resend countdown
+    (function initResendCountdown() {
+      const btn = document.getElementById('resend-btn');
+      if (!btn) return;
+      let remaining = Number("{{ rate_limit_seconds|default:60 }}");
+      btn.disabled = true;
+      btn.textContent = `Qayta yuborish (${remaining}s)`;
+      const interval = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(interval);
+          btn.disabled = false;
+          btn.textContent = 'Kodni qayta yuborish';
+        } else {
+          btn.textContent = `Qayta yuborish (${remaining}s)`;
+        }
+      }, 1000);
+    })();
+
+    // 3. Step 3 automatic GPS region detection (no manual dropdown!)
+    function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? decodeURIComponent(match[2]) : '';
+    }
+
+    {% if step == "complete_profile" and site_role != "partner" %}
+    async function sendDetectedRegionToServer(payload) {
+      const res = await fetch("{% url 'shops:detect_region' %}", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCookie('csrftoken'),
+        },
+        body: JSON.stringify(payload),
+      });
+      return await res.json();
+    }
+
+    function applyDetectedRegion(regionId, regionName, note) {
+      const label = document.getElementById('gps-region-label');
+      const hidden = document.getElementById('signup-region-id');
+      const helper = document.getElementById('gps-helper-text');
+      if (regionId) {
+        hidden.value = regionId;
+        label.textContent = regionName;
+        if (helper && note) {
+          helper.textContent = note;
+          helper.classList.remove('hidden');
+        }
+      } else {
+        label.textContent = "Joylashuv aniqlanmadi";
+        if (helper) {
+          helper.textContent = note || "Keyinroq kabinetda hududingizni yangilashingiz mumkin.";
+          helper.classList.remove('hidden');
+        }
+      }
+    }
+
+    async function fallbackIpLocation() {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        const ipRes = await fetch('https://ipwho.is/', { signal: controller.signal });
+        clearTimeout(timer);
+        const ipData = await ipRes.json();
+        if (ipData && ipData.success) {
+          const data = await sendDetectedRegionToServer({
+            lat: ipData.latitude,
+            lon: ipData.longitude,
+            city: ipData.city || '',
+            region: ipData.region || '',
+            force: true,
+          });
+          if (data.ok && data.region_id) {
+            applyDetectedRegion(data.region_id, data.region_name, "IP lokatsiya orqali aniqlandi.");
+            return true;
+          }
+        }
+      } catch (_) {}
+      applyDetectedRegion(null, null, "GPS ruxsati berilmadi. Keyinroq kabinetda yangilashingiz mumkin.");
+      return false;
+    }
+
+    window.detectSignupLocation = function(isManualRetry) {
+      const label = document.getElementById('gps-region-label');
+      const retryBtn = document.getElementById('gps-retry-btn');
+      if (!navigator.geolocation) {
+        fallbackIpLocation();
+        return;
+      }
+      if (isManualRetry) label.textContent = "GPS aniqlanmoqda...";
+      if (retryBtn) retryBtn.disabled = true;
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          try {
+            const data = await sendDetectedRegionToServer({
+              lat: pos.coords.latitude,
+              lon: pos.coords.longitude,
+              force: true,
+            });
+            if (data.ok && data.region_id) {
+              applyDetectedRegion(data.region_id, data.region_name, "GPS orqali aniqlandi.");
+            } else {
+              await fallbackIpLocation();
+            }
+          } catch (_) {
+            await fallbackIpLocation();
+          } finally {
+            if (retryBtn) retryBtn.disabled = false;
+          }
+        },
+        async () => {
+          await fallbackIpLocation();
+          if (retryBtn) retryBtn.disabled = false;
+        },
+        { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
+      );
+    };
+
+    // Sahifa ochilishi bilan GPS orqali jimgina aniqlash
+    window.addEventListener('DOMContentLoaded', () => {
+      window.detectSignupLocation(false);
+    });
+    {% endif %}
+  </script>
+</body>
+</html>

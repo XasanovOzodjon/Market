@@ -1,0 +1,103 @@
+{% extends "backoffice/base.html" %}
+{% load humanize %}
+{% block title %}Sayt sozlamalari — KeshbekAdmin{% endblock %}
+{% block page_title %}Sayt sozlamalari va kirish sahifasi{% endblock %}
+{% block content %}
+<form method="post" class="space-y-6 max-w-5xl">
+  {% csrf_token %}
+
+  <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+    <div>
+      <h2 class="font-bold text-slate-900">Umumiy matnlar va pastki yozuv</h2>
+      <p class="text-xs text-slate-500 mt-0.5">Bu yozuvlar kirish sahifasida va sayt pastki qismida (footer) ko'rinadi.</p>
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">Sayt shiori</label>
+      <input type="text" name="site_tagline" value="{{ cfg.site_tagline }}" {% if not can_edit %}disabled{% endif %}
+        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none" />
+    </div>
+
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">To'lov va yetkazish yozuvi (pastki satr)</label>
+      <input type="text" name="auth_trust_items" value="{{ cfg.auth_trust_items }}" {% if not can_edit %}disabled{% endif %}
+        placeholder="Click • Payme • Uzum Bank • BTS Pochta"
+        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none" />
+      <p class="text-[11px] text-slate-400 mt-1">Masalan: <code>Click • Payme • Uzum Bank • BTS Pochta</code></p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Xavfsizlik izohi sarlavhasi</label>
+        <input type="text" name="security_tooltip_title" value="{{ cfg.security_tooltip_title }}" {% if not can_edit %}disabled{% endif %}
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Xavfsizlik izohi matni (hover tooltip)</label>
+        <textarea name="security_tooltip_text" rows="2" {% if not can_edit %}disabled{% endif %}
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none">{{ cfg.security_tooltip_text }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="font-bold text-slate-900">Kirish sahifasi 2-slayd reklama tovarlari</h2>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Tanlangan tovarlar (3 tagacha ko'rsatiladi) kirish sahifasining animatsiyali 2-slaydida chiqadi. Hech narsa tanlanmasa, avtomatik ravishda oxirgi faol keshbek paketlari ko'rsatiladi.
+        </p>
+      </div>
+      <input type="text" id="product-search" oninput="filterProducts(this.value)" placeholder="Tovar qidirish..."
+        class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs w-56 focus:border-slate-900 focus:outline-none" />
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1" id="products-grid">
+      {% for p in all_products %}
+        <label data-name="{{ p.name|lower }} {{ p.shop.name|lower }}"
+          class="product-choice flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition
+          {% if p.id in selected_ids %}border-violet-600 bg-violet-50{% else %}border-slate-200 hover:border-slate-300 bg-white{% endif %}">
+          <input type="checkbox" name="featured_products" value="{{ p.id }}"
+            {% if p.id in selected_ids %}checked{% endif %}
+            {% if not can_edit %}disabled{% endif %}
+            class="w-4 h-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500 shrink-0" />
+          <div class="w-12 h-12 rounded-lg bg-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
+            {% with img=p.main_image %}
+              {% if img %}
+                <img src="{{ img.image.url }}" alt="{{ p.name }}" class="w-full h-full object-cover" />
+              {% else %}
+                <span class="text-slate-300 text-xs font-bold">#{{ p.id }}</span>
+              {% endif %}
+            {% endwith %}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-slate-900 truncate">{{ p.name }}</div>
+            <div class="text-[11px] font-semibold text-violet-700 mt-0.5">{{ p.sale_price|intcomma }} so'm</div>
+            <div class="text-[10px] text-slate-400 truncate">{{ p.shop.name }}{% if p.is_cashback_package %} &bull; {{ p.cashback_percent|floatformat:0 }}%{% endif %}</div>
+          </div>
+        </label>
+      {% empty %}
+        <div class="col-span-full text-sm text-slate-400 py-6 text-center">Faol tovarlar topilmadi.</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if can_edit %}
+    <div class="flex justify-end">
+      <button type="submit" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow transition">
+        Sozlamalarni saqlash
+      </button>
+    </div>
+  {% endif %}
+</form>
+
+<script>
+  function filterProducts(query) {
+    const q = (query || '').trim().toLowerCase();
+    document.querySelectorAll('#products-grid .product-choice').forEach(el => {
+      const name = el.dataset.name || '';
+      el.style.display = name.includes(q) ? 'flex' : 'none';
+    });
+  }
+</script>
+{% endblock %}

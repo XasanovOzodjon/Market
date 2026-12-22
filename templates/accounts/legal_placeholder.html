@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ doc_title }} — KeshbekMarket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F4F5FA] text-slate-900 min-h-screen antialiased">
+  <div class="max-w-3xl mx-auto px-4 py-10">
+    <div class="mb-6 flex items-center justify-between">
+      <a href="/" class="inline-flex items-center gap-2 font-extrabold text-lg text-slate-900">
+        <span class="w-8 h-8 rounded-xl bg-violet-600 text-white flex items-center justify-center text-sm">K</span>
+        Keshbek<span class="text-violet-600">Market</span>
+      </a>
+      <a href="javascript:history.back()" class="text-xs font-semibold text-slate-500 hover:text-violet-600">&larr; Orqaga</a>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-3xl p-7 sm:p-10 shadow-sm space-y-4">
+      <span class="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+        Qoralama hujjat (v1.0)
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ doc_title }}</h1>
+
+      {% if doc_code == "privacy" %}
+        <div class="text-sm text-slate-700 leading-relaxed space-y-3">
+          <p><strong>1. Yig'iladigan ma'lumotlar:</strong> ism, familiya, telefon raqam, GPS/IP orqali aniqlangan hudud, buyurtma manzili va rozilik vaqti/IP manzili.</p>
+          <p><strong>2. Maqsad:</strong> buyurtmalarni qabul qilish, yetkazib berish (BTS Pochta), keshbek tizimini yuritish hamda xavfsizlikni ta'minlash.</p>
+          <p><strong>3. Uchinchi shaxslar:</strong> ma'lumotlar faqat zarur doirada yetkazib berish xizmati, to'lov tizimlari (Click/Payme/Uzum) va SMS provayderga beriladi. Reklama maqsadida sotilmaydi.</p>
+          <p><strong>4. Huquqlaringiz:</strong> ma'lumotlaringizni ko'rish, tuzatish, o'chirishni talab qilish va rozilikni qaytarib olish huquqiga egasiz.</p>
+        </div>
+      {% else %}
+        <div class="text-sm text-slate-700 leading-relaxed space-y-3">
+          <p><strong>1. Umumiy qoidalar:</strong> Ushbu hujjat KeshbekMarket saytida tovar sotib olish va keshbek tizimidan foydalanish shartlarini belgilaydi.</p>
+          <p><strong>2. Buyurtma va narx:</strong> Tovar narxi so'mda ko'rsatiladi. Yetkazib berish (BTS Pochta) haqi alohida hisoblanadi.</p>
+          <p><strong>3. Keshbek:</strong> Faqat "keshbek paketi" deb belgilangan tovarlardan to'lov tasdiqlangach bevosita taklif qilgan mijozga hisoblanadi. Naqd pulga yechib olinmaydi.</p>
+          <p><strong>4. Qaytarish:</strong> Tovar qaytarilganda shu buyurtmadan hisoblangan keshbek bekor qilinadi.</p>
+        </div>
+      {% endif %}
+
+      <p class="text-xs text-slate-400 pt-4 border-t border-slate-100">
+        To'liq versiyali huquqiy hujjatlar tizimi (`apps/legal`) orqali administrator tomonidan e'lon qilinadi.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

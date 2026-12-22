@@ -26,7 +26,11 @@ def partner_apply(request):
             messages.success(request, "Partnyorlik arizangiz yuborildi. Admin ko'rib chiqadi.")
             return redirect("partners:cabinet")
 
-    return render(request, "partners/apply.html")
+    return render(
+        request,
+        "partners/apply.html",
+        {"base_template": "partner_base.html" if getattr(request, "site_role", "public") == "partner" else "base.html"},
+    )
 
 
 @login_required
@@ -68,5 +72,6 @@ def partner_cabinet(request):
             "paid_sum": paid_sum,
             "customers_count": customers_count,
             "orders_count": earnings.exclude(status=PartnerEarning.Status.CANCELLED).count(),
+            "base_template": "partner_base.html" if getattr(request, "site_role", "public") == "partner" else "base.html",
         },
     )

@@ -1,6 +1,8 @@
 from .base import *  # noqa: F401, F403
 
 DEBUG = False
+ENABLE_DJANGO_ADMIN = env.bool("ENABLE_DJANGO_ADMIN", default=False)  # noqa: F405
+ADMIN_REQUIRE_2FA = True
 SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)  # noqa: F405
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True

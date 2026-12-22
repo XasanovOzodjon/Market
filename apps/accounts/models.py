@@ -27,7 +27,7 @@ class UserManager(BaseUserManager):
             raise ValueError("Telefon raqam kiritilishi shart")
         phone = normalize_phone(phone)
         if not username:
-            username = f"u_{re.sub(r'\\D', '', phone)}"
+            username = f"u_{re.sub(r'\D', '', phone)}"
         user = self.model(phone=phone, username=username, **extra_fields)
         if password:
             user.set_password(password)
@@ -79,6 +79,15 @@ class User(AbstractUser):
         related_name="customers",
         verbose_name="Partnyor",
     )
+    terms_accepted_at = models.DateTimeField(
+        "Shartlar qabul qilingan vaqt", null=True, blank=True
+    )
+    terms_accepted_ip = models.GenericIPAddressField(
+        "Shartlar qabul qilingan IP", null=True, blank=True
+    )
+    terms_user_agent = models.CharField(
+        "Qurilma / Brauzer", max_length=300, blank=True
+    )
 
     objects = UserManager()
 
@@ -93,7 +102,7 @@ class User(AbstractUser):
         if self.phone:
             self.phone = normalize_phone(self.phone)
         if not self.username:
-            self.username = f"u_{re.sub(r'\\D', '', self.phone)}"
+            self.username = f"u_{re.sub(r'\D', '', self.phone)}"
         super().save(*args, **kwargs)
 
     def __str__(self):
