@@ -636,13 +636,26 @@
       restartTimer();
     })();
 
-    // 2. Step 2 resend countdown
+    // 2. 2-bosqich: SMS kodni qayta yuborish taymeri (har SMS dan keyin 2 daqiqa, MM:SS formatda)
     (function initResendCountdown() {
       const btn = document.getElementById('resend-btn');
       if (!btn) return;
-      let remaining = Number("{{ rate_limit_seconds|default:60 }}");
+      let remaining = Number("{{ resend_wait_seconds|default:0 }}");
+
+      function formatMMSS(totalSec) {
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        return `${mins}:${String(secs).padStart(2, '0')}`;
+      }
+
+      if (remaining <= 0) {
+        btn.disabled = false;
+        btn.textContent = 'Kodni qayta yuborish';
+        return;
+      }
+
       btn.disabled = true;
-      btn.textContent = `Qayta yuborish (${remaining}s)`;
+      btn.textContent = `Qayta yuborish (${formatMMSS(remaining)})`;
       const interval = setInterval(() => {
         remaining -= 1;
         if (remaining <= 0) {
@@ -650,7 +663,7 @@
           btn.disabled = false;
           btn.textContent = 'Kodni qayta yuborish';
         } else {
-          btn.textContent = `Qayta yuborish (${remaining}s)`;
+          btn.textContent = `Qayta yuborish (${formatMMSS(remaining)})`;
         }
       }, 1000);
     })();

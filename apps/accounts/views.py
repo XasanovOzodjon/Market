@@ -12,7 +12,13 @@ from apps.core.utils import get_client_ip
 from apps.shops.context_processors import get_current_region
 from apps.shops.models import Region
 from .models import normalize_phone
-from .services import complete_registration, get_active_ip_block, send_otp, verify_otp_code
+from .services import (
+    complete_registration,
+    get_active_ip_block,
+    get_resend_wait_seconds,
+    send_otp,
+    verify_otp_code,
+)
 
 User = get_user_model()
 OTP_VERIFIED_TTL_SECONDS = 900  # 15 daqiqa
@@ -66,12 +72,19 @@ def login_view(request):
         return redirect("accounts:cabinet")
 
     site_role = getattr(request, "site_role", "public")
-    step = request.session.get("otp_step", "phone")
-    phone_value = request.session.get("otp_phone", "")
     debug_otp = None
     first_name_val = ""
     last_name_val = ""
     next_url = request.GET.get("next") or request.POST.get("next") or ""
+
+    # Sahifa yangilanganda (GET) kirish jarayoni bekor bo'lib, telefon kiritish bosqichiga qaytadi
+    if request.method == "GET":
+        _clear_otp_session(request.session)
+        step = "phone"
+        phone_value = ""
+    else:
+        step = request.session.get("otp_step", "phone")
+        phone_value = request.session.get("otp_phone", "")
 
     # 3-bosqich muddatini tekshirish
     if step == "complete_profile":
@@ -235,7 +248,7 @@ def login_view(request):
             "ref_code": request.session.get("referral_code"),
             "partner_code": request.session.get("partner_code"),
             "site_role": site_role,
-            "rate_limit_seconds": getattr(settings, "SMS_RATE_LIMIT_SECONDS", 60),
+            "resend_wait_seconds": get_resend_wait_seconds(phone_value) if (step == "verify" and phone_value) else 0,
         },
     )
 

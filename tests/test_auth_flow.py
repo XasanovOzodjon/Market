@@ -75,20 +75,11 @@ def test_public_home_and_cabinet_have_no_partner_mentions(client, auth_data):
 
 
 def test_step2_asks_only_sms_code_not_name_or_region(client, auth_data):
-    otp = send_otp("+998909001122")
     resp = client.post(
         reverse("accounts:login"),
         {"action": "send_otp", "phone": "+998909001122"},
         HTTP_HOST=PUBLIC_HOST,
     )
-    body = resp.content.decode("utf-8")
-    # Qayta send rate-limit tufayli session'ni verify holatga qo'yamiz
-    session = client.session
-    session["otp_step"] = "verify"
-    session["otp_phone"] = "+998909001122"
-    session.save()
-
-    resp = client.get(reverse("accounts:login"), HTTP_HOST=PUBLIC_HOST)
     body = resp.content.decode("utf-8")
     assert resp.status_code == 200
     assert 'name="code"' in body
@@ -96,7 +87,80 @@ def test_step2_asks_only_sms_code_not_name_or_region(client, auth_data):
     assert 'name="last_name"' not in body
     assert 'name="full_name"' not in body
     assert "<select" not in body
-    assert otp.is_used is False
+    # Qayta yuborish tugmasi bor va 2 daqiqa (120s) taymer bilan uzatilgan
+    assert 'id="resend-btn"' in body
+    assert 'action" value="resend_otp"' in body
+    assert resp.context["resend_wait_seconds"] >= 115
+
+
+def test_page_refresh_resets_login_to_phone_step(client, auth_data):
+    phone = "+998909002233"
+    # 1. Step 2 (verify) da sahifani yangilash (GET) -> Step 1 ga qaytadi
+    client.post(
+        reverse("accounts:login"),
+        {"action": "send_otp", "phone": phone},
+        HTTP_HOST=PUBLIC_HOST,
+    )
+    assert client.session.get("otp_step") == "verify"
+
+    refreshed = client.get(reverse("accounts:login"), HTTP_HOST=PUBLIC_HOST)
+    body = refreshed.content.decode("utf-8")
+    assert refreshed.status_code == 200
+    assert 'name="phone"' in body
+    assert 'name="code"' not in body
+    assert "otp_step" not in client.session
+    assert "otp_phone" not in client.session
+
+    # 2. Step 3 (complete_profile) da sahifani yangilash (GET) -> Step 1 ga qaytadi
+    session = client.session
+    session["otp_step"] = "complete_profile"
+    session["otp_verified_phone"] = phone
+    session.save()
+    client.get(reverse("accounts:login"), HTTP_HOST=PUBLIC_HOST)
+    assert "otp_verified_phone" not in client.session
+    assert "otp_step" not in client.session
+
+
+def test_resend_cooldown_2_minutes_and_3_sms_per_30_minutes(client, auth_data):
+    from datetime import timedelta
+    from django.core.exceptions import ValidationError
+    from django.utils import timezone
+    from apps.accounts.models import PhoneOTP
+    from apps.accounts.services import get_resend_wait_seconds
+
+    phone = "+998903214567"
+    now = timezone.now()
+
+    # 1-SMS yuboriladi
+    o1 = send_otp(phone)
+    assert 115 <= get_resend_wait_seconds(phone) <= 120
+
+    # 2 daqiqa o'tmasdan qayta yuborish rad etiladi
+    with pytest.raises(ValidationError):
+        send_otp(phone)
+
+    # 1-SMS ni 3 daqiqa oldin qilamiz -> 2-SMS ruxsat etiladi
+    PhoneOTP.objects.filter(pk=o1.pk).update(created_at=now - timedelta(minutes=3))
+    o2 = send_otp(phone)
+
+    # 1-SMS 6 daqiqa, 2-SMS 3 daqiqa oldin -> 3-SMS ruxsat etiladi
+    PhoneOTP.objects.filter(pk=o1.pk).update(created_at=now - timedelta(minutes=6))
+    PhoneOTP.objects.filter(pk=o2.pk).update(created_at=now - timedelta(minutes=3))
+    o3 = send_otp(phone)
+
+    # 3-SMS dan 3 daqiqa o'tsa ham (cooldown tugagan!), 30 daqiqada 3 ta SMS limiti ishlaydi!
+    PhoneOTP.objects.filter(pk=o1.pk).update(created_at=now - timedelta(minutes=9))
+    PhoneOTP.objects.filter(pk=o2.pk).update(created_at=now - timedelta(minutes=6))
+    PhoneOTP.objects.filter(pk=o3.pk).update(created_at=now - timedelta(minutes=3))
+    with pytest.raises(ValidationError) as exc_info:
+        send_otp(phone)
+    assert "30 daqiqa ichida" in exc_info.value.message
+    assert "3 ta SMS" in exc_info.value.message
+
+    # Eng eski SMS 31 daqiqa oldinga o'tgach 4-SMS ruxsat etiladi
+    PhoneOTP.objects.filter(pk=o1.pk).update(created_at=now - timedelta(minutes=31))
+    o4 = send_otp(phone)
+    assert o4.pk is not None
 
 
 def test_existing_user_logs_in_immediately_after_otp(client, auth_data):

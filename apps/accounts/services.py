@@ -53,18 +53,50 @@ def block_ip_for_otp(
     return OTPBlockedIP.objects.create(ip=ip, blocked_until=until, reason=reason)
 
 
+def get_resend_wait_seconds(phone: str) -> int:
+    """Qayta SMS yuborishgacha qolgan soniyani qaytaradi (0 bo'lsa hozir yuborish mumkin)."""
+    phone = normalize_phone(phone)
+    rate_limit = getattr(settings, "SMS_RATE_LIMIT_SECONDS", 120)
+    last_otp = PhoneOTP.objects.filter(phone=phone).order_by("-created_at").first()
+    if not last_otp:
+        return 0
+    elapsed = (timezone.now() - last_otp.created_at).total_seconds()
+    return max(0, int(rate_limit - elapsed + 0.999))
+
+
 def send_otp(phone: str, ip: str | None = None) -> PhoneOTP:
     active_block = get_active_ip_block(ip)
     if active_block:
         raise ValidationError(_format_block_error(active_block))
 
     phone = normalize_phone(phone)
-    rate_limit = getattr(settings, "SMS_RATE_LIMIT_SECONDS", 60)
-    cutoff = timezone.now() - timedelta(seconds=rate_limit)
-    recent = PhoneOTP.objects.filter(phone=phone, created_at__gte=cutoff, is_used=False).first()
-    if recent:
+    now = timezone.now()
+
+    # 1. Shu raqamga 30 daqiqa ichida ko'pi bilan 3 ta SMS limiti (is_used dan qat'i nazar)
+    limit_count = getattr(settings, "SMS_PHONE_LIMIT_COUNT", 3)
+    limit_minutes = getattr(settings, "SMS_PHONE_LIMIT_MINUTES", 30)
+    window_start = now - timedelta(minutes=limit_minutes)
+    recent_otps = list(
+        PhoneOTP.objects.filter(phone=phone, created_at__gte=window_start)
+        .order_by("created_at")
+    )
+    if len(recent_otps) >= limit_count:
+        oldest_expires_at = recent_otps[0].created_at + timedelta(minutes=limit_minutes)
+        wait_seconds = max(1, int((oldest_expires_at - now).total_seconds()))
+        wait_minutes = max(1, -(-wait_seconds // 60))
         raise ValidationError(
-            f"Kod allaqachon yuborilgan. {rate_limit} soniyadan keyin qayta urinib ko'ring."
+            f"Bu raqamga {limit_minutes} daqiqa ichida ko'pi bilan {limit_count} ta SMS yuborish mumkin. "
+            f"{wait_minutes} daqiqadan keyin qayta urinib ko'ring."
+        )
+
+    # 2. Har SMS dan keyin 2 daqiqa (120 soniya) kutish limiti
+    rate_limit = getattr(settings, "SMS_RATE_LIMIT_SECONDS", 120)
+    wait_sec = get_resend_wait_seconds(phone)
+    if wait_sec > 0:
+        mins, secs = divmod(wait_sec, 60)
+        wait_label = f"{mins}:{secs:02d}" if mins else f"{secs} soniya"
+        raise ValidationError(
+            f"Kod allaqachon yuborilgan. {wait_label}dan keyin qayta urinib ko'ring."
         )
 
     code = generate_otp_code()

@@ -194,5 +194,7 @@ SMS_PROVIDER = env("SMS_PROVIDER", default="console")
 SMS_OTP_TTL_SECONDS = env.int("SMS_OTP_TTL_SECONDS", default=300)
 SMS_OTP_MAX_ATTEMPTS = env.int("SMS_OTP_MAX_ATTEMPTS", default=5)
 SMS_OTP_BLOCK_MINUTES = env.int("SMS_OTP_BLOCK_MINUTES", default=30)
-SMS_RATE_LIMIT_SECONDS = env.int("SMS_RATE_LIMIT_SECONDS", default=60)
+SMS_RATE_LIMIT_SECONDS = env.int("SMS_RATE_LIMIT_SECONDS", default=120)  # 2 daqiqa cooldown
+SMS_PHONE_LIMIT_COUNT = env.int("SMS_PHONE_LIMIT_COUNT", default=3)      # 30 daqiqada max 3 ta SMS
+SMS_PHONE_LIMIT_MINUTES = env.int("SMS_PHONE_LIMIT_MINUTES", default=30)
 DEBUG_OTP_CODE = env("DEBUG_OTP_CODE", default="123466")
