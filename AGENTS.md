@@ -7,9 +7,18 @@ Narx formulasi: `(asl narx + dostavka) × 1.8`; keshbek paketlariga 10% (bevosit
 
 Bog'liq hujjatlar:
 - [PROJECT.md](PROJECT.md) — maqsad, biznes qoidalari, qamrov va lug'at.
-- [PLAN.md](PLAN.md) — asosiy texnik reja *(eslatma: manba fayl `/home/ozod/Загрузки/marketplace_django_loyiha.md` da; loyiha ildiziga `PLAN.md` qilib nusxalanishi kerak)*.
+- [PLAN.md](PLAN.md) — asosiy texnik reja.
 - [TASKS.md](TASKS.md) — vazifalar jadvali, bog'liqliklar, `SO'ROVLAR` va `Ochiq savollar`.
 - [PROGRESS.md](PROGRESS.md) — topshirish (handoff) jurnali.
+- [docs/oferta_maxfiylik_va_admin_prompt.md](docs/oferta_maxfiylik_va_admin_prompt.md) — huquqiy hujjatlar qoralamasi va admin/domenlar texnik prompti.
+- [docs/faq_savol_javoblar_prompt.md](docs/faq_savol_javoblar_prompt.md) — Yordam markazi (FAQ) prompti.
+
+### Tasdiqlangan mahsulot va jarayon qoidalari (barcha AI agentlar uchun)
+- **Public sayt (`keshbekmarket.uz`):** mijozlarga ko'rinadigan sahifalarda **"Xitoy"/"Xitoydan"** hamda **"partnyor"/"partnyorlik"** so'zlari/havolalari bo'lmasin.
+- **Admin 2FA (`adm.`):** saytda `/2fa/setup/` bo'lmaydi; 2FA **faqat `python manage.py createsuperuser` paytida terminalda** ulanadi (`Ctrl+C` da yarim akkaunt avtomatik o'chiriladi).
+- **SMS OTP (`DEBUG=True`):** barcha kodlar `123466`, 5 xato urinishdan keyin IP 30 daqiqaga blok, sahifa yangilanganda 1-bosqichga qaytish, 2 daqiqa qayta yuborish taymeri, 30 daqiqada max 3 ta SMS.
+- **Kod uslubi:** yangi va o'zgargan kodlarga qisqa **o'zbekcha izoh (comment)** qo'shib boring.
+- **Repo:** iloji boricha bitta papkada branchlar bilan ishlang (keraksiz alohida worktree papkalarini qoldirmang).
 
 ## 2. Ish boshlashdan oldingi tartib
 1. `AGENTS.md`, `TASKS.md` va `PROGRESS.md` ni to'liq o'qi.
