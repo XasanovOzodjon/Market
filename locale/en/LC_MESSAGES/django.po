@@ -1,0 +1,3618 @@
+# KeshbekMarket (en) tarjima fayli.
+# Matnlarni tahrirlagach quyidagi buyruqni ishga tushiring:
+#   .venv/bin/python manage.py compile_i18n
+msgid ""
+msgstr ""
+"Project-Id-Version: KeshbekMarket 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 17:30+0500\n"
+"PO-Revision-Date: 2026-12-23 17:30+0500\n"
+"Last-Translator: KeshbekMarket\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/faq/detail.html
+#, python-format
+msgid "%(count)s marta ko'rilgan"
+msgstr "%(count)s views"
+
+#: apps/dashboard/views.py:87
+#, python-format
+msgid "%(count)s ta partnyor daromadi to'langan deb belgilandi."
+msgstr "%(count)s partner earnings marked as paid."
+
+#: apps/backoffice/faq_views.py:154
+#, python-format
+msgid "%(count)s ta savol arxivlandi."
+msgstr "%(count)s questions archived."
+
+#: apps/backoffice/faq_views.py:134
+#, python-format
+msgid "%(count)s ta savol e'lon qilindi."
+msgstr "%(count)s questions published."
+
+#: apps/backoffice/faq_views.py:162
+#, python-format
+msgid "%(count)s ta savol qadashdan olindi."
+msgstr "%(count)s questions unpinned."
+
+#: apps/backoffice/faq_views.py:144
+#, python-format
+msgid "%(count)s ta savol qoralamaga qaytarildi."
+msgstr "%(count)s questions returned to drafts."
+
+#: apps/backoffice/faq_views.py:158
+#, python-format
+msgid "%(count)s ta savol yuqoriga qadaldi."
+msgstr "%(count)s questions pinned to top."
+
+#: apps/accounts/views.py:118
+#, python-format
+msgid "%(phone)s raqamiga tasdiqlash kodi yuborildi."
+msgstr "A verification code has been sent to %(phone)s."
+
+#: apps/accounts/views.py:133
+#, python-format
+msgid "%(phone)s raqamiga yangi kod yuborildi."
+msgstr "A new code has been sent to %(phone)s."
+
+#: apps/orders/services.py:41
+#, python-format
+msgid "%(product)s omborda yetarli emas."
+msgstr "Not enough stock for %(product)s."
+
+#: templates/catalog/home.html
+#, python-format
+msgid "%(region)s hududida hozircha ochiq tovarlar topilmadi."
+msgstr "No available products found in %(region)s yet."
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "%(region)s hududiga yetkaziladi"
+msgstr "Delivers to %(region)s"
+
+#: templates/catalog/home.html
+#, python-format
+msgid "%(region)s uchun ochiq marketlar"
+msgstr "Available markets for %(region)s"
+
+#: templates/catalog/home.html
+#, python-format
+msgid "%(region)sda ochiq marketlar"
+msgstr "Markets available in %(region)s"
+
+#: apps/accounts/services.py:105
+#, python-format
+msgid "%(secs)s soniya"
+msgstr "%(secs)s seconds"
+
+#: apps/orders/services.py:34
+#, python-format
+msgid "%(shop)s %(region)sga yetkazib bermaydi."
+msgstr "%(shop)s does not deliver to %(region)s."
+
+#: templates/backoffice/faq/item_form.html
+msgid "(bo'sh)"
+msgstr "(empty)"
+
+#: templates/dashboard/index.html
+msgid "1 mijoz narxi (CAC):"
+msgstr "Customer acquisition cost (CAC):"
+
+#: templates/accounts/login.html
+msgid "1-slayd"
+msgstr "Slide 1"
+
+#: templates/accounts/legal_placeholder.html
+msgid "1. Umumiy qoidalar:"
+msgstr "1. General provisions:"
+
+#: templates/accounts/legal_placeholder.html
+msgid "1. Yig'iladigan ma'lumotlar:"
+msgstr "1. Data collected:"
+
+#: templates/catalog/home.html
+msgid "10% Keshbek"
+msgstr "10% Cashback"
+
+#: templates/accounts/login.html
+msgid "10% keshbek paketlari"
+msgstr "10% cashback packages"
+
+#: templates/catalog/home.html
+msgid "100% Keshbek"
+msgstr "100% Cashback"
+
+#: templates/accounts/login.html
+msgid "100% ni Keshbek"
+msgstr "100% Cashback"
+
+#: templates/accounts/login.html
+msgid "14 ta hudud"
+msgstr "14 regions"
+
+#: templates/accounts/login.html
+msgid "2-slayd"
+msgstr "Slide 2"
+
+#: templates/accounts/legal_placeholder.html
+msgid "2. Buyurtma va narx:"
+msgstr "2. Order and pricing:"
+
+#: templates/accounts/legal_placeholder.html
+msgid "2. Maqsad:"
+msgstr "2. Purpose:"
+
+#: apps/backoffice/views.py:152
+msgid "2FA kodi noto'g'ri."
+msgstr "Invalid 2FA code."
+
+#: templates/backoffice/2fa_verify.html
+msgid "2FA tasdiqlash"
+msgstr "2FA verification"
+
+#: templates/backoffice/2fa_verify.html
+msgid "2FA tasdiqlash — KeshbekAdmin"
+msgstr "2FA verification — KeshbekAdmin"
+
+#: apps/backoffice/views.py:137
+msgid "2FA ulanmagan. Superuser yaratishda (`python manage.py createsuperuser`) terminalda ulang."
+msgstr "2FA is not enabled. Configure it in the terminal when running `python manage.py createsuperuser`."
+
+#: templates/accounts/login.html
+msgid "3-slayd"
+msgstr "Slide 3"
+
+#: templates/accounts/legal_placeholder.html
+msgid "3. Keshbek:"
+msgstr "3. Cashback:"
+
+#: templates/accounts/legal_placeholder.html
+msgid "3. Uchinchi shaxslar:"
+msgstr "3. Third parties:"
+
+#: templates/accounts/legal_placeholder.html
+msgid "4. Huquqlaringiz:"
+msgstr "4. Your rights:"
+
+#: templates/accounts/legal_placeholder.html
+msgid "4. Qaytarish:"
+msgstr "4. Returns:"
+
+#: templates/backoffice/403.html
+msgid "403 — Ruxsat berilmagan"
+msgstr "403 — Access denied"
+
+#: templates/catalog/home.html
+msgid "7 kun qaytarish"
+msgstr "7-day returns"
+
+#: templates/accounts/login.html
+#, python-format
+msgid "<strong class=\"text-slate-800\">%(phone)s</strong> raqamiga 6 xonali kod yuborildi"
+msgstr "A 6-digit code was sent to <strong class=\"text-slate-800\">%(phone)s</strong>"
+
+#: templates/dashboard/index.html
+msgid "Admin Dashboard — KeshbekMarket"
+msgstr "Admin Dashboard — KeshbekMarket"
+
+#: templates/accounts/login.html
+msgid "Aksessuarlar"
+msgstr "Accessories"
+
+#: templates/accounts/login.html
+msgid "Ali"
+msgstr "Ali"
+
+#: templates/orders/checkout.html
+msgid "Ali Valiyev"
+msgstr "Ali Valiyev"
+
+#: templates/backoffice/audit_list.html
+#: templates/backoffice/faq/categories.html
+#: templates/backoffice/faq/revisions.html
+#: templates/backoffice/home.html
+msgid "Amal"
+msgstr "Action"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Amallar"
+msgstr "Actions"
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Andijon viloyati"
+msgstr "Andijan region"
+
+#: templates/catalog/product_detail.html
+msgid "Aniq pochta narxini ko'rish uchun"
+msgstr "To see the exact shipping cost"
+
+#: templates/accounts/login.html
+msgid "Aniqlanmoqda..."
+msgstr "Detecting..."
+
+#: apps/partners/models.py:14
+msgid "Ariza ko'rib chiqilmoqda"
+msgstr "Application under review"
+
+#: templates/partners/apply.html
+msgid "Ariza yuborish"
+msgstr "Submit application"
+
+#: apps/faq/models.py:34
+msgid "Arxiv"
+msgstr "Archived"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Arxivlash"
+msgstr "Archive"
+
+#: templates/catalog/_product_card.html
+#, python-format
+msgid "Atigi %(count)s dona qoldi"
+msgstr "Only %(count)s left"
+
+#: apps/backoffice/services.py:25
+#: templates/backoffice/base.html
+msgid "Audit jurnali"
+msgstr "Audit log"
+
+#: templates/backoffice/audit_list.html
+msgid "Audit jurnali (o'zgartirib bo'lmaydi)"
+msgstr "Audit log (immutable)"
+
+#: apps/backoffice/models.py:130
+#: apps/backoffice/models.py:89
+msgid "Audit jurnali yozuvlarini o'chirish taqiqlangan."
+msgstr "Deleting audit log records is forbidden."
+
+#: apps/backoffice/models.py:126
+#: apps/backoffice/models.py:86
+msgid "Audit jurnali yozuvlarini tahrirlash taqiqlangan."
+msgstr "Editing audit log records is forbidden."
+
+#: templates/backoffice/audit_list.html
+msgid "Audit jurnali — KeshbekAdmin"
+msgstr "Audit log — KeshbekAdmin"
+
+#: templates/backoffice/home.html
+msgid "Audit yozuvlari"
+msgstr "Audit entries"
+
+#: templates/backoffice/faq/categories.html
+#: templates/backoffice/faq/item_form.html
+#: templates/backoffice/faq/item_list.html
+msgid "Auditoriya"
+msgstr "Audience"
+
+#: templates/backoffice/2fa_verify.html
+msgid "Authenticator kodini kiriting"
+msgstr "Enter the Authenticator code"
+
+#: templates/catalog/catalog_list.html
+msgid "Avval arzonlari"
+msgstr "Price: low to high"
+
+#: templates/catalog/catalog_list.html
+msgid "Avval qimmatlari"
+msgstr "Price: high to low"
+
+#: apps/accounts/models.py:60
+#: templates/accounts/cabinet.html
+msgid "Ayol"
+msgstr "Female"
+
+#: templates/base.html
+msgid "BTS Pochta orqali 1–5 kunda yetkazib berish"
+msgstr "Delivery via BTS Post in 1–5 days"
+
+#: templates/catalog/product_detail.html
+msgid "BTS Pochta yetkazib berishi"
+msgstr "BTS Post delivery"
+
+#: templates/orders/order_detail.html
+msgid "BTS Treking raqam"
+msgstr "BTS tracking number"
+
+#: templates/orders/cart.html
+msgid "BTS pochta"
+msgstr "BTS Post"
+
+#: templates/orders/checkout.html
+#: templates/orders/order_detail.html
+msgid "BTS pochta puli:"
+msgstr "BTS shipping fee:"
+
+#: templates/dashboard/index.html
+msgid "BTS treking"
+msgstr "BTS tracking"
+
+#: templates/backoffice/faq/feedback.html
+msgid "Baho"
+msgstr "Rating"
+
+#: templates/backoffice/audit_list.html
+msgid "Bajaruvchi"
+msgstr "Actor"
+
+#: templates/cashback/wallet.html
+msgid "Balansingiz, taklif havolangiz va tranzaksiyalar tarixi"
+msgstr "Your balance, referral link, and transaction history"
+
+#: templates/orders/checkout.html
+#, python-format
+msgid "Balansingiz: %(balance)s so'm. Keshbek faqat keshbek paketlari narxining 100% igacha ishlatiladi, BTS pochta puliga ishlatilmaydi."
+msgstr "Your balance: %(balance)s UZS. Cashback covers up to 100% of cashback package prices and cannot be used for BTS shipping."
+
+#: templates/base.html
+msgid "Ballar va bonuslar"
+msgstr "Points and bonuses"
+
+#: templates/backoffice/audit_list.html
+msgid "Barcha amallar"
+msgstr "All actions"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Barcha auditoriya"
+msgstr "All audiences"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Barcha bo'limlar"
+msgstr "All categories"
+
+#: templates/orders/order_list.html
+msgid "Barcha buyurtmalarni ko'rish"
+msgstr "View all orders"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Barcha holatlar"
+msgstr "All statuses"
+
+#: apps/orders/views.py:132
+msgid "Barcha manzil maydonlarini to'ldiring."
+msgstr "Please fill in all address fields."
+
+#: templates/base.html
+#: templates/catalog/catalog_list.html
+msgid "Barcha tovarlar"
+msgstr "All products"
+
+#: apps/core/models.py
+#: templates/accounts/login.html
+msgid "Barcha ulanishlar shifrlangan va shaxsiy ma'lumotlaringiz zamonaviy xavfsizlik choralari bilan himoyalangan."
+msgstr "All connections are encrypted and your personal data is protected by modern security standards."
+
+#: templates/accounts/cabinet.html
+#: templates/backoffice/faq/dashboard.html
+#: templates/backoffice/home.html
+#: templates/catalog/home.html
+#: templates/orders/order_list.html
+msgid "Barchasi"
+msgstr "All"
+
+#: templates/accounts/cabinet.html
+#: templates/catalog/home.html
+msgid "Barchasini ko'rish"
+msgstr "View all"
+
+#: templates/faq/category.html
+#: templates/faq/home.html
+#: templates/orders/order_list.html
+msgid "Batafsil"
+msgstr "Details"
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Baza hozircha bo'sh"
+msgstr "The database is empty"
+
+#: templates/backoffice/faq/categories.html
+msgid "Bekor"
+msgstr "Cancel"
+
+#: apps/cashback/models.py:15
+#: apps/orders/models.py:13
+#: apps/partners/models.py:51
+#: apps/payments/models.py:15
+msgid "Bekor qilingan"
+msgstr "Cancelled"
+
+#: templates/accounts/cabinet.html
+msgid "Bekor qilish"
+msgstr "Cancel"
+
+#: templates/shops/shop_detail.html
+msgid "Belgilanmagan"
+msgstr "Not specified"
+
+#: apps/orders/cart.py:43
+msgid "Bir buyurtmada faqat bitta do'kon tovarlari bo'lishi mumkin. Yangi do'kondan olish uchun avval savatni tozalang."
+msgstr "An order can only contain items from one shop. Clear your cart first to shop from a different store."
+
+#: apps/accounts/models.py:159
+msgid "Blok tugash vaqti"
+msgstr "Block expiration time"
+
+#: apps/accounts/models.py:169
+msgid "Bloklangan IP (OTP)"
+msgstr "Blocked IP (OTP)"
+
+#: apps/accounts/models.py:170
+msgid "Bloklangan IPlar (OTP)"
+msgstr "Blocked IPs (OTP)"
+
+#: templates/backoffice/faq/categories.html
+#: templates/backoffice/faq/item_list.html
+msgid "Bo'lim"
+msgstr "Category"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Bo'lim *"
+msgstr "Category *"
+
+#: apps/backoffice/faq_views.py:446
+msgid "Bo'lim nomi kiritilishi shart."
+msgstr "Category title is required."
+
+#: apps/backoffice/faq_views.py:464
+msgid "Bo'lim saqlandi."
+msgstr "Category saved."
+
+#: templates/backoffice/faq/_subnav.html
+#: templates/backoffice/faq/dashboard.html
+#: templates/faq/category.html
+#: templates/faq/home.html
+msgid "Bo'limlar"
+msgstr "Categories"
+
+#: templates/faq/home.html
+msgid "Bo'limni ochish"
+msgstr "Open category"
+
+#: templates/backoffice/faq/categories.html
+msgid "Bo'limni tahrirlash"
+msgstr "Edit category"
+
+#: templates/orders/checkout.html
+#, python-format
+msgid "Bo'sh qoldirsangiz maksimum ishlatiladi (%(amount)s)"
+msgstr "Leave blank to use maximum (%(amount)s)"
+
+#: apps/backoffice/services.py:10
+#: templates/accounts/_sidebar.html
+#: templates/accounts/cabinet.html
+#: templates/accounts/login.html
+#: templates/backoffice/base.html
+#: templates/cashback/wallet.html
+#: templates/catalog/favorites.html
+#: templates/catalog/product_detail.html
+#: templates/orders/order_detail.html
+#: templates/orders/order_list.html
+msgid "Bosh sahifa"
+msgstr "Home"
+
+#: templates/backoffice/home.html
+msgid "Bosh sahifa — KeshbekAdmin"
+msgstr "Home — KeshbekAdmin"
+
+#: templates/accounts/login.html
+msgid "Bosh sahifaga"
+msgstr "Back to home"
+
+#: templates/backoffice/403.html
+msgid "Bosh sahifaga qaytish"
+msgstr "Return to home"
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Boshlang'ich savollarni yuklash"
+msgstr "Load starter questions"
+
+#: templates/catalog/home.html
+msgid "Boshqa hududni ko'rish"
+msgstr "Browse another region"
+
+#: templates/catalog/product_detail.html
+#: templates/shops/shop_detail.html
+msgid "Boshqa hududni tanlash"
+msgstr "Choose another region"
+
+#: templates/accounts/login.html
+msgid "Boshqa raqam kiritish"
+msgstr "Enter another number"
+
+#: templates/faq/_search_results.html
+msgid "Boshqa so'z bilan qidirib ko'ring yoki qo'llab-quvvatlash xizmatiga yozing."
+msgstr "Try a different keyword or contact our support team."
+
+#: templates/backoffice/base.html
+msgid "Boshqaruv paneli"
+msgstr "Control panel"
+
+#: templates/backoffice/home.html
+msgid "Boshqaruv paneli (1-bosqich)"
+msgstr "Control panel (stage 1)"
+
+#: templates/backoffice/base.html
+msgid "Boshqaruv paneli — KeshbekMarket"
+msgstr "Control panel — KeshbekMarket"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Bosish orqali javob matniga qo'shing:"
+msgstr "Click to insert into the answer:"
+
+#: templates/base.html
+msgid "Brauzeringiz geolokatsiyani qo'llab-quvvatlamaydi."
+msgstr "Your browser does not support geolocation."
+
+#: apps/core/middleware.py:98
+msgid "Bu IP manzildan admin panelga kirish taqiqlangan."
+msgstr "Access to the admin panel from this IP address is forbidden."
+
+#: apps/backoffice/views.py:117
+msgid "Bu admin akkauntga 2FA ulanmagan. Superuser yaratishda (`python manage.py createsuperuser`) terminalda ulang."
+msgstr "2FA is not enabled for this admin account. Configure it in the terminal via `python manage.py createsuperuser`."
+
+#: templates/faq/category.html
+msgid "Bu bo'limda hali e'lon qilingan savollar yo'q."
+msgstr "There are no published questions in this category yet."
+
+#: templates/backoffice/403.html
+msgid "Bu bo'limga kirish ruxsatingiz yo'q"
+msgstr "You do not have permission to access this section"
+
+#: templates/shops/shop_detail.html
+#, python-format
+msgid "Bu market hozircha tanlangan hudud (%(region)s) uchun yopiq."
+msgstr "This market is currently closed for the selected region (%(region)s)."
+
+#: templates/shops/shop_detail.html
+msgid "Bu marketda hozircha tovarlar yo'q."
+msgstr "This market has no products yet."
+
+#: templates/backoffice/settings.html
+msgid "Bu qiymatlar FAQ javoblari ichidagi"
+msgstr "These values inside FAQ answers"
+
+#: apps/accounts/services.py:89
+#, python-format
+msgid "Bu raqamga %(limit_minutes)s daqiqa ichida ko'pi bilan %(limit_count)s ta SMS yuborish mumkin. %(wait_minutes)s daqiqadan keyin qayta urinib ko'ring."
+msgstr "At most %(limit_count)s SMS messages can be sent to this number within %(limit_minutes)s minutes. Please try again in %(wait_minutes)s minutes."
+
+#: apps/accounts/services.py:261
+#: apps/accounts/services.py:290
+#: apps/accounts/views.py:168
+msgid "Bu telefon raqam bilan ushbu saytga kirish mumkin emas."
+msgstr "Sign-in to this site is not allowed with this phone number."
+
+#: templates/backoffice/settings.html
+msgid "Bu yozuvlar kirish sahifasida va sayt pastki qismida (footer) ko'rinadi."
+msgstr "These texts appear on the sign-in page and in the site footer."
+
+#: apps/shops/views.py:108
+#: apps/shops/views.py:43
+#: apps/shops/views.py:73
+#: templates/base.html
+#: templates/catalog/catalog_list.html
+#: templates/catalog/home.html
+msgid "Butun O'zbekiston"
+msgstr "All Uzbekistan"
+
+#: templates/catalog/home.html
+msgid "Butun O'zbekiston bo'yicha marketlar"
+msgstr "Markets across Uzbekistan"
+
+#: templates/accounts/login.html
+msgid "Butun O'zbekiston bo'ylab"
+msgstr "Across Uzbekistan"
+
+#: templates/shops/shop_detail.html
+msgid "Butun O'zbekiston bo'ylab ochiq"
+msgstr "Open across Uzbekistan"
+
+#: templates/base.html
+msgid "Butun O'zbekiston bo'ylab tez va ishonchli yetkazib berish."
+msgstr "Fast and reliable delivery across Uzbekistan."
+
+#: templates/base.html
+msgid "Butun O'zbekiston bo'ylab xizmatlar"
+msgstr "Service across Uzbekistan"
+
+#: templates/accounts/login.html
+msgid "Butun respublika bo'ylab"
+msgstr "Nationwide"
+
+#: apps/core/models.py
+msgid "Buxgalter"
+msgstr "Accountant"
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Buxoro viloyati"
+msgstr "Bukhara region"
+
+#: apps/orders/models.py:56
+#: templates/accounts/cabinet.html
+#: templates/cashback/wallet.html
+#: templates/dashboard/index.html
+#: templates/orders/order_detail.html
+#: templates/orders/order_list.html
+#: templates/partners/cabinet.html
+#: templates/payments/start.html
+msgid "Buyurtma"
+msgstr "Order"
+
+#: apps/orders/models.py:60
+#, python-format
+msgid "Buyurtma #%(id)s (%(status)s)"
+msgstr "Order #%(id)s (%(status)s)"
+
+#: apps/dashboard/views.py:71
+#, python-format
+msgid "Buyurtma #%(id)s qaytarildi."
+msgstr "Order #%(id)s marked as returned."
+
+#: apps/payments/views.py:49
+#, python-format
+msgid "Buyurtma #%(id)s to'lovi tasdiqlandi!"
+msgstr "Payment for order #%(id)s confirmed!"
+
+#: apps/orders/views.py:148
+#, python-format
+msgid "Buyurtma #%(id)s yaratildi. Endi to'lovni amalga oshiring."
+msgstr "Order #%(id)s created. Please proceed to payment."
+
+#: apps/dashboard/views.py:65
+#, python-format
+msgid "Buyurtma #%(id)s yetkazildi."
+msgstr "Order #%(id)s marked as delivered."
+
+#: apps/dashboard/views.py:59
+#, python-format
+msgid "Buyurtma #%(id)s yuborildi."
+msgstr "Order #%(id)s marked as shipped."
+
+#: apps/orders/services.py:127
+msgid "Buyurtma avval to'langan yoki yuborilgan bo'lishi kerak."
+msgstr "The order must be paid or shipped first."
+
+#: apps/orders/views.py:98
+msgid "Buyurtma berish uchun savatga tovar qo'shing."
+msgstr "Add products to your cart to place an order."
+
+#: templates/orders/checkout.html
+msgid "Buyurtma berish va to'lash"
+msgstr "Place order and pay"
+
+#: apps/payments/views.py:98
+msgid "Buyurtma topilmadi."
+msgstr "Order not found."
+
+#: templates/orders/cart.html
+msgid "Buyurtma xulosasi"
+msgstr "Order summary"
+
+#: templates/faq/home.html
+msgid "Buyurtma, yetkazib berish, to'lov, qaytarish va keshbek bo'yicha eng ko'p so'raladigan savollar."
+msgstr "Frequently asked questions about orders, delivery, payments, returns, and cashback."
+
+#: apps/backoffice/services.py:14
+#: apps/orders/models.py:57
+#: templates/accounts/_sidebar.html
+#: templates/base.html
+#: templates/orders/order_detail.html
+#: templates/orders/order_list.html
+#: templates/partners/cabinet.html
+msgid "Buyurtmalar"
+msgstr "Orders"
+
+#: templates/orders/order_detail.html
+msgid "Buyurtmalarga qaytish"
+msgstr "Back to orders"
+
+#: templates/accounts/cabinet.html
+#: templates/base.html
+msgid "Buyurtmalarim"
+msgstr "My orders"
+
+#: templates/orders/order_list.html
+msgid "Buyurtmalaringiz holati va yetkazib berish jarayonini kuzating"
+msgstr "Track your order status and delivery progress"
+
+#: templates/orders/checkout.html
+msgid "Buyurtmani rasmiylashtirish"
+msgstr "Checkout"
+
+#: templates/orders/checkout.html
+msgid "Buyurtmani rasmiylashtirish — KeshbekMarket"
+msgstr "Checkout — KeshbekMarket"
+
+#: templates/backoffice/faq/_subnav.html
+msgid "CSV eksport"
+msgstr "Export CSV"
+
+#: templates/accounts/_sidebar.html
+msgid "Chat"
+msgstr "Chat"
+
+#: templates/accounts/_sidebar.html
+#: templates/backoffice/base.html
+#: templates/base.html
+#: templates/partner_base.html
+msgid "Chiqish"
+msgstr "Sign out"
+
+#: templates/partners/cabinet.html
+msgid "Daromadlar tarixi"
+msgstr "Earnings history"
+
+#: templates/accounts/login.html
+#, python-format
+msgid "Davom etgan holda men <a href=\"%(privacy_url)s\" target=\"_blank\" rel=\"noopener\" class=\"font-semibold text-brand-700 underline hover:text-brand-800\">Shaxsiy ma'lumotlarni qayta ishlash siyosati</a>ga rozilik bildiraman va <a href=\"%(offer_url)s\" target=\"_blank\" rel=\"noopener\" class=\"font-semibold text-brand-700 underline hover:text-brand-800\">Ommaviy oferta</a> bilan roziman."
+msgstr "By continuing, I agree to the <a href=\"%(privacy_url)s\" target=\"_blank\" rel=\"noopener\" class=\"font-semibold text-brand-700 underline hover:text-brand-800\">Privacy Policy</a> and accept the <a href=\"%(offer_url)s\" target=\"_blank\" rel=\"noopener\" class=\"font-semibold text-brand-700 underline hover:text-brand-800\">Terms of Service</a>."
+
+#: templates/backoffice/login.html
+msgid "Davom etish"
+msgstr "Continue"
+
+#: templates/accounts/login.html
+msgid "Davom etish uchun telefon raqamingizni kiriting"
+msgstr "Enter your phone number to continue"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Dinamik o'zgaruvchilar"
+msgstr "Dynamic variables"
+
+#: apps/backoffice/faq_views.py:306
+#, python-format
+msgid "Diqqat: noma'lum o'zgaruvchilar topildi (bo'sh chiqariladi): %(vars)s"
+msgstr "Warning: unknown variables found (will render empty): %(vars)s"
+
+#: apps/orders/services.py:31
+msgid "Do'kon faol emas."
+msgstr "The shop is inactive."
+
+#: apps/backoffice/services.py:13
+msgid "Do'konlar va hududlar"
+msgstr "Shops and regions"
+
+#: templates/cashback/wallet.html
+msgid "Do'stingiz shu havola orqali ro'yxatdan o'tib keshbek paketini sotib olsa, sizga 10% keshbek tushadi."
+msgstr "When a friend signs up via this link and buys a cashback package, you earn 10% cashback."
+
+#: templates/catalog/home.html
+msgid "Do'stlaringizni taklif qiling, keshbek paketlaridan 10% bonus jamg'aring va paket narxining 100% igacha balansdan to'lang."
+msgstr "Invite friends, earn a 10% bonus on cashback packages, and pay up to 100% of a package price from your balance."
+
+#: templates/accounts/login.html
+msgid "Do'stlaringizni taklif qiling, keshbek to'plang va undan keyingi xaridlarda to'liq foydalaning."
+msgstr "Invite friends, collect cashback, and redeem it in full on future purchases."
+
+#: apps/faq/models.py:33
+#: templates/backoffice/faq/dashboard.html
+msgid "E'lon qilingan"
+msgstr "Published"
+
+#: templates/backoffice/faq/item_list.html
+msgid "E'lon qilish"
+msgstr "Publish"
+
+#: apps/backoffice/faq_views.py:255
+msgid "E'lon qilish huquqingiz yo'q — qoralama sifatida saqlandi."
+msgstr "You do not have publish permission — saved as draft."
+
+#: apps/backoffice/faq_views.py:124
+msgid "E'lon qilish uchun ruxsatingiz yo'q."
+msgstr "You do not have permission to publish."
+
+#: templates/accounts/cabinet.html
+msgid "Email"
+msgstr "Email"
+
+#: apps/accounts/views.py:322
+msgid "Email manzil noto'g'ri kiritilgan."
+msgstr "Invalid email address."
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Eng ko'p ko'rilgan savollar"
+msgstr "Most viewed questions"
+
+#: templates/backoffice/faq/feedback.html
+msgid "Eng ko'p qidirilgan so'zlar"
+msgstr "Top search queries"
+
+#: templates/faq/home.html
+msgid "Eng ko'p so'raladigan savollar"
+msgstr "Frequently asked questions"
+
+#: templates/dashboard/index.html
+msgid "Eng ko'p sotilgan tovarlar"
+msgstr "Best-selling products"
+
+#: templates/accounts/login.html
+msgid "Eng sara takliflar —"
+msgstr "Top offers —"
+
+#: config/settings/base.py:149
+msgid "English"
+msgstr "English"
+
+#: apps/accounts/models.py:59
+#: templates/accounts/cabinet.html
+msgid "Erkak"
+msgstr "Male"
+
+#: templates/orders/checkout.html
+msgid "F.I.Sh"
+msgstr "Full name"
+
+#: templates/backoffice/faq/dashboard.html
+msgid "FAQ Dashboard — KeshbekAdmin"
+msgstr "FAQ Dashboard — KeshbekAdmin"
+
+#: apps/faq/models.py:23
+msgid "FAQ bo'limi"
+msgstr "FAQ category"
+
+#: apps/faq/models.py:24
+#: templates/backoffice/faq/categories.html
+msgid "FAQ bo'limlari"
+msgstr "FAQ categories"
+
+#: templates/backoffice/faq/categories.html
+msgid "FAQ bo'limlari — KeshbekAdmin"
+msgstr "FAQ categories — KeshbekAdmin"
+
+#: apps/backoffice/faq_views.py:589
+msgid "FAQ boshlang'ich savollari yuklandi."
+msgstr "Starter FAQ items have been loaded."
+
+#: templates/backoffice/faq/feedback.html
+msgid "FAQ fikr va qidiruvlar — KeshbekAdmin"
+msgstr "FAQ feedback & searches — KeshbekAdmin"
+
+#: templates/backoffice/faq/item_list.html
+msgid "FAQ savol-javoblar — KeshbekAdmin"
+msgstr "FAQ items — KeshbekAdmin"
+
+#: templates/accounts/cabinet.html
+#: templates/accounts/login.html
+msgid "Familiya"
+msgstr "Last name"
+
+#: templates/accounts/cabinet.html
+msgid "Familiyangiz"
+msgstr "Your last name"
+
+#: templates/backoffice/faq/categories.html
+#: templates/orders/order_list.html
+msgid "Faol"
+msgstr "Active"
+
+#: templates/backoffice/settings.html
+msgid "Faol tovarlar topilmadi."
+msgstr "No active products found."
+
+#: templates/accounts/legal_placeholder.html
+msgid "Faqat keshbek paketi deb belgilangan tovarlardan to'lov tasdiqlangach bevosita taklif qilgan mijozga hisoblanadi. Naqd pulga yechib olinmaydi."
+msgstr "Awarded only on products marked as cashback packages directly to the referring customer after payment confirmation. Cannot be withdrawn as cash."
+
+#: apps/accounts/views.py:353
+msgid "Faqat rasm faylini (JPG, PNG, WEBP) yuklang."
+msgstr "Please upload an image file only (JPG, PNG, WEBP)."
+
+#: apps/orders/services.py:113
+msgid "Faqat to'langan buyurtmani yuborilgan deb belgilash mumkin."
+msgstr "Only a paid order can be marked as shipped."
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Farg'ona viloyati"
+msgstr "Fergana region"
+
+#: templates/backoffice/faq/revisions.html
+msgid "Farq (diff)"
+msgstr "Diff"
+
+#: templates/backoffice/faq/revisions.html
+#, python-format
+msgid "Farq: v%(num)s → joriy"
+msgstr "Diff: v%(num)s → current"
+
+#: templates/backoffice/faq/_subnav.html
+msgid "Fikr va qidiruvlar"
+msgstr "Feedback & searches"
+
+#: templates/backoffice/faq/feedback.html
+msgid "Fikr-mulohazalar"
+msgstr "Feedback"
+
+#: templates/faq/_feedback_widget.html
+msgid "Fikringiz qabul qilindi, rahmat!"
+msgstr "Your feedback has been recorded, thank you!"
+
+#: templates/backoffice/faq/feedback.html
+msgid "Fikrlar yo'q."
+msgstr "No feedback yet."
+
+#: templates/backoffice/audit_list.html
+#: templates/backoffice/faq/item_list.html
+msgid "Filtr"
+msgstr "Filter"
+
+#: templates/catalog/catalog_list.html
+msgid "Filtrlarni tozalash"
+msgstr "Clear filters"
+
+#: apps/accounts/models.py:120
+#: templates/accounts/cabinet.html
+msgid "Foydalanuvchi"
+msgstr "User"
+
+#: apps/accounts/models.py:121
+msgid "Foydalanuvchilar"
+msgstr "Users"
+
+#: templates/backoffice/faq/feedback.html
+msgid "Foydali"
+msgstr "Helpful"
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Foydalilik"
+msgstr "Helpfulness"
+
+#: templates/accounts/login.html
+msgid "GPS aniqlanmoqda..."
+msgstr "Detecting GPS..."
+
+#: templates/accounts/login.html
+msgid "GPS orqali aniqlandi."
+msgstr "Detected via GPS."
+
+#: templates/accounts/login.html
+msgid "GPS ruxsati berilmadi. Keyinroq kabinetda yangilashingiz mumkin."
+msgstr "GPS permission denied. You can update it later in your account."
+
+#: templates/backoffice/faq/feedback.html
+#: templates/faq/_feedback_widget.html
+msgid "Ha"
+msgstr "Yes"
+
+#: templates/backoffice/faq/categories.html
+msgid "Hali bo'limlar yo'q."
+msgstr "No categories yet."
+
+#: templates/accounts/cabinet.html
+msgid "Hali buyurtmalar yo'q."
+msgstr "No orders yet."
+
+#: templates/partners/cabinet.html
+msgid "Hali daromadlar yo'q."
+msgstr "No earnings yet."
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Hali izohlar yo'q."
+msgstr "No comments yet."
+
+#: templates/cashback/wallet.html
+msgid "Hali keshbek tranzaksiyalari yo'q"
+msgstr "No cashback transactions yet"
+
+#: templates/orders/order_detail.html
+msgid "Hali kiritilmagan"
+msgstr "Not added yet"
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Hali ma'lumot yo'q."
+msgstr "No data yet."
+
+#: templates/backoffice/faq/feedback.html
+msgid "Hali qidiruv tarixi yo'q."
+msgstr "No search history yet."
+
+#: templates/dashboard/index.html
+msgid "Hali sotuvlar yo'q."
+msgstr "No sales yet."
+
+#: templates/backoffice/home.html
+msgid "Hali yozuv yo'q."
+msgstr "No records yet."
+
+#: templates/partners/apply.html
+msgid "Hamkorlik dasturiga qo'shiling"
+msgstr "Join the partner program"
+
+#: templates/dashboard/index.html
+msgid "Hamma tovarlar yetarli."
+msgstr "All products are well stocked."
+
+#: templates/backoffice/faq/feedback.html
+msgid "Hammasi"
+msgstr "All"
+
+#: templates/catalog/favorites.html
+msgid "Hammasini tozalash"
+msgstr "Clear all"
+
+#: templates/accounts/login.html
+msgid "Hamyonbop narxlar"
+msgstr "Fair prices"
+
+#: templates/accounts/cabinet.html
+msgid "Hamyonni ko'rish"
+msgstr "View wallet"
+
+#: templates/faq/detail.html
+msgid "Havola nusxalandi"
+msgstr "Link copied"
+
+#: templates/faq/detail.html
+#: templates/faq/home.html
+msgid "Havolani nusxalash"
+msgstr "Copy link"
+
+#: apps/core/models.py
+#: templates/accounts/login.html
+msgid "Himoyalangan ulanish"
+msgstr "Protected connection"
+
+#: templates/orders/checkout.html
+msgid "Hisob-kitob"
+msgstr "Order breakdown"
+
+#: apps/backoffice/services.py:26
+msgid "Hisobotlar"
+msgstr "Reports"
+
+#: templates/backoffice/base.html
+msgid "Hisobotlar (v1)"
+msgstr "Reports (v1)"
+
+#: templates/dashboard/index.html
+msgid "Hisobotlar va Boshqaruv"
+msgstr "Reports and Management"
+
+#: templates/backoffice/faq/categories.html
+#: templates/backoffice/faq/item_form.html
+#: templates/backoffice/faq/item_list.html
+#: templates/cashback/wallet.html
+#: templates/dashboard/index.html
+#: templates/partners/cabinet.html
+msgid "Holat"
+msgstr "Status"
+
+#: templates/faq/home.html
+msgid "Hozircha e'lon qilingan savollar yo'q"
+msgstr "No published questions yet"
+
+#: templates/catalog/home.html
+msgid "Hozircha tovarlar qo'shilmagan."
+msgstr "No products added yet."
+
+#: templates/catalog/product_detail.html
+msgid "Hozirda omborda mavjud emas"
+msgstr "Currently out of stock"
+
+#: templates/accounts/cabinet.html
+#: templates/accounts/login.html
+#: templates/catalog/catalog_list.html
+msgid "Hudud"
+msgstr "Region"
+
+#: templates/accounts/login.html
+msgid "Hududingizdagi punktga yetib boradi"
+msgstr "Arrives at a pickup point in your region"
+
+#: templates/catalog/home.html
+msgid "Hududingizga yetkazib berish kafolatlangan do'konlar"
+msgstr "Shops with guaranteed delivery to your region"
+
+#: templates/base.html
+msgid "Hududingizni tanlang"
+msgstr "Select your region"
+
+#: templates/catalog/home.html
+msgid "Hududiy market"
+msgstr "Regional market"
+
+#: templates/shops/shop_detail.html
+msgid "Hududlar:"
+msgstr "Regions:"
+
+#: templates/catalog/home.html
+msgid "Hududni almashtirish"
+msgstr "Change region"
+
+#: templates/catalog/product_detail.html
+#: templates/shops/shop_detail.html
+msgid "Hududni o'zgartirish"
+msgstr "Change region"
+
+#: templates/catalog/home.html
+msgid "Hududni tekshirish"
+msgstr "Check region"
+
+#: apps/backoffice/services.py:20
+msgid "Huquqiy hujjatlar"
+msgstr "Legal documents"
+
+#: templates/accounts/login.html
+msgid "IP lokatsiya orqali aniqlandi."
+msgstr "Detected via IP location."
+
+#: apps/accounts/models.py:158
+msgid "IP manzil"
+msgstr "IP address"
+
+#: apps/faq/models.py:9
+msgid "Ikkalasi"
+msgstr "Both"
+
+#: apps/accounts/services.py:253
+msgid "Iltimos, ism va familiyangizni to'liq kiriting."
+msgstr "Please enter both your first and last name."
+
+#: apps/partners/views.py:20
+msgid "Iltimos, qanday tarqatishingiz haqida yozing."
+msgstr "Please describe how you plan to promote the platform."
+
+#: apps/payments/services.py:91
+msgid "Imzo (signature) noto'g'ri."
+msgstr "Invalid signature."
+
+#: templates/backoffice/faq/item_form.html
+msgid "Inglizcha tarjima (ixtiyoriy)"
+msgstr "English translation (optional)"
+
+#: templates/accounts/cabinet.html
+msgid "Ish joyi manzili (ixtiyoriy)"
+msgstr "Work address (optional)"
+
+#: apps/accounts/models.py:74
+#: templates/accounts/cabinet.html
+msgid "Ish manzili"
+msgstr "Work address"
+
+#: templates/backoffice/settings.html
+msgid "Ish vaqti"
+msgstr "Support hours"
+
+#: templates/faq/home.html
+msgid "Ish vaqti:"
+msgstr "Working hours:"
+
+#: apps/cashback/models.py:9
+msgid "Ishlatilgan"
+msgstr "Spent"
+
+#: apps/cashback/models.py:14
+#: templates/cashback/wallet.html
+msgid "Ishlatish mumkin"
+msgstr "Available"
+
+#: templates/accounts/cabinet.html
+#: templates/accounts/login.html
+#: templates/backoffice/roles.html
+msgid "Ism"
+msgstr "First name"
+
+#: templates/accounts/cabinet.html
+msgid "Ismingiz"
+msgstr "Your first name"
+
+#: templates/accounts/login.html
+msgid "Istalgan hududga tez va ishonchli yetkazib berish. Buyurtmalaringizni qulay tarzda kuzatib boring."
+msgstr "Fast and reliable delivery to any region. Easily track your orders."
+
+#: templates/backoffice/faq/feedback.html
+#: templates/backoffice/faq/revisions.html
+#: templates/dashboard/index.html
+msgid "Izoh"
+msgstr "Note"
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Jami savollar"
+msgstr "Total questions"
+
+#: templates/dashboard/index.html
+msgid "Jami summa:"
+msgstr "Total amount:"
+
+#: templates/orders/cart.html
+#: templates/orders/order_detail.html
+msgid "Jami:"
+msgstr "Total:"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Javob (O'zbekcha) *"
+msgstr "Answer (Uzbek) *"
+
+#: templates/faq/_feedback_widget.html
+msgid "Javob foydali bo'ldimi?"
+msgstr "Was this answer helpful?"
+
+#: templates/backoffice/faq/_preview.html
+msgid "Javob matnini yozsangiz shu yerda ko'rinadi..."
+msgstr "Your answer preview will appear here as you type..."
+
+#: templates/backoffice/faq/dashboard.html
+#: templates/backoffice/faq/feedback.html
+msgid "Javob topilmagan qidiruvlar"
+msgstr "Zero-result searches"
+
+#: templates/faq/home.html
+msgid "Javob topmadingizmi?"
+msgstr "Didn't find an answer?"
+
+#: templates/faq/home.html
+msgid "Javobni o'qish"
+msgstr "Read answer"
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Javobsiz qidiruvlar yo'q — ajoyib!"
+msgstr "No zero-result searches — great!"
+
+#: templates/backoffice/faq/feedback.html
+msgid "Javobsiz qidiruvlar yo'q."
+msgstr "No zero-result searches."
+
+#: apps/accounts/models.py:76
+#: templates/accounts/cabinet.html
+msgid "Jins"
+msgstr "Gender"
+
+#: apps/accounts/views.py:339
+msgid "Jins qiymati noto'g'ri."
+msgstr "Invalid gender value."
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Jizzax viloyati"
+msgstr "Jizzakh region"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Jonli ko'rinish (Preview)"
+msgstr "Live preview"
+
+#: templates/accounts/login.html
+msgid "Joylashuv aniqlanmadi"
+msgstr "Location not detected"
+
+#: templates/base.html
+msgid "Joylashuv aniqlanmoqda..."
+msgstr "Detecting location..."
+
+#: templates/base.html
+msgid "Joylashuvga ruxsat berilmadi. Ro'yxatdan viloyatingizni tanlang."
+msgstr "Location access denied. Please choose your region from the list."
+
+#: templates/base.html
+msgid "Joylashuvni aniqlash"
+msgstr "Detect location"
+
+#: apps/backoffice/views.py:145
+msgid "Juda ko'p noto'g'ri 2FA urinish. 15 daqiqa kuting."
+msgstr "Too many failed 2FA attempts. Please wait 15 minutes."
+
+#: apps/backoffice/views.py:82
+msgid "Juda ko'p noto'g'ri urinish. 15 daqiqadan keyin qayta urinib ko'ring."
+msgstr "Too many failed attempts. Please try again in 15 minutes."
+
+#: templates/partners/apply.html
+msgid "Karta raqami (oylik to'lov uchun)"
+msgstr "Card number (for monthly payouts)"
+
+#: apps/partners/views.py:46
+msgid "Karta raqami yangilandi."
+msgstr "Card number updated."
+
+#: templates/partners/cabinet.html
+msgid "Kartani saqlash"
+msgstr "Save card"
+
+#: templates/base.html
+#: templates/catalog/catalog_list.html
+msgid "Katalog"
+msgstr "Catalog"
+
+#: templates/orders/cart.html
+msgid "Katalogdan o'zingizga yoqqan tovarlarni tanlang"
+msgstr "Choose products you like from the catalog"
+
+#: templates/orders/cart.html
+msgid "Katalogni ko'rish"
+msgstr "Browse catalog"
+
+#: templates/catalog/home.html
+msgid "Katalogni ochish"
+msgstr "Open catalog"
+
+#: apps/backoffice/services.py:12
+#: templates/catalog/catalog_list.html
+msgid "Kategoriyalar"
+msgstr "Categories"
+
+#: templates/accounts/login.html
+msgid "Keng tanlov"
+msgstr "Wide selection"
+
+#: templates/backoffice/403.html
+msgid "Kerakli ruxsat:"
+msgstr "Required permission:"
+
+#: apps/backoffice/services.py:17
+#: templates/base.html
+#: templates/catalog/_product_card.html
+msgid "Keshbek"
+msgstr "Cashback"
+
+#: templates/dashboard/index.html
+msgid "Keshbek (10%)"
+msgstr "Cashback (10%)"
+
+#: templates/dashboard/index.html
+msgid "Keshbek (ishlatish mumkin):"
+msgstr "Cashback (available):"
+
+#: templates/dashboard/index.html
+msgid "Keshbek (kutilmoqda):"
+msgstr "Cashback (pending):"
+
+#: templates/orders/cart.html
+msgid "Keshbek 10%"
+msgstr "Cashback 10%"
+
+#: templates/accounts/cabinet.html
+msgid "Keshbek balansi"
+msgstr "Cashback balance"
+
+#: templates/orders/checkout.html
+#, python-format
+msgid "Keshbek balansidan foydalanish (maksimum: %(amount)s so'm)"
+msgstr "Use cashback balance (max: %(amount)s UZS)"
+
+#: templates/accounts/login.html
+msgid "Keshbek bonus"
+msgstr "Cashback bonus"
+
+#: templates/accounts/_sidebar.html
+#: templates/cashback/wallet.html
+msgid "Keshbek hamyoni"
+msgstr "Cashback wallet"
+
+#: templates/cashback/wallet.html
+msgid "Keshbek hamyoni — KeshbekMarket"
+msgstr "Cashback wallet — KeshbekMarket"
+
+#: templates/orders/order_detail.html
+msgid "Keshbek ishlatildi:"
+msgstr "Cashback used:"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "Keshbek paketi — Do'stingiz uchun %(bonus)s so'm bonus!"
+msgstr "Cashback package — %(bonus)s UZS bonus for your friend!"
+
+#: templates/base.html
+msgid "Keshbek paketlar (10%)"
+msgstr "Cashback packages (10%)"
+
+#: templates/catalog/catalog_list.html
+msgid "Keshbek paketlari"
+msgstr "Cashback packages"
+
+#: templates/catalog/home.html
+msgid "Keshbek paketlari (10% bonus)"
+msgstr "Cashback packages (10% bonus)"
+
+#: templates/base.html
+#: templates/catalog/home.html
+msgid "Keshbek paketlari (10%)"
+msgstr "Cashback packages (10%)"
+
+#: templates/catalog/home.html
+msgid "Keshbek paketlarini tanlang va bonuslaringizdan to'liq foydalaning"
+msgstr "Choose cashback packages and redeem your bonuses in full"
+
+#: templates/cashback/wallet.html
+msgid "Keshbek paketlarini xarid qilishda 100% gacha ishlatiladi"
+msgstr "Covers up to 100% when purchasing cashback packages"
+
+#: apps/cashback/models.py:48
+msgid "Keshbek tranzaksiya"
+msgstr "Cashback transaction"
+
+#: apps/cashback/models.py:49
+msgid "Keshbek tranzaksiyalar"
+msgstr "Cashback transactions"
+
+#: templates/base.html
+#: templates/catalog/home.html
+msgid "KeshbekMarket — Xaridingizdan 100% Keshbek"
+msgstr "KeshbekMarket — 100% Cashback on Purchases"
+
+#: templates/backoffice/audit_list.html
+#: templates/backoffice/faq/item_list.html
+msgid "Keyingi"
+msgstr "Next"
+
+#: templates/accounts/login.html
+msgid "Keyinroq kabinetda hududingizni yangilashingiz mumkin."
+msgstr "You can update your region later in your cabinet."
+
+#: templates/backoffice/faq/revisions.html
+#: templates/backoffice/home.html
+msgid "Kim"
+msgstr "Who"
+
+#: apps/accounts/models.py:94
+msgid "Kim taklif qilgan"
+msgstr "Referred by"
+
+#: templates/base.html
+#: templates/partner_base.html
+msgid "Kirish"
+msgstr "Sign in"
+
+#: templates/backoffice/settings.html
+msgid "Kirish sahifasi 2-slayd reklama tovarlari"
+msgstr "Featured products for login slide 2"
+
+#: templates/accounts/login.html
+msgid "Kirish va ro'yxatdan o'tish — KeshbekMarket"
+msgstr "Sign in & Register — KeshbekMarket"
+
+#: templates/accounts/cabinet.html
+msgid "Ko'cha, uy, xonadon..."
+msgstr "Street, building, apartment..."
+
+#: apps/accounts/services.py:38
+#, python-format
+msgid "Ko'p noto'g'ri urinish sababli IP manzilingiz vaqtincha bloklangan. %(minutes)s daqiqadan keyin qayta urinib ko'ring."
+msgstr "Due to too many failed attempts, your IP is temporarily blocked. Please try again in %(minutes)s minutes."
+
+#: templates/dashboard/index.html
+msgid "Ko'rish"
+msgstr "View"
+
+#: templates/backoffice/faq/dashboard.html
+#: templates/backoffice/faq/item_list.html
+msgid "Ko'rishlar"
+msgstr "Views"
+
+#: apps/accounts/services.py:107
+#, python-format
+msgid "Kod allaqachon yuborilgan. %(wait_label)sdan keyin qayta urinib ko'ring."
+msgstr "A code has already been sent. Please try again in %(wait_label)s."
+
+#: apps/accounts/services.py:202
+msgid "Kod muddati tugagan. Yangi kod so'rang."
+msgstr "The code has expired. Please request a new one."
+
+#: apps/accounts/services.py:230
+#, python-format
+msgid "Kod noto'g'ri. Qolgan urinishlar: %(remaining)s"
+msgstr "Invalid code. Remaining attempts: %(remaining)s"
+
+#: templates/partners/cabinet.html
+msgid "Kod:"
+msgstr "Code:"
+
+#: templates/cashback/wallet.html
+msgid "Kodingiz:"
+msgstr "Your code:"
+
+#: templates/base.html
+msgid "Kodlar va sertifikatlar"
+msgstr "Codes and certificates"
+
+#: templates/base.html
+msgid "Kodlar va sertifikatlar tez kunda ishga tushadi"
+msgstr "Codes and certificates are coming soon"
+
+#: templates/accounts/login.html
+msgid "Kodni qayta yuborish"
+msgstr "Resend code"
+
+#: templates/backoffice/settings.html
+msgid "Kompaniya nomi"
+msgstr "Company name"
+
+#: apps/backoffice/services.py:22
+msgid "Kontent"
+msgstr "Content"
+
+#: apps/core/models.py
+msgid "Kontent menejer"
+msgstr "Content manager"
+
+#: templates/accounts/login.html
+msgid "Kundalik va sara tovarlar bir joyda"
+msgstr "Everyday and curated products in one place"
+
+#: apps/partners/models.py:48
+#: apps/payments/models.py:12
+msgid "Kutilmoqda"
+msgstr "Pending"
+
+#: templates/cashback/wallet.html
+msgid "Kutilmoqda (7 kun)"
+msgstr "Pending (7 days)"
+
+#: apps/cashback/models.py:13
+msgid "Kutilmoqda (qaytarish muddati)"
+msgstr "Pending (return window)"
+
+#: templates/partners/cabinet.html
+msgid "Kutilmoqda / Tayyor"
+msgstr "Pending / Ready"
+
+#: templates/catalog/home.html
+msgid "MAXSUS TAKLIF"
+msgstr "SPECIAL OFFER"
+
+#: templates/base.html
+msgid "Ma'lumotlar"
+msgstr "Information"
+
+#: templates/accounts/login.html
+msgid "Ma'lumotlaringiz"
+msgstr "Your details"
+
+#: templates/base.html
+msgid "Mahsulotlar va keshbek paketlarini qidirish..."
+msgstr "Search products and cashback packages..."
+
+#: apps/payments/views.py:76
+msgid "Majburiy maydonlar yetishmaydi."
+msgstr "Required fields are missing."
+
+#: apps/accounts/models.py:73
+#: templates/accounts/cabinet.html
+msgid "Manzil"
+msgstr "Address"
+
+#: templates/orders/cart.html
+msgid "Market:"
+msgstr "Market:"
+
+#: templates/backoffice/settings.html
+msgid "Masalan:"
+msgstr "For example:"
+
+#: templates/partners/apply.html
+msgid "Masalan: Telegram kanalim bor (15 ming obunachi)..."
+msgstr "For example: I run a Telegram channel (15k subscribers)..."
+
+#: templates/backoffice/faq/item_form.html
+msgid "Masalan: qaytarish muddati yangilandi"
+msgstr "For example: updated return period"
+
+#: templates/catalog/home.html
+msgid "Mashhur tovarlar"
+msgstr "Popular products"
+
+#: templates/backoffice/faq/revisions.html
+msgid "Matn farqi yo'q."
+msgstr "No text differences."
+
+#: templates/accounts/login.html
+#: templates/base.html
+msgid "Maxfiylik siyosati"
+msgstr "Privacy policy"
+
+#: apps/core/models.py
+msgid "Menejer"
+msgstr "Manager"
+
+#: templates/orders/order_list.html
+msgid "Mening buyurtmalarim"
+msgstr "My orders"
+
+#: templates/orders/order_list.html
+msgid "Mening buyurtmalarim — KeshbekMarket"
+msgstr "My orders — KeshbekMarket"
+
+#: templates/accounts/cabinet.html
+msgid "Mening hududim"
+msgstr "My region"
+
+#: templates/accounts/cabinet.html
+msgid "Mening ma'lumotlarim"
+msgstr "My details"
+
+#: templates/accounts/_sidebar.html
+msgid "Mening sharhlarim"
+msgstr "My reviews"
+
+#: templates/accounts/_sidebar.html
+msgid "Mening sharhlarim tez kunda ishga tushadi"
+msgstr "My reviews are coming soon"
+
+#: apps/faq/models.py:7
+#: templates/dashboard/index.html
+msgid "Mijoz"
+msgstr "Customer"
+
+#: apps/backoffice/services.py:16
+msgid "Mijozlar"
+msgstr "Customers"
+
+#: templates/backoffice/faq/feedback.html
+msgid "Mijozlar fikrlari va qidiruv analitikasi"
+msgstr "Customer feedback and search analytics"
+
+#: templates/accounts/login.html
+msgid "Mos kelmasa bemalol qaytarish"
+msgstr "Easy returns if it doesn't fit"
+
+#: templates/faq/_search_results.html
+msgid "Mos savol topilmadi"
+msgstr "No matching questions found"
+
+#: templates/catalog/product_detail.html
+msgid "Muddat:"
+msgstr "Delivery time:"
+
+#: apps/cashback/models.py:10
+msgid "Muddati o'tgan"
+msgstr "Expired"
+
+#: templates/orders/checkout.html
+msgid "Mumkin bo'lgan keshbek:"
+msgstr "Available cashback:"
+
+#: apps/payments/models.py:13
+msgid "Muvaffaqiyatli"
+msgstr "Succeeded"
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Namangan viloyati"
+msgstr "Namangan region"
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Navoiy viloyati"
+msgstr "Navoi region"
+
+#: templates/faq/_feedback_widget.html
+msgid "Nimani yaxshilaylik?"
+msgstr "What can we improve?"
+
+#: templates/backoffice/faq/categories.html
+msgid "Nofaol"
+msgstr "Inactive"
+
+#: templates/accounts/cabinet.html
+msgid "Noma'lum"
+msgstr "Unknown"
+
+#: templates/backoffice/faq/categories.html
+msgid "Nomi (Inglizcha)"
+msgstr "Title (English)"
+
+#: templates/backoffice/faq/categories.html
+msgid "Nomi (O'zbekcha) *"
+msgstr "Title (Uzbek) *"
+
+#: templates/backoffice/faq/categories.html
+msgid "Nomi (Ruscha)"
+msgstr "Title (Russian)"
+
+#: apps/payments/services.py:88
+msgid "Noto'g'ri to'lov tizimi."
+msgstr "Invalid payment provider."
+
+#: templates/orders/order_detail.html
+msgid "Nusxa"
+msgstr "Copy"
+
+#: templates/cashback/wallet.html
+#: templates/partners/cabinet.html
+msgid "Nusxalash"
+msgstr "Copy"
+
+#: templates/backoffice/faq/categories.html
+#: templates/orders/cart.html
+msgid "O'chirish"
+msgstr "Delete"
+
+#: templates/backoffice/faq/categories.html
+msgid "O'chirishga ishonchingiz komilmi?"
+msgstr "Are you sure you want to delete this?"
+
+#: templates/catalog/product_detail.html
+msgid "O'xshash tovarlar"
+msgstr "Similar products"
+
+#: config/settings/base.py:147
+msgid "O'zbekcha"
+msgstr "O'zbekcha"
+
+#: apps/backoffice/faq_views.py:252
+msgid "O'zbekcha savol va javob matni kiritilishi shart."
+msgstr "Uzbek question and answer text are required."
+
+#: templates/base.html
+msgid "O'zbekiston hududi aniqlanmadi, ro'yxatdan tanlang."
+msgstr "No Uzbekistan region detected, please select from the list."
+
+#: templates/backoffice/faq/item_form.html
+msgid "O'zgarish izohi (versiyalar tarixiga yoziladi)"
+msgstr "Change note (recorded in revision history)"
+
+#: templates/backoffice/audit_list.html
+msgid "O'zgarishlar"
+msgstr "Changes"
+
+#: templates/accounts/cabinet.html
+msgid "O'zgarishlarni saqlash"
+msgstr "Save changes"
+
+#: templates/accounts/cabinet.html
+#: templates/catalog/catalog_list.html
+#: templates/catalog/home.html
+msgid "O'zgartirish"
+msgstr "Edit"
+
+#: templates/orders/cart.html
+msgid "OK"
+msgstr "OK"
+
+#: templates/backoffice/audit_list.html
+#: templates/backoffice/home.html
+msgid "Obyekt"
+msgstr "Object"
+
+#: templates/catalog/home.html
+msgid "Ochiq marketlar"
+msgstr "Open markets"
+
+#: templates/catalog/product_detail.html
+msgid "Og'irlik:"
+msgstr "Weight:"
+
+#: templates/backoffice/faq/_preview.html
+msgid "Ogohlantirish:"
+msgstr "Warning:"
+
+#: templates/backoffice/audit_list.html
+#: templates/backoffice/faq/item_list.html
+msgid "Oldingi"
+msgstr "Previous"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "Omborda %(count)s dona bor"
+msgstr "%(count)s in stock"
+
+#: apps/orders/cart.py:54
+#: apps/orders/cart.py:73
+#, python-format
+msgid "Omborda faqat %(count)s dona qolgan."
+msgstr "Only %(count)s left in stock."
+
+#: apps/orders/cart.py:38
+msgid "Omborda yetarli tovar yo'q."
+msgstr "Not enough stock available."
+
+#: templates/accounts/login.html
+msgid "Ommabop keshbek paketlari"
+msgstr "Popular cashback packages"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Ommaviy amal..."
+msgstr "Bulk action..."
+
+#: templates/accounts/login.html
+#: templates/base.html
+msgid "Ommaviy oferta"
+msgstr "Terms of service"
+
+#: apps/accounts/views.py:289
+msgid "Ommaviy oferta (Foydalanish shartlari)"
+msgstr "Public Offer (Terms of Service)"
+
+#: apps/core/models.py
+msgid "Operator"
+msgstr "Operator"
+
+#: templates/accounts/legal_placeholder.html
+#: templates/backoffice/2fa_verify.html
+msgid "Orqaga"
+msgstr "Back"
+
+#: templates/accounts/login.html
+msgid "Oson qaytarish"
+msgstr "Easy returns"
+
+#: templates/backoffice/roles.html
+msgid "Oxirgi IP"
+msgstr "Last IP"
+
+#: templates/backoffice/home.html
+msgid "Oxirgi audit yozuvlari"
+msgstr "Recent audit entries"
+
+#: templates/accounts/cabinet.html
+#: templates/dashboard/index.html
+msgid "Oxirgi buyurtmalar"
+msgstr "Recent orders"
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Oxirgi mijoz izohlari"
+msgstr "Recent customer feedback"
+
+#: templates/catalog/home.html
+msgid "Paket narxigacha 100%"
+msgstr "Up to 100% of package price"
+
+#: templates/catalog/home.html
+msgid "Paketlarni ko'rish"
+msgstr "View packages"
+
+#: templates/backoffice/login.html
+msgid "Parol"
+msgstr "Password"
+
+#: apps/accounts/models.py:102
+#: apps/faq/models.py:8
+msgid "Partnyor"
+msgstr "Partner"
+
+#: apps/dashboard/views.py:78
+#, python-format
+msgid "Partnyor %(code)s tasdiqlandi."
+msgstr "Partner %(code)s approved."
+
+#: templates/dashboard/index.html
+msgid "Partnyor (7%)"
+msgstr "Partner (7%)"
+
+#: templates/dashboard/index.html
+msgid "Partnyor (kutilmoqda):"
+msgstr "Partner (pending):"
+
+#: templates/dashboard/index.html
+msgid "Partnyor (to'lashga tayyor):"
+msgstr "Partner (ready to pay):"
+
+#: templates/dashboard/index.html
+msgid "Partnyor arizalari va to'lovlar"
+msgstr "Partner applications and payouts"
+
+#: templates/partners/cabinet.html
+msgid "Partnyor havolangiz"
+msgstr "Your partner link"
+
+#: templates/partners/apply.html
+msgid "Partnyor havolangiz orqali ulangan mijozlar platformadan nima sotib olishidan qat'i nazar, tovar narxidan 7% daromad olasiz."
+msgstr "You earn 7% of the product price on any purchase made by customers who join through your partner link."
+
+#: templates/partners/cabinet.html
+msgid "Partnyor havolasi nusxalandi"
+msgstr "Partner link copied"
+
+#: templates/partners/cabinet.html
+msgid "Partnyor kabineti"
+msgstr "Partner cabinet"
+
+#: templates/partner_base.html
+#: templates/partners/cabinet.html
+msgid "Partnyor kabineti — KeshbekMarket"
+msgstr "Partner cabinet — KeshbekMarket"
+
+#: apps/accounts/views.py:65
+#, python-format
+msgid "Partnyor kodi saqlandi: %(code)s"
+msgstr "Referral code saved: %(code)s"
+
+#: apps/backoffice/services.py:18
+msgid "Partnyorlar"
+msgstr "Partners"
+
+#: templates/partners/apply.html
+msgid "Partnyorlik 7%"
+msgstr "7% Partner Program"
+
+#: apps/partners/views.py:27
+msgid "Partnyorlik arizangiz yuborildi. Admin ko'rib chiqadi."
+msgstr "Your partner application has been submitted for admin review."
+
+#: templates/partners/apply.html
+msgid "Partnyorlik arizasi — KeshbekMarket"
+msgstr "Partner application — KeshbekMarket"
+
+#: apps/accounts/models.py:68
+#: templates/accounts/cabinet.html
+msgid "Pasport seriyasi"
+msgstr "Passport series"
+
+#: templates/catalog/product_detail.html
+msgid "Pochta puli:"
+msgstr "Shipping fee:"
+
+#: templates/payments/start.html
+msgid "Production rejimida to'lov merchant kabinetidan webhook orqali tasdiqlanadi."
+msgstr "In production mode, payment is confirmed via webhook from the merchant portal."
+
+#: templates/accounts/cabinet.html
+#: templates/accounts/login.html
+#: templates/base.html
+#: templates/cashback/wallet.html
+#: templates/catalog/favorites.html
+#: templates/orders/order_detail.html
+#: templates/orders/order_list.html
+msgid "Profil"
+msgstr "Profile"
+
+#: apps/accounts/views.py:406
+msgid "Profil ma'lumotlari saqlandi."
+msgstr "Profile information saved."
+
+#: apps/accounts/models.py:65
+msgid "Profil rasmi"
+msgstr "Profile photo"
+
+#: apps/accounts/views.py:344
+msgid "Profil rasmi 5 MB dan katta bo'lmasligi kerak."
+msgstr "Profile photo must not exceed 5 MB."
+
+#: templates/accounts/cabinet.html
+msgid "Profil — KeshbekMarket"
+msgstr "Profile — KeshbekMarket"
+
+#: templates/accounts/cabinet.html
+msgid "Profilingiz va akkauntingizni boshqaring"
+msgstr "Manage your profile and account"
+
+#: templates/accounts/cabinet.html
+msgid "Profilni tahrirlash"
+msgstr "Edit profile"
+
+#: templates/orders/order_detail.html
+msgid "Qabul qilindi"
+msgstr "Received"
+
+#: templates/orders/order_detail.html
+msgid "Qabul qiluvchi"
+msgstr "Recipient"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Qadashdan olish"
+msgstr "Unpin"
+
+#: templates/partners/apply.html
+msgid "Qanday tarqatasiz? (ijtimoiy tarmoqlar, kanal, auditoriya)"
+msgstr "How will you promote? (social media, channel, audience)"
+
+#: templates/faq/home.html
+msgid "Qanday yordam bera olamiz?"
+msgstr "How can we help you?"
+
+#: templates/dashboard/index.html
+msgid "Qarzlar (Keshbek & Partnyor)"
+msgstr "Liabilities (Cashback & Partners)"
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Qashqadaryo viloyati"
+msgstr "Kashkadarya region"
+
+#: templates/accounts/login.html
+msgid "Qayta aniqlash"
+msgstr "Detect again"
+
+#: templates/accounts/login.html
+msgid "Qayta yuborish"
+msgstr "Resend"
+
+#: templates/dashboard/index.html
+msgid "Qaytarildi"
+msgstr "Returned"
+
+#: apps/orders/models.py:12
+msgid "Qaytarilgan"
+msgstr "Returned"
+
+#: templates/dashboard/index.html
+msgid "Qaytarilgan buyurtmalar"
+msgstr "Returned orders"
+
+#: templates/backoffice/settings.html
+msgid "Qaytarish muddati (kun)"
+msgstr "Return window (days)"
+
+#: templates/orders/order_detail.html
+#, python-format
+msgid "Qaytarish muddati: %(deadline)s gacha"
+msgstr "Return deadline: until %(deadline)s"
+
+#: templates/faq/home.html
+msgid "Qidirish"
+msgstr "Search"
+
+#: templates/backoffice/faq/feedback.html
+msgid "Qidiruv analitikasi"
+msgstr "Search analytics"
+
+#: templates/catalog/catalog_list.html
+msgid "Qidiruv:"
+msgstr "Search:"
+
+#: templates/faq/_feedback_widget.html
+msgid "Qisqa izoh yozing..."
+msgstr "Write a short comment..."
+
+#: templates/faq/home.html
+msgid "Qo'llab-quvvatlash jamoamiz sizga yordam berishga tayyor."
+msgstr "Our support team is ready to help you."
+
+#: templates/backoffice/settings.html
+msgid "Qo'llab-quvvatlash telefoni"
+msgstr "Support phone"
+
+#: templates/backoffice/settings.html
+msgid "Qo'llab-quvvatlash va FAQ o'zgaruvchilari"
+msgstr "Support and FAQ variables"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Qo'llash"
+msgstr "Apply"
+
+#: templates/backoffice/faq/dashboard.html
+#: templates/dashboard/index.html
+msgid "Qo'shish"
+msgstr "Add"
+
+#: templates/dashboard/index.html
+msgid "Qoldig'i kam tovarlar (≤ 5)"
+msgstr "Low stock products (≤ 5)"
+
+#: apps/faq/models.py:32
+#: templates/backoffice/faq/dashboard.html
+msgid "Qoralama"
+msgstr "Draft"
+
+#: templates/accounts/legal_placeholder.html
+msgid "Qoralama hujjat (v1.0)"
+msgstr "Draft document (v1.0)"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Qoralamaga qaytarish"
+msgstr "Move to drafts"
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Qoraqalpog'iston Respublikasi"
+msgstr "Republic of Karakalpakstan"
+
+#: templates/accounts/login.html
+msgid "Qulay to'lov"
+msgstr "Convenient payment"
+
+#: templates/catalog/home.html
+msgid "Qulay to'lovlar"
+msgstr "Convenient payments"
+
+#: apps/accounts/models.py:111
+msgid "Qurilma / Brauzer"
+msgstr "Device / Browser"
+
+#: templates/backoffice/home.html
+msgid "RBAC rollar"
+msgstr "RBAC roles"
+
+#: apps/partners/models.py:16
+msgid "Rad etilgan"
+msgstr "Rejected"
+
+#: templates/faq/_feedback_widget.html
+msgid "Rahmat, foydali bo'lganidan xursandmiz!"
+msgstr "Thank you, glad this was helpful!"
+
+#: templates/orders/cart.html
+msgid "Rasmiylashtirishga o'tish"
+msgstr "Proceed to checkout"
+
+#: templates/accounts/cabinet.html
+msgid "Rasmni o'zgartirish"
+msgstr "Change photo"
+
+#: templates/dashboard/index.html
+msgid "Reklama va CAC"
+msgstr "Marketing & CAC"
+
+#: templates/dashboard/index.html
+msgid "Reklama xarajati kiritish"
+msgstr "Add ad spend"
+
+#: apps/dashboard/views.py:50
+msgid "Reklama xarajati qo'shildi."
+msgstr "Advertising spend added."
+
+#: templates/dashboard/index.html
+msgid "Reklama xarajati:"
+msgstr "Ad spend:"
+
+#: apps/accounts/services.py:256
+msgid "Ro'yxatdan o'tish uchun Maxfiylik siyosati va Foydalanish shartlariga rozilik bildiring."
+msgstr "Please accept the Privacy Policy and Terms of Service to register."
+
+#: templates/accounts/login.html
+msgid "Ro'yxatdan o'tishni yakunlash"
+msgstr "Complete registration"
+
+#: templates/accounts/login.html
+msgid "Ro'yxatdan o'tishni yakunlash uchun ism va familiyangizni kiriting"
+msgstr "Enter your first and last name to finish signing up"
+
+#: templates/backoffice/roles.html
+msgid "Rol"
+msgstr "Role"
+
+#: templates/backoffice/roles.html
+msgid "Rollar"
+msgstr "Roles"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Ruscha tarjima (ixtiyoriy)"
+msgstr "Russian translation (optional)"
+
+#: templates/backoffice/403.html
+msgid "Ruxsat yo'q — KeshbekAdmin"
+msgstr "Access denied — KeshbekAdmin"
+
+#: apps/accounts/models.py:144
+msgid "SMS kod"
+msgstr "SMS code"
+
+#: templates/accounts/login.html
+msgid "SMS kod olish"
+msgstr "Get SMS code"
+
+#: apps/accounts/models.py:145
+msgid "SMS kodlar"
+msgstr "SMS codes"
+
+#: templates/accounts/login.html
+msgid "SMS kodni kiriting"
+msgstr "Enter SMS code"
+
+#: apps/accounts/models.py:161
+msgid "Sabab"
+msgstr "Reason"
+
+#: templates/backoffice/audit_list.html
+#: templates/backoffice/faq/item_list.html
+msgid "Sahifa"
+msgstr "Page"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Salbiy (👎)"
+msgstr "Dislikes (👎)"
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Salbiy baholar yo'q."
+msgstr "No negative ratings."
+
+#: templates/orders/checkout.html
+msgid "Samarqand sh., Amir Temur ko'chasi 12-uy"
+msgstr "Samarkand, 12 Amir Temur St."
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Samarqand viloyati"
+msgstr "Samarkand region"
+
+#: templates/cashback/wallet.html
+#: templates/partners/cabinet.html
+msgid "Sana"
+msgstr "Date"
+
+#: templates/backoffice/faq/categories.html
+#: templates/backoffice/faq/item_form.html
+msgid "Saqlash"
+msgstr "Save"
+
+#: templates/orders/_cart_badge.html
+#: templates/orders/cart.html
+msgid "Savat"
+msgstr "Cart"
+
+#: apps/orders/services.py:28
+msgid "Savat bo'sh."
+msgstr "Your cart is empty."
+
+#: apps/orders/views.py:89
+msgid "Savat tozalandi."
+msgstr "Cart cleared."
+
+#: templates/orders/cart.html
+msgid "Savat — KeshbekMarket"
+msgstr "Cart — KeshbekMarket"
+
+#: templates/catalog/_product_card.html
+msgid "Savatga"
+msgstr "Add"
+
+#: templates/catalog/product_detail.html
+msgid "Savatga qo'shish"
+msgstr "Add to cart"
+
+#: templates/orders/cart.html
+msgid "Savatingiz hozircha bo'sh"
+msgstr "Your cart is currently empty"
+
+#: templates/orders/cart.html
+msgid "Savatni tozalash"
+msgstr "Clear cart"
+
+#: templates/backoffice/faq/feedback.html
+#: templates/backoffice/faq/item_list.html
+msgid "Savol"
+msgstr "Question"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Savol (O'zbekcha) *"
+msgstr "Question (Uzbek) *"
+
+#: templates/faq/home.html
+msgid "Savol havolasi nusxalandi"
+msgstr "Question link copied"
+
+#: apps/backoffice/faq_views.py:423
+msgid "Savol o'chirildi."
+msgstr "Question deleted."
+
+#: templates/backoffice/faq/feedback.html
+msgid "Savol qo'shish"
+msgstr "Add question"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Savol topilmadi."
+msgstr "Question not found."
+
+#: apps/backoffice/faq_views.py:383
+#, python-format
+msgid "Savol v%(num)s versiyasidan muvaffaqiyatli tiklandi."
+msgstr "Question successfully restored from version v%(num)s."
+
+#: templates/backoffice/faq/item_list.html
+msgid "Savol yoki slug qidirish..."
+msgstr "Search by question or slug..."
+
+#: apps/faq/models.py:65
+msgid "Savol-javob"
+msgstr "FAQ item"
+
+#: apps/backoffice/faq_views.py:302
+msgid "Savol-javob muvaffaqiyatli saqlandi."
+msgstr "FAQ item saved successfully."
+
+#: apps/faq/models.py:66
+#: templates/backoffice/faq/_subnav.html
+msgid "Savol-javoblar"
+msgstr "Questions & answers"
+
+#: templates/backoffice/base.html
+msgid "Savol-javoblar (FAQ)"
+msgstr "Help Center (FAQ)"
+
+#: templates/backoffice/home.html
+msgid "Savol-javoblar (FAQ) boshqaruvi"
+msgstr "FAQ Management"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Savol-javoblar ro'yxati"
+msgstr "FAQ list"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Savol-javobni tahrirlash"
+msgstr "Edit FAQ item"
+
+#: templates/faq/home.html
+msgid "Savolingizni yozing (masalan: keshbek, qaytarish, to'lov)..."
+msgstr "Type your question (e.g., cashback, returns, payment)..."
+
+#: templates/backoffice/faq/categories.html
+msgid "Savollar"
+msgstr "Questions"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Savolni butunlay o'chirmoqchimisiz?"
+msgstr "Permanently delete this question?"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Savolni o'chirish"
+msgstr "Delete question"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Savolni tahrirlash"
+msgstr "Edit question"
+
+#: templates/backoffice/settings.html
+msgid "Sayt shiori"
+msgstr "Site tagline"
+
+#: templates/backoffice/base.html
+#: templates/backoffice/home.html
+msgid "Sayt sozlamalari"
+msgstr "Site settings"
+
+#: apps/backoffice/views.py:302
+msgid "Sayt sozlamalari saqlandi."
+msgstr "Site settings saved."
+
+#: templates/backoffice/settings.html
+msgid "Sayt sozlamalari va kirish sahifasi"
+msgstr "Site settings and sign-in page"
+
+#: templates/backoffice/settings.html
+msgid "Sayt sozlamalari — KeshbekAdmin"
+msgstr "Site settings — KeshbekAdmin"
+
+#: templates/backoffice/base.html
+msgid "Sessiya: 8 soat • 2FA himoyalangan"
+msgstr "Session: 8 hours • 2FA protected"
+
+#: templates/accounts/_sidebar.html
+#: templates/base.html
+#: templates/catalog/_product_card.html
+#: templates/catalog/favorites.html
+#: templates/catalog/product_detail.html
+msgid "Sevimlilar"
+msgstr "Favorites"
+
+#: templates/catalog/favorites.html
+msgid "Sevimlilar ro'yxati hozircha bo'sh"
+msgstr "Your favorites list is empty"
+
+#: apps/catalog/views.py:210
+msgid "Sevimlilar ro'yxati tozalandi."
+msgstr "Favorites list cleared."
+
+#: templates/catalog/favorites.html
+msgid "Sevimlilar — KeshbekMarket"
+msgstr "Favorites — KeshbekMarket"
+
+#: apps/catalog/views.py:181
+msgid "Sevimlilardan olib tashlandi"
+msgstr "Removed from favorites"
+
+#: templates/base.html
+#: templates/catalog/_product_card.html
+#: templates/catalog/product_detail.html
+msgid "Sevimlilardan olib tashlash"
+msgstr "Remove from favorites"
+
+#: apps/catalog/views.py:181
+msgid "Sevimlilarga qo'shildi"
+msgstr "Added to favorites"
+
+#: templates/base.html
+#: templates/catalog/_product_card.html
+#: templates/catalog/product_detail.html
+msgid "Sevimlilarga qo'shish"
+msgstr "Add to favorites"
+
+#: apps/accounts/models.py:108
+msgid "Shartlar qabul qilingan IP"
+msgstr "Terms acceptance IP"
+
+#: apps/accounts/models.py:105
+msgid "Shartlar qabul qilingan vaqt"
+msgstr "Terms acceptance time"
+
+#: templates/base.html
+msgid "Shaxsiy kabinet"
+msgstr "Personal cabinet"
+
+#: templates/accounts/cabinet.html
+msgid "Shaxsiy ma'lumotlar"
+msgstr "Personal information"
+
+#: apps/accounts/views.py:278
+msgid "Shaxsiy ma'lumotlarni qayta ishlash siyosati"
+msgstr "Privacy Policy"
+
+#: apps/core/models.py
+#: templates/accounts/login.html
+#: templates/base.html
+msgid "Sifatli tovarlar va 100% keshbek"
+msgstr "Quality products and 100% cashback"
+
+#: templates/catalog/home.html
+msgid "Sifatli tovarlar va xaridingizdan 100% gacha keshbek"
+msgstr "Quality products and up to 100% cashback on your purchases"
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Sirdaryo viloyati"
+msgstr "Syrdarya region"
+
+#: templates/orders/order_list.html
+msgid "Sizda hali xaridlar yo'q"
+msgstr "You have no purchases yet"
+
+#: templates/orders/order_list.html
+msgid "Sizda hozircha faol xaridlar yo'q"
+msgstr "You have no active orders right now"
+
+#: templates/base.html
+msgid "Sizning hududingizga yetkazadigan do'kon va tovarlar ko'rsatiladi"
+msgstr "Showing shops and products delivering to your region"
+
+#: templates/cashback/wallet.html
+msgid "Sizning taklif havolangiz"
+msgstr "Your referral link"
+
+#: templates/accounts/login.html
+msgid "Smart gadjetlar"
+msgstr "Smart gadgets"
+
+#: templates/dashboard/index.html
+msgid "Sof foyda"
+msgstr "Net profit"
+
+#: templates/dashboard/index.html
+msgid "Sotuv (Revenue)"
+msgstr "Revenue"
+
+#: templates/dashboard/index.html
+msgid "Sotuv, foyda, keshbek/partnyor qarzlari va buyurtmalar oqimi"
+msgstr "Sales, profit, cashback/partner liabilities, and order flow"
+
+#: templates/catalog/_product_card.html
+msgid "Sotuvda yo'q"
+msgstr "Out of stock"
+
+#: apps/backoffice/services.py:21
+msgid "Sozlamalar"
+msgstr "Settings"
+
+#: templates/backoffice/settings.html
+msgid "Sozlamalarni saqlash"
+msgstr "Save settings"
+
+#: templates/backoffice/roles.html
+msgid "Sozlanmagan"
+msgstr "Not configured"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Statistika"
+msgstr "Statistics"
+
+#: templates/partners/cabinet.html
+msgid "Stavka:"
+msgstr "Rate:"
+
+#: templates/cashback/wallet.html
+#: templates/dashboard/index.html
+#: templates/partners/cabinet.html
+msgid "Summa"
+msgstr "Amount"
+
+#: templates/dashboard/index.html
+msgid "Summa (so'm)"
+msgstr "Amount (UZS)"
+
+#: apps/core/models.py
+msgid "Superadmin"
+msgstr "Superadmin"
+
+#: templates/backoffice/roles.html
+msgid "Superuser"
+msgstr "Superuser"
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Surxondaryo viloyati"
+msgstr "Surkhandarya region"
+
+#: templates/accounts/cabinet.html
+#: templates/backoffice/faq/categories.html
+#: templates/backoffice/faq/item_list.html
+msgid "Tahrirlash"
+msgstr "Edit"
+
+#: templates/backoffice/faq/revisions.html
+msgid "Tahrirlashga qaytish"
+msgstr "Back to edit"
+
+#: templates/catalog/_product_card.html
+msgid "Taklif bonusi:"
+msgstr "Referral bonus:"
+
+#: templates/catalog/product_detail.html
+msgid "Taklif havolangiz orqali xarid qilinsa, balansingizga tushadi va paket xaridiga 100% ishlatiladi."
+msgstr "When someone buys via your link, the bonus hits your balance and covers 100% of package purchases."
+
+#: templates/cashback/wallet.html
+msgid "Taklif havolangizni ulashing yoki keshbek paketlaridan xarid qiling."
+msgstr "Share your referral link or purchase a cashback package."
+
+#: templates/cashback/wallet.html
+msgid "Taklif havolasi nusxalandi"
+msgstr "Referral link copied"
+
+#: apps/accounts/models.py:86
+msgid "Taklif kodi"
+msgstr "Referral code"
+
+#: templates/accounts/login.html
+msgid "Taklif kodi faol:"
+msgstr "Referral code active:"
+
+#: apps/accounts/views.py:57
+#, python-format
+msgid "Taklif kodi saqlandi: %(code)s"
+msgstr "Referral code saved: %(code)s"
+
+#: templates/accounts/cabinet.html
+msgid "Taklif kodingiz"
+msgstr "Your referral code"
+
+#: templates/catalog/home.html
+msgid "Taklif qilingan do'st paket xarid qilsa — 10% keshbek olasiz va uni to'liq paket xaridiga sarflaysiz."
+msgstr "When an invited friend buys a package, you earn 10% cashback and can spend it in full on packages."
+
+#: templates/cashback/wallet.html
+msgid "Taklif qilingan do'stlar"
+msgstr "Invited friends"
+
+#: templates/accounts/cabinet.html
+msgid "Tanlang..."
+msgstr "Select..."
+
+#: templates/catalog/catalog_list.html
+msgid "Tanlangan hudud va filtrlar bo'yicha tovar topilmadi."
+msgstr "No products found for the selected region and filters."
+
+#: templates/backoffice/settings.html
+msgid "Tanlangan tovarlar (3 tagacha ko'rsatiladi) kirish sahifasining animatsiyali 2-slaydida chiqadi. Hech narsa tanlanmasa, avtomatik ravishda oxirgi faol keshbek paketlari ko'rsatiladi."
+msgstr "Selected products (up to 3) appear on slide 2 of the login showcase. If none are selected, the latest active cashback packages are shown automatically."
+
+#: templates/accounts/cabinet.html
+msgid "Tanlanmagan"
+msgstr "Not selected"
+
+#: templates/dashboard/index.html
+msgid "Tannarx + Dostavka"
+msgstr "Cost + Shipping"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Tarix"
+msgstr "History"
+
+#: templates/backoffice/faq/categories.html
+#: templates/backoffice/faq/item_form.html
+#: templates/backoffice/faq/item_list.html
+msgid "Tartib"
+msgstr "Order"
+
+#: apps/partners/models.py:15
+msgid "Tasdiqlangan"
+msgstr "Approved"
+
+#: templates/accounts/login.html
+#: templates/backoffice/2fa_verify.html
+#: templates/dashboard/index.html
+msgid "Tasdiqlash"
+msgstr "Confirm"
+
+#: templates/accounts/login.html
+msgid "Tasdiqlash kodi"
+msgstr "Verification code"
+
+#: apps/accounts/services.py:200
+msgid "Tasdiqlash kodi topilmadi. Avval kod so'rang."
+msgstr "Verification code not found. Please request a code first."
+
+#: apps/accounts/views.py:190
+msgid "Tasdiqlash muddati tugagan. Qaytadan telefon raqamingizni kiriting."
+msgstr "Verification session expired. Please enter your phone number again."
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Tayyor 12 ta bo'lim va 51 ta boshlang'ich savol-javobni qoralama sifatida yuklashingiz mumkin."
+msgstr "You can load 12 ready-made categories and 51 starter FAQ items as drafts."
+
+#: templates/partners/cabinet.html
+msgid "Tayyor:"
+msgstr "Ready:"
+
+#: templates/backoffice/faq/item_form.html
+#: templates/faq/detail.html
+msgid "Tegishli savollar"
+msgstr "Related questions"
+
+#: apps/accounts/models.py:63
+#: templates/accounts/cabinet.html
+#: templates/accounts/login.html
+#: templates/backoffice/roles.html
+msgid "Telefon"
+msgstr "Phone"
+
+#: templates/accounts/login.html
+#: templates/backoffice/login.html
+#: templates/orders/checkout.html
+msgid "Telefon raqam"
+msgstr "Phone number"
+
+#: apps/accounts/models.py:28
+msgid "Telefon raqam kiritilishi shart"
+msgstr "Phone number is required"
+
+#: apps/backoffice/views.py:94
+msgid "Telefon raqam yoki parol noto'g'ri."
+msgstr "Invalid phone number or password."
+
+#: templates/backoffice/audit_list.html
+msgid "Telefon, IP yoki obyekt..."
+msgstr "Phone, IP, or object..."
+
+#: templates/accounts/login.html
+msgid "Test SMS kodi (DEBUG):"
+msgstr "Test SMS code (DEBUG):"
+
+#: templates/payments/start.html
+msgid "Test to'lovni tasdiqlash (DEBUG)"
+msgstr "Confirm test payment (DEBUG)"
+
+#: templates/faq/home.html
+msgid "Tez orada bu bo'lim foydali savol-javoblar bilan to'ldiriladi."
+msgstr "This section will be filled with helpful FAQs soon."
+
+#: templates/accounts/login.html
+msgid "Tez yetkazish"
+msgstr "Fast delivery"
+
+#: templates/catalog/home.html
+msgid "Tezkor yetkazib berish"
+msgstr "Fast delivery"
+
+#: templates/accounts/login.html
+msgid "Tezkor yetkazish"
+msgstr "Fast delivery"
+
+#: templates/backoffice/faq/revisions.html
+msgid "Tiklash"
+msgstr "Restore"
+
+#: templates/base.html
+msgid "Til va valyuta"
+msgstr "Language and currency"
+
+#: templates/base.html
+msgid "Tilni tanlang"
+msgstr "Select language"
+
+#: apps/accounts/views.py:177
+msgid "Tizimga muvaffaqiyatli kirdingiz."
+msgstr "You have signed in successfully."
+
+#: apps/accounts/views.py:106
+msgid "To'g'ri telefon raqam kiriting (masalan +998901234567)."
+msgstr "Enter a valid phone number (e.g., +998901234567)."
+
+#: templates/catalog/home.html
+msgid "To'g'ridan-to'g'ri narx"
+msgstr "Direct pricing"
+
+#: templates/orders/checkout.html
+#: templates/payments/start.html
+msgid "To'lanadigan summa:"
+msgstr "Amount due:"
+
+#: templates/dashboard/index.html
+msgid "To'landi"
+msgstr "Paid"
+
+#: apps/orders/models.py:9
+#: apps/partners/models.py:50
+#: templates/orders/order_detail.html
+#: templates/orders/order_list.html
+msgid "To'langan"
+msgstr "Paid"
+
+#: templates/partners/cabinet.html
+msgid "To'langan jami"
+msgstr "Total paid"
+
+#: apps/partners/models.py:49
+msgid "To'lashga tayyor"
+msgstr "Ready to pay"
+
+#: templates/dashboard/index.html
+msgid "To'lashga tayyor daromadlar"
+msgstr "Earnings ready for payout"
+
+#: templates/orders/checkout.html
+msgid "To'liq manzil (tuman, ko'cha, uy, mo'ljal)"
+msgstr "Full address (district, street, building, landmark)"
+
+#: templates/accounts/legal_placeholder.html
+msgid "To'liq versiyali huquqiy hujjatlar tizimi (apps/legal) orqali administrator tomonidan e'lon qilinadi."
+msgstr "Full versioned legal documents are published by the administrator via apps/legal."
+
+#: templates/payments/start.html
+msgid "To'lov"
+msgstr "Payment"
+
+#: templates/partners/cabinet.html
+msgid "To'lov kartasi"
+msgstr "Payout card"
+
+#: apps/payments/services.py:96
+msgid "To'lov summasi buyurtma summasiga mos kelmadi."
+msgstr "Payment amount does not match the order total."
+
+#: templates/payments/start.html
+msgid "To'lov tizimini tanlang"
+msgstr "Select payment method"
+
+#: templates/backoffice/settings.html
+msgid "To'lov va yetkazish yozuvi (pastki satr)"
+msgstr "Payment & delivery label (footer line)"
+
+#: apps/backoffice/services.py:19
+#: templates/accounts/_sidebar.html
+msgid "To'lovlar"
+msgstr "Payments"
+
+#: templates/accounts/_sidebar.html
+msgid "To'lovlar tarixi tez kunda ishga tushadi"
+msgstr "Payment history is coming soon"
+
+#: templates/orders/order_detail.html
+msgid "To'lovni amalga oshirish"
+msgstr "Proceed to payment"
+
+#: templates/accounts/login.html
+msgid "To'plang va xaridga to'liq sarflang"
+msgstr "Collect and spend in full on purchases"
+
+#: templates/base.html
+msgid "Topish"
+msgstr "Search"
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Toshkent shahri"
+msgstr "Tashkent city"
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Toshkent viloyati"
+msgstr "Tashkent region"
+
+#: templates/catalog/product_detail.html
+msgid "Tovar haqida"
+msgstr "About this product"
+
+#: apps/orders/cart.py:36
+msgid "Tovar hozircha sotuvda emas."
+msgstr "This product is not currently for sale."
+
+#: templates/accounts/legal_placeholder.html
+msgid "Tovar narxi so'mda ko'rsatiladi. Yetkazib berish (BTS Pochta) haqi alohida hisoblanadi."
+msgstr "Product prices are listed in UZS. Delivery (BTS Post) is calculated separately."
+
+#: templates/accounts/legal_placeholder.html
+msgid "Tovar qaytarilganda shu buyurtmadan hisoblangan keshbek bekor qilinadi."
+msgstr "When an item is returned, the cashback earned on that order is cancelled."
+
+#: templates/backoffice/settings.html
+msgid "Tovar qidirish..."
+msgstr "Search products..."
+
+#: apps/orders/views.py:82
+msgid "Tovar savatdan o'chirildi."
+msgstr "Product removed from cart."
+
+#: apps/backoffice/services.py:11
+msgid "Tovarlar"
+msgstr "Products"
+
+#: templates/orders/cart.html
+#, python-format
+msgid "Tovarlar (%(count)s ta):"
+msgstr "Items (%(count)s):"
+
+#: templates/orders/order_list.html
+msgid "Tovarlar buyurtma qilganingizdan so'ng ular shu yerda ko'rinadi"
+msgstr "Your items will appear here after you place an order"
+
+#: templates/orders/checkout.html
+msgid "Tovarlar jami:"
+msgstr "Items subtotal:"
+
+#: templates/orders/order_detail.html
+msgid "Tovarlar:"
+msgstr "Items:"
+
+#: templates/catalog/favorites.html
+#: templates/orders/order_list.html
+msgid "Tovarlarga o'tish"
+msgstr "Browse products"
+
+#: templates/base.html
+msgid "Tovarlarni solishtirish"
+msgstr "Compare products"
+
+#: templates/base.html
+msgid "Tovarlarni solishtirish tez kunda ishga tushadi"
+msgstr "Product comparison is coming soon"
+
+#: templates/faq/_search_results.html
+msgid "Tozalash"
+msgstr "Clear"
+
+#: templates/cashback/wallet.html
+msgid "Tranzaksiyalar tarixi"
+msgstr "Transaction history"
+
+#: templates/dashboard/index.html
+msgid "Treking / Amal"
+msgstr "Tracking / Action"
+
+#: templates/orders/order_detail.html
+msgid "Treking raqam nusxalandi"
+msgstr "Tracking number copied"
+
+#: apps/accounts/models.py:71
+#: templates/accounts/cabinet.html
+msgid "Tug'ilgan kun"
+msgstr "Date of birth"
+
+#: apps/accounts/views.py:331
+msgid "Tug'ilgan kun formati noto'g'ri."
+msgstr "Invalid date of birth format."
+
+#: apps/accounts/views.py:329
+msgid "Tug'ilgan kun kelajakda bo'lishi mumkin emas."
+msgstr "Date of birth cannot be in the future."
+
+#: templates/catalog/product_detail.html
+msgid "Tugagan"
+msgstr "Sold out"
+
+#: templates/cashback/wallet.html
+msgid "Turi"
+msgstr "Type"
+
+#: apps/cashback/models.py:8
+msgid "Tushgan"
+msgstr "Earned"
+
+#: templates/partners/cabinet.html
+msgid "Ulangan mijozlar"
+msgstr "Referred customers"
+
+#: templates/backoffice/faq/_subnav.html
+msgid "Umumiy ko'rinish"
+msgstr "Overview"
+
+#: templates/backoffice/settings.html
+msgid "Umumiy matnlar va pastki yozuv"
+msgstr "General copy and footer line"
+
+#: apps/accounts/services.py:212
+#: apps/accounts/services.py:225
+#, python-format
+msgid "Urinishlar soni tugadi. IP manzilingiz %(minutes)s daqiqaga bloklandi."
+msgstr "No attempts left. Your IP address has been blocked for %(minutes)s minutes."
+
+#: templates/orders/order_detail.html
+msgid "Ushbu buyurtma holati:"
+msgstr "Order status:"
+
+#: templates/accounts/legal_placeholder.html
+msgid "Ushbu hujjat KeshbekMarket saytida tovar sotib olish va keshbek tizimidan foydalanish shartlarini belgilaydi."
+msgstr "This document defines the terms for purchasing products and using the cashback system on KeshbekMarket."
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "Ushbu market %(region)s hududiga yetkazib bermaydi."
+msgstr "This market does not deliver to %(region)s."
+
+#: templates/accounts/login.html
+msgid "Uy-ro'zg'or"
+msgstr "Home goods"
+
+#: templates/accounts/login.html
+msgid "Valiyev"
+msgstr "Valiyev"
+
+#: templates/base.html
+msgid "Valyuta: UZS (O'zbek so'mi)"
+msgstr "Currency: UZS (Uzbek soum)"
+
+#: templates/backoffice/audit_list.html
+#: templates/backoffice/faq/feedback.html
+#: templates/backoffice/faq/revisions.html
+#: templates/backoffice/home.html
+msgid "Vaqt"
+msgstr "Time"
+
+#: templates/backoffice/faq/item_list.html
+#: templates/backoffice/faq/revisions.html
+msgid "Versiya"
+msgstr "Version"
+
+#: templates/backoffice/faq/item_form.html
+#: templates/backoffice/faq/revisions.html
+msgid "Versiyalar tarixi"
+msgstr "Revision history"
+
+#: templates/backoffice/faq/revisions.html
+msgid "Versiyalar tarixi — KeshbekAdmin"
+msgstr "Revision history — KeshbekAdmin"
+
+#: apps/accounts/models.py:83
+#: templates/dashboard/index.html
+msgid "Viloyat"
+msgstr "Region"
+
+#: templates/orders/checkout.html
+#, python-format
+msgid "Viloyat (%(shop)s ochiq hududlari)"
+msgstr "Region (%(shop)s delivery areas)"
+
+#: templates/catalog/home.html
+msgid "Viloyatingiz bo'yicha aniq pochta tarifi va treking nazorati"
+msgstr "Exact shipping rates for your region and tracking updates"
+
+#: templates/base.html
+msgid "Viloyatni qidirish..."
+msgstr "Search region..."
+
+#: templates/catalog/home.html
+msgid "Vositachisiz arzon"
+msgstr "Direct prices, no middlemen"
+
+#: templates/base.html
+msgid "Xabarlar"
+msgstr "Messages"
+
+#: templates/accounts/_sidebar.html
+#: templates/base.html
+msgid "Xabarlar bo'limi tez kunda ishga tushadi"
+msgstr "Messages are coming soon"
+
+#: templates/accounts/login.html
+#: templates/base.html
+msgid "Xaridingizdan"
+msgstr "On your purchases"
+
+#: templates/catalog/home.html
+msgid "Xaridingizdan 100% ni Keshbek sifatida oling"
+msgstr "Get 100% of your purchase back as cashback"
+
+#: templates/base.html
+msgid "Xaridorlar uchun"
+msgstr "For shoppers"
+
+#: apps/payments/models.py:14
+msgid "Xato"
+msgstr "Failed"
+
+#: apps/dashboard/views.py:52
+#, python-format
+msgid "Xato: %(err)s"
+msgstr "Error: %(err)s"
+
+#: templates/catalog/home.html
+msgid "Xavfsiz xarid kafolati"
+msgstr "Safe purchase guarantee"
+
+#: templates/accounts/login.html
+msgid "Xavfsizlik"
+msgstr "Security"
+
+#: templates/backoffice/settings.html
+msgid "Xavfsizlik izohi matni (hover tooltip)"
+msgstr "Security note text (hover tooltip)"
+
+#: templates/backoffice/settings.html
+msgid "Xavfsizlik izohi sarlavhasi"
+msgstr "Security note title"
+
+#: templates/backoffice/login.html
+msgid "Xodim kirishi — KeshbekAdmin"
+msgstr "Staff sign-in — KeshbekAdmin"
+
+#: templates/backoffice/roles.html
+msgid "Xodimlar"
+msgstr "Staff"
+
+#: templates/backoffice/login.html
+msgid "Xodimlar paneli"
+msgstr "Staff panel"
+
+#: templates/backoffice/home.html
+msgid "Xodimlar soni"
+msgstr "Staff count"
+
+#: apps/backoffice/services.py:24
+#: templates/backoffice/base.html
+msgid "Xodimlar va rollar"
+msgstr "Staff and roles"
+
+#: templates/backoffice/roles.html
+msgid "Xodimlar va rollar (RBAC)"
+msgstr "Staff and roles (RBAC)"
+
+#: templates/backoffice/roles.html
+msgid "Xodimlar va rollar — KeshbekAdmin"
+msgstr "Staff and roles — KeshbekAdmin"
+
+#: apps/shops/management/commands/seed_regions.py
+msgid "Xorazm viloyati"
+msgstr "Khorezm region"
+
+#: templates/accounts/login.html
+msgid "Xush kelibsiz!"
+msgstr "Welcome!"
+
+#: templates/orders/order_list.html
+msgid "Yakunlangan yoki bekor qilingan buyurtmalarni «Barchasi» bo'limida ko'rishingiz mumkin."
+msgstr "Completed or cancelled orders can be viewed under the «All» tab."
+
+#: templates/orders/order_list.html
+msgid "Yangi"
+msgstr "New"
+
+#: apps/orders/models.py:8
+msgid "Yangi (to'lanmagan)"
+msgstr "New (unpaid)"
+
+#: templates/backoffice/faq/categories.html
+msgid "Yangi bo'lim qo'shish"
+msgstr "Add new category"
+
+#: templates/dashboard/index.html
+msgid "Yangi mijozlar:"
+msgstr "New customers:"
+
+#: templates/dashboard/index.html
+msgid "Yangi partnyor arizalari yo'q."
+msgstr "No new partner applications."
+
+#: templates/catalog/catalog_list.html
+msgid "Yangi qo'shilgan"
+msgstr "Newest first"
+
+#: templates/backoffice/faq/_subnav.html
+#: templates/backoffice/faq/item_form.html
+msgid "Yangi savol"
+msgstr "New question"
+
+#: templates/backoffice/faq/item_form.html
+msgid "Yangi savol yaratish"
+msgstr "Create new question"
+
+#: templates/backoffice/faq/item_list.html
+msgid "Yangilangan"
+msgstr "Updated"
+
+#: templates/faq/detail.html
+msgid "Yangilangan:"
+msgstr "Updated:"
+
+#: templates/backoffice/faq/feedback.html
+msgid "Yaxshilash kerak"
+msgstr "Needs improvement"
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Yaxshilash kerak bo'lgan savollar (👎)"
+msgstr "Questions needing improvement (👎)"
+
+#: apps/backoffice/services.py:15
+msgid "Yetkazib berish"
+msgstr "Delivery"
+
+#: templates/orders/checkout.html
+msgid "Yetkazib berish ma'lumotlari"
+msgstr "Delivery details"
+
+#: templates/dashboard/index.html
+#: templates/orders/order_detail.html
+#: templates/orders/order_list.html
+msgid "Yetkazildi"
+msgstr "Delivered"
+
+#: apps/orders/models.py:11
+msgid "Yetkazilgan"
+msgstr "Delivered"
+
+#: templates/cashback/wallet.html
+msgid "Yetkazilib, muddat o'tgach balansga o'tadi"
+msgstr "Moves to available balance after delivery and the return window"
+
+#: templates/orders/order_detail.html
+#: templates/orders/order_list.html
+msgid "Yo'lda"
+msgstr "In transit"
+
+#: templates/backoffice/faq/feedback.html
+#: templates/faq/_feedback_widget.html
+msgid "Yo'q"
+msgstr "No"
+
+#: templates/backoffice/roles.html
+msgid "Yoqilgan"
+msgstr "Enabled"
+
+#: templates/catalog/favorites.html
+msgid "Yoqtirgan tovarlaringiz shu yerda saqlanadi"
+msgstr "Products you like will be saved here"
+
+#: templates/catalog/favorites.html
+msgid "Yoqtirgan tovarlaringizdagi yurakcha tugmasini bosing — ular shu yerda saqlanadi."
+msgstr "Tap the heart icon on products you like to save them here."
+
+#: templates/accounts/_sidebar.html
+#: templates/faq/category.html
+#: templates/faq/detail.html
+#: templates/faq/home.html
+msgid "Yordam markazi"
+msgstr "Help center"
+
+#: apps/backoffice/services.py:23
+#: templates/base.html
+msgid "Yordam markazi (FAQ)"
+msgstr "Help Center (FAQ)"
+
+#: templates/backoffice/faq/dashboard.html
+msgid "Yordam markazi (FAQ) boshqaruvi"
+msgstr "Help Center (FAQ) Management"
+
+#: templates/faq/home.html
+msgid "Yordam markazi (FAQ) — KeshbekMarket"
+msgstr "Help Center (FAQ) — KeshbekMarket"
+
+#: templates/backoffice/audit_list.html
+msgid "Yozuv topilmadi."
+msgstr "No records found."
+
+#: apps/orders/models.py:10
+msgid "Yuborilgan"
+msgstr "Shipped"
+
+#: templates/dashboard/index.html
+#: templates/faq/_feedback_widget.html
+msgid "Yuborish"
+msgstr "Send"
+
+#: templates/backoffice/faq/item_form.html
+#: templates/backoffice/faq/item_list.html
+msgid "Yuqoriga qadash"
+msgstr "Pin to top"
+
+#: templates/backoffice/login.html
+msgid "adm.keshbekmarket.uz • Parol + 2FA"
+msgstr "adm.keshbekmarket.uz • Password + 2FA"
+
+#: templates/backoffice/faq/categories.html
+msgid "avtomatik"
+msgstr "automatic"
+
+#: templates/backoffice/faq/item_form.html
+msgid "avtomatik-yaratiladi"
+msgstr "auto-generated"
+
+#: templates/accounts/legal_placeholder.html
+msgid "buyurtmalarni qabul qilish, yetkazib berish (BTS Pochta), keshbek tizimini yuritish hamda xavfsizlikni ta'minlash."
+msgstr "accepting orders, delivery (BTS Post), running the cashback program, and ensuring security."
+
+#: templates/catalog/_product_card.html
+#: templates/catalog/product_detail.html
+msgid "g"
+msgstr "g"
+
+#: templates/orders/cart.html
+msgid "hudud tanlanmagan"
+msgstr "no region selected"
+
+#: templates/catalog/product_detail.html
+msgid "hududingizni tanlang"
+msgstr "select your region"
+
+#: templates/accounts/legal_placeholder.html
+msgid "ism, familiya, telefon raqam, GPS/IP orqali aniqlangan hudud, buyurtma manzili va rozilik vaqti/IP manzili."
+msgstr "first name, last name, phone number, GPS/IP-detected region, delivery address, and consent timestamp/IP."
+
+#: templates/accounts/login.html
+msgid "keshbek"
+msgstr "cashback"
+
+#: templates/backoffice/faq/dashboard.html
+#: templates/backoffice/faq/item_form.html
+#: templates/backoffice/faq/item_list.html
+msgid "ko'rish"
+msgstr "view"
+
+#: templates/catalog/product_detail.html
+msgid "kun"
+msgstr "days"
+
+#: templates/accounts/legal_placeholder.html
+msgid "ma'lumotlar faqat zarur doirada yetkazib berish xizmati, to'lov tizimlari (Click/Payme/Uzum) va SMS provayderga beriladi. Reklama maqsadida sotilmaydi."
+msgstr "data is shared only as needed with the delivery service, payment providers (Click/Payme/Uzum), and SMS provider. It is never sold for advertising."
+
+#: templates/accounts/legal_placeholder.html
+msgid "ma'lumotlaringizni ko'rish, tuzatish, o'chirishni talab qilish va rozilikni qaytarib olish huquqiga egasiz."
+msgstr "you have the right to view, correct, request deletion of your data, and withdraw consent."
+
+#: templates/backoffice/faq/dashboard.html
+#: templates/backoffice/faq/feedback.html
+msgid "marta"
+msgstr "times"
+
+#: templates/cashback/wallet.html
+msgid "nafar"
+msgstr "people"
+
+#: templates/backoffice/faq/_preview.html
+msgid "noma'lum o'zgaruvchilar (bo'sh chiqariladi):"
+msgstr "unknown variables (rendered empty):"
+
+#: templates/backoffice/settings.html
+msgid "o'rniga avtomatik chiqadi."
+msgstr "are substituted automatically."
+
+#: templates/accounts/login.html
+msgid "sifatida oling"
+msgstr "back"
+
+#: templates/accounts/login.html
+msgid "sifatli va arzon tovarlar"
+msgstr "quality and affordable products"
+
+#: templates/accounts/cabinet.html
+#: templates/accounts/login.html
+#: templates/backoffice/settings.html
+#: templates/base.html
+#: templates/cashback/wallet.html
+#: templates/catalog/_product_card.html
+#: templates/catalog/product_detail.html
+#: templates/dashboard/index.html
+#: templates/orders/cart.html
+#: templates/orders/checkout.html
+#: templates/orders/order_detail.html
+#: templates/orders/order_list.html
+#: templates/partners/cabinet.html
+#: templates/payments/start.html
+msgid "so'm"
+msgstr "UZS"
+
+#: templates/orders/cart.html
+msgid "so'm / dona"
+msgstr "UZS / unit"
+
+#: templates/accounts/cabinet.html
+#: templates/dashboard/index.html
+msgid "ta"
+msgstr "items"
+
+#: apps/orders/services.py:35
+msgid "tanlangan hudud"
+msgstr "selected region"
+
+#: templates/accounts/login.html
+msgid "xizmatlar"
+msgstr "services"
+
+#: apps/backoffice/faq_views.py:505
+#, python-format
+msgid "«%(name)s» bo'limi o'chirildi."
+msgstr "Category «%(name)s» deleted."
+
+#: apps/backoffice/faq_views.py:498
+#, python-format
+msgid "«%(name)s» bo'limida savollar bor — avval ularni boshqa bo'limga ko'chiring yoki o'chiring."
+msgstr "Category «%(name)s» contains questions — move or delete them first."
+
+#: apps/orders/views.py:59
+#, python-format
+msgid "«%(name)s» savatga qo'shildi"
+msgstr "«%(name)s» added to cart"
+
+#: apps/orders/views.py:45
+#, python-format
+msgid "«%(name)s» savatga qo'shildi."
+msgstr "«%(name)s» added to cart."
+
+#: templates/faq/_search_results.html
+#, python-format
+msgid "«%(query)s» bo'yicha natijalar (%(count)s)"
+msgstr "Results for «%(query)s» (%(count)s)"
+
+#: config/settings/base.py:148
+msgid "Русский"
+msgstr "Русский"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "%(count)s fotosurat"
+msgstr "%(count)s photos"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "%(count)s sharh"
+msgstr "%(count)s reviews"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "%(count)s ta tovar"
+msgstr "%(count)s products"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "%(count)s+ buyurtma"
+msgstr "%(count)s+ orders"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "%(dmin)s–%(dmax)s kunda yetkazamiz"
+msgstr "Delivered in %(dmin)s–%(dmax)s days"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "%(months)s oy"
+msgstr "%(months)s mo."
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "%(months)s oylik kafolat"
+msgstr "%(months)s-month warranty"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "%(pct)s% keshbek paketi"
+msgstr "%(pct)s% cashback package"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "(%(count)s sharh)"
+msgstr "(%(count)s reviews)"
+
+#: templates/catalog/product_detail.html
+msgid "1 klikda xarid qilish"
+msgstr "Buy in 1 click"
+
+#: templates/catalog/product_detail.html
+msgid "10% bonus"
+msgstr "10% bonus"
+
+#: templates/catalog/product_detail.html
+msgid "Afzalliklari"
+msgstr "Pros"
+
+#: templates/catalog/product_detail.html
+msgid "Afzalliklari:"
+msgstr "Pros:"
+
+#: templates/catalog/product_detail.html
+msgid "Artikul nusxalandi"
+msgstr "SKU copied"
+
+#: templates/catalog/product_detail.html
+msgid "Artikul:"
+msgstr "SKU:"
+
+#: templates/catalog/product_detail.html
+msgid "BTS Pochta orqali yetkazamiz"
+msgstr "Delivered via BTS Post"
+
+#: templates/catalog/product_detail.html
+msgid "Bahoyingiz"
+msgstr "Your rating"
+
+#: templates/catalog/product_detail.html
+msgid "Barcha xususiyatlar va tavsif"
+msgstr "All specs & description"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "Bu hafta %(count)s dona xarid qilindi"
+msgstr "%(count)s bought this week"
+
+#: templates/catalog/product_detail.html
+msgid "Bu tovar haqida hali sharh qoldirilmagan. Birinchi bo'lib fikringizni bildiring!"
+msgstr "No reviews for this product yet. Be the first to share yours!"
+
+#: templates/catalog/product_detail.html
+msgid "Do'kon:"
+msgstr "Shop:"
+
+#: templates/catalog/product_detail.html
+msgid "Do'konga o'tish"
+msgstr "Visit shop"
+
+#: templates/catalog/product_detail.html
+msgid "Hali sharhlar yo'q"
+msgstr "No reviews yet"
+
+#: templates/catalog/product_detail.html
+msgid "Hamma sharhlarni ko'rish"
+msgstr "See all reviews"
+
+#: templates/catalog/product_detail.html
+msgid "Har bir sharh rasmi 5 MB dan katta bo'lmasligi kerak."
+msgstr "Each review photo must not exceed 5 MB."
+
+#: templates/catalog/product_detail.html
+msgid "Iltimos, 1 dan 5 gacha baho tanlang."
+msgstr "Please select a rating from 1 to 5."
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "Kafolat %(months)s oy"
+msgstr "Warranty %(months)s mo."
+
+#: templates/catalog/product_detail.html
+msgid "Kafolat:"
+msgstr "Warranty:"
+
+#: templates/catalog/product_detail.html
+msgid "Kamchiliklari"
+msgstr "Cons"
+
+#: templates/catalog/product_detail.html
+msgid "Kamchiliklari:"
+msgstr "Cons:"
+
+#: templates/catalog/product_detail.html
+msgid "Kamroq ko'rsatish"
+msgstr "Show less"
+
+#: templates/catalog/product_detail.html
+msgid "Kategoriya:"
+msgstr "Category:"
+
+#: templates/catalog/product_detail.html
+msgid "Ko'rinadi"
+msgstr "Visible"
+
+#: templates/catalog/product_detail.html
+msgid "Mahsulot tavsifi"
+msgstr "Description"
+
+#: templates/catalog/product_detail.html
+msgid "Masalan: rangi biroz farq qiladi"
+msgstr "For example: color differs slightly"
+
+#: templates/catalog/product_detail.html
+msgid "Masalan: sifati yaxshi, tez yetdi"
+msgstr "For example: great quality, fast delivery"
+
+#: templates/catalog/product_detail.html
+msgid "Miqdor:"
+msgstr "Quantity:"
+
+#: templates/catalog/product_detail.html
+msgid "O'lchamlar"
+msgstr "Sizes"
+
+#: templates/catalog/product_detail.html
+msgid "O'lchamlar haqida batafsil"
+msgstr "Size guide"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "Qaytarish uchun %(days)s kun bor"
+msgstr "%(days)s days to return"
+
+#: templates/catalog/product_detail.html
+msgid "Qaytarish va kafolat"
+msgstr "Returns & warranty"
+
+#: templates/catalog/product_detail.html
+msgid "Qisqacha ma'lumot"
+msgstr "Highlights"
+
+#: templates/catalog/product_detail.html
+msgid "Rang:"
+msgstr "Color:"
+
+#: templates/catalog/product_detail.html
+msgid "Rasm"
+msgstr "Image"
+
+#: templates/catalog/product_detail.html
+msgid "Rasmlar qo'shish (5 tagacha)"
+msgstr "Add photos (up to 5)"
+
+#: templates/catalog/product_detail.html
+msgid "Sharh"
+msgstr "Review"
+
+#: templates/catalog/product_detail.html
+msgid "Sharh qoldirish uchun kiring"
+msgstr "Sign in to write a review"
+
+#: templates/catalog/product_detail.html
+msgid "Sharh rasmi"
+msgstr "Review image"
+
+#: templates/catalog/product_detail.html
+msgid "Sharh rasmlari"
+msgstr "Review images"
+
+#: templates/catalog/product_detail.html
+msgid "Sharh yozish"
+msgstr "Write a review"
+
+#: templates/catalog/product_detail.html
+msgid "Sharhingiz muvaffaqiyatli qo'shildi."
+msgstr "Your review has been submitted."
+
+#: templates/catalog/product_detail.html
+msgid "Sharhingiz yangilandi."
+msgstr "Your review has been updated."
+
+#: templates/catalog/product_detail.html
+msgid "Sharhlar"
+msgstr "Reviews"
+
+#: templates/catalog/product_detail.html
+msgid "Sharhni tahrirlash"
+msgstr "Edit review"
+
+#: templates/catalog/product_detail.html
+msgid "Sharhni yuborish"
+msgstr "Submit review"
+
+#: templates/catalog/product_detail.html
+msgid "Tovar"
+msgstr "Product"
+
+#: templates/catalog/product_detail.html
+msgid "Tovar haqida taassurotlaringizni yozing..."
+msgstr "Share your experience with this product..."
+
+#: templates/catalog/product_detail.html
+msgid "Tovar ko'rinishi va qadog'i saqlansa, belgilangan muddatda qaytarish mumkin."
+msgstr "You can return the item within this window if it remains in original condition and packaging."
+
+#: templates/catalog/product_detail.html
+msgid "Tovar sharhi"
+msgstr "Product review"
+
+#: templates/catalog/product_detail.html
+msgid "Tovar sharhlari"
+msgstr "Product reviews"
+
+#: templates/catalog/product_detail.html
+msgid "Treking raqam bilan kuzatish"
+msgstr "Tracked shipping"
+
+#: templates/catalog/product_detail.html
+msgid "Ushbu tovar uchun batafsil tavsif hali qo'shilmagan."
+msgstr "Detailed description has not been added yet."
+
+#: templates/catalog/product_detail.html
+msgid "Xavfsiz to'lov va kafolat"
+msgstr "Secure payment & warranty"
+
+#: templates/catalog/product_detail.html
+msgid "Xususiyatlar"
+msgstr "Specifications"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "%(count)s ta rasm"
+msgstr "%(count)s photos"
+
+#: templates/catalog/product_detail.html
+msgid "Kattalashtirish"
+msgstr "Zoom in"
+
+#: templates/catalog/product_detail.html
+msgid "Kichraytirish"
+msgstr "Zoom out"
+
+#: templates/catalog/product_detail.html
+msgid "To'liq ekranda ko'rish"
+msgstr "View fullscreen"
+
+#: templates/catalog/product_detail.html
+msgid "Ulashish"
+msgstr "Share"
+
+#: templates/base.html
+msgid "Bosh"
+msgstr "Home"
