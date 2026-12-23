@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Product, ProductImage
+from .models import Category, Favorite, Product, ProductImage
 
 
 class ImageInline(admin.TabularInline):
@@ -56,3 +56,10 @@ class ProductAdmin(admin.ModelAdmin):
     @admin.display(description="Partnyor")
     def partner_display(self, obj):
         return obj.prices()["partner"] if obj.pk else "-"
+
+
+@admin.register(Favorite)
+class FavoriteAdmin(admin.ModelAdmin):
+    list_display = ("user", "product", "created_at")
+    search_fields = ("user__phone", "product__name")
+    raw_id_fields = ("user", "product")

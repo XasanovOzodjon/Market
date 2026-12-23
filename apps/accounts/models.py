@@ -52,7 +52,28 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractUser):
+    GENDER_MALE = "male"
+    GENDER_FEMALE = "female"
+    GENDER_CHOICES = [
+        (GENDER_MALE, "Erkak"),
+        (GENDER_FEMALE, "Ayol"),
+    ]
+
     phone = models.CharField("Telefon", max_length=20, unique=True)
+    avatar = models.ImageField(
+        "Profil rasmi", upload_to="avatars/", null=True, blank=True
+    )
+    passport_series = models.CharField(
+        "Pasport seriyasi", max_length=20, blank=True
+    )
+    birth_date = models.DateField(
+        "Tug'ilgan kun", null=True, blank=True
+    )
+    address = models.CharField("Manzil", max_length=255, blank=True)
+    work_address = models.CharField("Ish manzili", max_length=255, blank=True)
+    gender = models.CharField(
+        "Jins", max_length=10, choices=GENDER_CHOICES, blank=True
+    )
     region = models.ForeignKey(
         "shops.Region",
         null=True,

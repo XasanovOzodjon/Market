@@ -1,37 +1,310 @@
 {% extends "base.html" %}
 {% load humanize %}
-{% block title %}Buyurtmalarim — KeshbekMarket{% endblock %}
+{% block title %}Mening buyurtmalarim — KeshbekMarket{% endblock %}
 {% block content %}
 
-<h1 class="text-2xl font-extrabold text-slate-900 mb-6">Buyurtmalarim</h1>
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 mb-5">
+  <a href="{% url 'catalog:home' %}" class="hover:text-brand-600 transition">Bosh sahifa</a>
+  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+  </svg>
+  <a href="{% url 'accounts:cabinet' %}" class="hover:text-brand-600 transition">Profil</a>
+  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+  </svg>
+  <span class="font-semibold text-slate-800">Buyurtmalar</span>
+</nav>
 
-{% if orders %}
-  <div class="space-y-3">
-    {% for o in orders %}
-      <a href="{% url 'orders:order_detail' o.id %}" class="block bg-white border border-slate-200/80 rounded-2xl p-5 hover:border-brand-400 hover:shadow-md transition shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="font-extrabold text-base text-slate-900">Buyurtma #{{ o.id }} &bull; {{ o.shop.name }}</div>
-            <div class="text-xs text-slate-500 mt-1">{{ o.created_at|date:"d.m.Y H:i" }} &bull; {{ o.region.name }}</div>
-          </div>
-          <div class="text-right">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold
-              {% if o.status == 'delivered' %}bg-emerald-100 text-emerald-800
-              {% elif o.status == 'returned' or o.status == 'cancelled' %}bg-red-100 text-red-700
-              {% elif o.status == 'paid' or o.status == 'shipped' %}bg-brand-50 text-brand-700
-              {% else %}bg-amber-100 text-amber-800{% endif %}">
-              {{ o.get_status_display }}
-            </span>
-            <div class="font-extrabold text-base mt-1 text-slate-900">{{ o.total|intcomma }} so'm</div>
-          </div>
+<div class="flex flex-col lg:flex-row gap-6">
+  {% include "accounts/_sidebar.html" with active_tab="orders" %}
+
+  <!-- Main Content -->
+  <div class="flex-1 min-w-0 space-y-5 km-animate-in">
+    <div class="space-y-3">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Mening buyurtmalarim</h1>
+          <p class="text-sm text-slate-500 mt-0.5">Buyurtmalaringiz holati va yetkazib berish jarayonini kuzating</p>
         </div>
-      </a>
-    {% endfor %}
+      </div>
+
+      <!-- Underline Tabs with Icons: Faol / Barchasi -->
+      <div class="flex items-center gap-6 border-b border-slate-200/80">
+        <a href="{% url 'orders:order_list' %}?tab=active"
+          class="group/tab relative inline-flex items-center gap-2 pb-3 text-sm transition
+          {% if tab == 'active' %}text-slate-900 font-bold{% else %}text-slate-500 font-medium hover:text-slate-800{% endif %}">
+          <svg class="w-4 h-4 transition-transform group-hover/tab:scale-110 {% if tab == 'active' %}text-brand-600{% else %}text-slate-400{% endif %}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 2.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>Faol</span>
+          <span class="min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold inline-flex items-center justify-center transition
+            {% if tab == 'active' %}bg-brand-50 text-brand-700{% else %}bg-slate-200/70 text-slate-600{% endif %}">{{ active_count }}</span>
+          {% if tab == 'active' %}
+            <span class="absolute left-0 right-0 -bottom-[1px] h-[3px] rounded-full bg-gradient-to-r from-brand-600 to-indigo-500"></span>
+          {% endif %}
+        </a>
+
+        <a href="{% url 'orders:order_list' %}?tab=all"
+          class="group/tab relative inline-flex items-center gap-2 pb-3 text-sm transition
+          {% if tab == 'all' %}text-slate-900 font-bold{% else %}text-slate-500 font-medium hover:text-slate-800{% endif %}">
+          <svg class="w-4 h-4 transition-transform group-hover/tab:scale-110 {% if tab == 'all' %}text-brand-600{% else %}text-slate-400{% endif %}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+          <span>Barchasi</span>
+          <span class="min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold inline-flex items-center justify-center transition
+            {% if tab == 'all' %}bg-brand-50 text-brand-700{% else %}bg-slate-200/70 text-slate-600{% endif %}">{{ all_count }}</span>
+          {% if tab == 'all' %}
+            <span class="absolute left-0 right-0 -bottom-[1px] h-[3px] rounded-full bg-gradient-to-r from-brand-600 to-indigo-500"></span>
+          {% endif %}
+        </a>
+      </div>
+    </div>
+
+    {% if orders %}
+      <div class="space-y-4">
+        {% for o in orders %}
+          <a href="{% url 'orders:order_detail' o.id %}"
+            style="animation-delay: {% widthratio forloop.counter0 1 65 %}ms"
+            class="km-animate-in group/card block bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:border-brand-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(15,23,42,0.08)] active:translate-y-0 active:scale-[0.995] transition-all duration-200 relative overflow-hidden">
+
+            <!-- Subtle left status accent bar -->
+            <span class="absolute left-0 top-4 bottom-4 w-1 rounded-r-full transition-all duration-200 group-hover/card:top-2 group-hover/card:bottom-2
+              {% if o.status == 'delivered' %}bg-emerald-500
+              {% elif o.status == 'returned' or o.status == 'cancelled' %}bg-red-400
+              {% elif o.status == 'shipped' %}bg-sky-500
+              {% elif o.status == 'paid' %}bg-brand-600
+              {% else %}bg-amber-400{% endif %}"></span>
+
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pl-2">
+              <div class="flex items-start gap-4 min-w-0 flex-1">
+                <!-- Status icon square -->
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover/card:scale-105
+                  {% if o.status == 'delivered' %}bg-emerald-50 text-emerald-600
+                  {% elif o.status == 'returned' or o.status == 'cancelled' %}bg-red-50 text-red-500
+                  {% elif o.status == 'shipped' %}bg-sky-50 text-sky-600
+                  {% elif o.status == 'paid' %}bg-brand-50 text-brand-600
+                  {% else %}bg-amber-50 text-amber-600{% endif %}">
+                  {% if o.status == 'delivered' %}
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  {% elif o.status == 'returned' or o.status == 'cancelled' %}
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                  {% elif o.status == 'shipped' %}
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+                    </svg>
+                  {% elif o.status == 'paid' %}
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                  {% else %}
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 2.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                  {% endif %}
+                </div>
+
+                <div class="min-w-0 flex-1 space-y-2">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-extrabold text-base text-slate-900 group-hover/card:text-brand-700 transition">Buyurtma #{{ o.id }}</span>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">{{ o.shop.name }}</span>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-1">
+                      {{ o.created_at|date:"d.m.Y H:i" }} &bull; {{ o.region.name }}
+                    </div>
+                  </div>
+
+                  <!-- Product preview chips -->
+                  {% if o.items.all %}
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      {% for item in o.items.all|slice:":2" %}
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-100 text-xs text-slate-700 max-w-[260px]">
+                          <span class="truncate font-medium">{{ item.product.name }}</span>
+                          <span class="shrink-0 text-slate-400 font-semibold">&times;{{ item.qty }}</span>
+                        </span>
+                      {% endfor %}
+                      {% if o.items.all|length > 2 %}
+                        <span class="px-2 py-1 rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-500">+{{ o.items.all|length|add:"-2" }}</span>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  {% if o.bts_tracking %}
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-100 text-sky-700 text-[11px] font-semibold">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                      </svg>
+                      <span>BTS: {{ o.bts_tracking }}</span>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+
+              <!-- Right side: Status, Price, Details Arrow -->
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pl-[60px] sm:pl-0">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold
+                  {% if o.status == 'delivered' %}bg-emerald-50 text-emerald-700 border border-emerald-200/70
+                  {% elif o.status == 'returned' or o.status == 'cancelled' %}bg-red-50 text-red-700 border border-red-200/70
+                  {% elif o.status == 'shipped' %}bg-sky-50 text-sky-700 border border-sky-200/70
+                  {% elif o.status == 'paid' %}bg-brand-50 text-brand-700 border border-brand-200/70
+                  {% else %}bg-amber-50 text-amber-700 border border-amber-200/70{% endif %}">
+                  {% if o.status == 'paid' or o.status == 'shipped' or o.status == 'new' %}
+                    <span class="km-live-dot"></span>
+                  {% endif %}
+                  <span>{{ o.get_status_display }}</span>
+                </span>
+
+                <div class="text-right">
+                  <div class="font-extrabold text-lg text-slate-900 tracking-tight">{{ o.total|intcomma }} <span class="text-xs font-semibold text-slate-500">so'm</span></div>
+                  <div class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-brand-600 mt-1 opacity-80 group-hover/card:opacity-100 transition">
+                    <span>Batafsil</span>
+                    <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover/card:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact 4-step Progress Bar (for non-cancelled/returned orders) -->
+            {% if o.status != 'cancelled' and o.status != 'returned' %}
+              <div class="mt-4 pt-3.5 border-t border-slate-100 pl-2">
+                <div class="grid grid-cols-4 gap-1.5 items-center">
+                  <div class="h-1.5 rounded-full bg-gradient-to-r from-brand-600 to-indigo-500"></div>
+                  <div class="h-1.5 rounded-full {% if o.status == 'paid' or o.status == 'shipped' or o.status == 'delivered' %}bg-gradient-to-r from-brand-600 to-indigo-500{% else %}bg-slate-200{% endif %}"></div>
+                  <div class="h-1.5 rounded-full {% if o.status == 'shipped' or o.status == 'delivered' %}bg-gradient-to-r from-sky-500 to-indigo-500{% else %}bg-slate-200{% endif %}"></div>
+                  <div class="h-1.5 rounded-full {% if o.status == 'delivered' %}bg-gradient-to-r from-emerald-500 to-teal-500{% else %}bg-slate-200{% endif %}"></div>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5 mt-1.5 text-[10px] font-semibold">
+                  <span class="text-brand-700">Yangi</span>
+                  <span class="{% if o.status == 'paid' or o.status == 'shipped' or o.status == 'delivered' %}text-brand-700{% else %}text-slate-400{% endif %}">To'langan</span>
+                  <span class="{% if o.status == 'shipped' or o.status == 'delivered' %}text-sky-700{% else %}text-slate-400{% endif %}">Yo'lda</span>
+                  <span class="text-right {% if o.status == 'delivered' %}text-emerald-700{% else %}text-slate-400{% endif %}">Yetkazildi</span>
+                </div>
+              </div>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <!-- Empty State Card -->
+      <div class="bg-white border border-slate-200/80 rounded-3xl shadow-sm px-6 py-16 sm:py-20 flex flex-col items-center text-center">
+        <!-- Floating Illustration -->
+        <div class="w-48 h-40 mb-5 flex items-center justify-center km-float" aria-hidden="true">
+          <svg viewBox="0 0 220 180" class="w-full h-full">
+            <defs>
+              <linearGradient id="cartMetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#DBEAFE"/>
+                <stop offset="100%" stop-color="#93C5FD"/>
+              </linearGradient>
+              <linearGradient id="lensRim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7C3AED"/>
+                <stop offset="100%" stop-color="#4F46E5"/>
+              </linearGradient>
+              <linearGradient id="lensFace" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FEF3C7"/>
+                <stop offset="100%" stop-color="#FCD34D"/>
+              </linearGradient>
+              <linearGradient id="bagGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#34D399"/>
+                <stop offset="100%" stop-color="#059669"/>
+              </linearGradient>
+              <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FDE047"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="112" cy="156" rx="70" ry="10" fill="#E2E8F0" opacity="0.7"/>
+
+            <path d="M58 46 l4-10 4 10 10 4-10 4-4 10-4-10-10-4z" fill="#38BDF8"/>
+            <path d="M168 38 l3-8 3 8 8 3-8 3-3 8-3-8-8-3z" fill="#8B5CF6"/>
+            <path d="M78 24 l4.5 9.5 10.5 1.2-7.8 7.2 2 10.3L78 47l-9.2 5.2 2-10.3-7.8-7.2 10.5-1.2z" fill="url(#starGrad)"/>
+            <circle cx="152" cy="54" r="4" fill="#FBBF24"/>
+            <rect x="148" y="34" width="8" height="18" rx="4" transform="rotate(35 152 43)" fill="#FCD34D"/>
+
+            <rect x="92" y="42" width="44" height="58" rx="8" transform="rotate(-12 114 71)" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="2"/>
+            <rect x="114" y="50" width="38" height="54" rx="8" transform="rotate(14 133 77)" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="102" y1="62" x2="124" y2="57" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+            <line x1="104" y1="71" x2="126" y2="66" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+
+            <path d="M72 86 H166 L154 132 H84 Z" fill="#EFF6FF" stroke="url(#cartMetal)" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M166 86 L176 70 H190" fill="none" stroke="#60A5FA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="94" y1="86" x2="98" y2="132" stroke="#BFDBFE" stroke-width="3"/>
+            <line x1="118" y1="86" x2="118" y2="132" stroke="#BFDBFE" stroke-width="3"/>
+            <line x1="142" y1="86" x2="138" y2="132" stroke="#BFDBFE" stroke-width="3"/>
+            <line x1="78" y1="108" x2="160" y2="108" stroke="#BFDBFE" stroke-width="3"/>
+            <path d="M84 132 L82 142 H154" fill="none" stroke="#60A5FA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="96" cy="151" r="8" fill="#475569"/>
+            <circle cx="96" cy="151" r="3" fill="#CBD5E1"/>
+            <circle cx="144" cy="151" r="8" fill="#475569"/>
+            <circle cx="144" cy="151" r="3" fill="#CBD5E1"/>
+
+            <path d="M48 112 C48 103 64 103 64 112" fill="none" stroke="#047857" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="38" y="112" width="36" height="40" rx="7" fill="url(#bagGrad)"/>
+            <text x="56" y="140" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20" fill="#FFFFFF">K</text>
+
+            <g transform="translate(158 98) rotate(8)">
+              <rect width="30" height="24" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+              <circle cx="10" cy="9" r="1.8" fill="#64748B"/>
+              <circle cx="20" cy="9" r="1.8" fill="#64748B"/>
+              <path d="M10 17 Q15 13 20 17" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <line x1="88" y1="88" x2="64" y2="112" stroke="#4338CA" stroke-width="11" stroke-linecap="round"/>
+            <line x1="88" y1="88" x2="64" y2="112" stroke="#6366F1" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="108" cy="70" r="29" fill="url(#lensRim)"/>
+            <circle cx="108" cy="70" r="22" fill="url(#lensFace)"/>
+            <circle cx="100" cy="64" r="2.8" fill="#334155"/>
+            <circle cx="116" cy="64" r="2.8" fill="#334155"/>
+            <path d="M98 80 Q108 71 118 80" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <path d="M94 57 A16 16 0 0 1 106 50" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </div>
+
+        <h2 class="text-xl font-extrabold text-slate-900">
+          {% if tab == 'active' and all_count > 0 %}
+            Sizda hozircha faol xaridlar yo'q
+          {% else %}
+            Sizda hali xaridlar yo'q
+          {% endif %}
+        </h2>
+        <p class="text-sm text-slate-500 max-w-sm mt-2 leading-relaxed">
+          {% if tab == 'active' and all_count > 0 %}
+            Yakunlangan yoki bekor qilingan buyurtmalarni «Barchasi» bo'limida ko'rishingiz mumkin.
+          {% else %}
+            Tovarlar buyurtma qilganingizdan so'ng ular shu yerda ko'rinadi
+          {% endif %}
+        </p>
+
+        {% if tab == 'active' and all_count > 0 %}
+          <a href="{% url 'orders:order_list' %}?tab=all"
+            class="group mt-7 inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600 text-white text-sm font-bold shadow-[0_8px_24px_rgba(112,0,255,0.28)] hover:shadow-[0_12px_28px_rgba(112,0,255,0.38)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all">
+            <span>Barcha buyurtmalarni ko'rish</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+            </svg>
+          </a>
+        {% else %}
+          <a href="{% url 'catalog:catalog_list' %}"
+            class="group mt-7 inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600 text-white text-sm font-bold shadow-[0_8px_24px_rgba(112,0,255,0.28)] hover:shadow-[0_12px_28px_rgba(112,0,255,0.38)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all">
+            <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span>Tovarlarga o'tish</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+            </svg>
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
   </div>
-{% else %}
-  <div class="bg-white border border-slate-200/80 rounded-3xl p-12 text-center text-slate-500 shadow-sm">
-    Sizda hali buyurtmalar mavjud emas.
-  </div>
-{% endif %}
+</div>
 
 {% endblock %}

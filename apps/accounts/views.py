@@ -24,7 +24,7 @@ User = get_user_model()
 OTP_VERIFIED_TTL_SECONDS = 900  # 15 daqiqa
 
 
-def _safe_next_url(request, fallback="accounts:cabinet"):
+def _safe_next_url(request, fallback="catalog:home"):
     candidate = request.POST.get("next") or request.GET.get("next") or ""
     if candidate and url_has_allowed_host_and_scheme(
         url=candidate,
@@ -69,7 +69,7 @@ def partner_redirect(request, code):
 
 def login_view(request):
     if request.user.is_authenticated:
-        return redirect("accounts:cabinet")
+        return redirect("catalog:home")
 
     site_role = getattr(request, "site_role", "public")
     debug_otp = None
@@ -136,14 +136,23 @@ def login_view(request):
                     messages.error(request, exc.message)
 
         elif action == "verify_otp":
+            from django.utils import timezone
+            from .models import PhoneOTP
+
             phone = normalize_phone(request.POST.get("phone") or phone_value)
             code = request.POST.get("code", "")
             try:
                 verify_otp_code(phone, code, ip=client_ip)
             except ValidationError as exc:
                 messages.error(request, exc.message)
-                # Agar IP bloklangan bo'lsa, 1-bosqichga qaytaramiz
-                if get_active_ip_block(client_ip):
+                has_active_otp = PhoneOTP.objects.filter(
+                    phone=phone,
+                    is_used=False,
+                    expires_at__gt=timezone.now(),
+                ).exists()
+                # IP bloklangan bo'lsa yoki kod eskirgan/ishlatilgan/topilmagan bo'lsa,
+                # jarayon bekor qilinib 1-bosqichga (telefon kiritish) qaytariladi.
+                if get_active_ip_block(client_ip) or not has_active_otp:
                     _clear_otp_session(request.session)
                     step = "phone"
                     phone_value = ""
@@ -203,7 +212,6 @@ def login_view(request):
                     _clear_otp_session(request.session)
                     if user.region_id:
                         request.session["region_id"] = user.region_id
-                    messages.success(request, "Xush kelibsiz! Ro'yxatdan o'tish muvaffaqiyatli yakunlandi.")
                     return redirect(_safe_next_url(request))
 
         elif action == "reset_phone":
@@ -285,35 +293,144 @@ def offer_view(request):
 
 @login_required
 def cabinet_view(request):
-    if request.method == "POST":
-        first_name = request.POST.get("first_name", "").strip()
-        last_name = request.POST.get("last_name", "").strip()
-        region_id = request.POST.get("region")
-        request.user.first_name = first_name
-        request.user.last_name = last_name
-        if region_id:
-            region = Region.objects.filter(pk=region_id).first()
-            request.user.region = region
-            if region:
-                request.session["region_id"] = region.pk
-        request.user.save(update_fields=["first_name", "last_name", "region"])
-        messages.success(request, "Profil ma'lumotlari saqlandi.")
-        return redirect("accounts:cabinet")
-
+    from datetime import date
+    from django.core.validators import validate_email
     from apps.cashback.services import get_balance
     from apps.orders.models import Order
 
-    recent_orders = (
-        Order.objects.filter(user=request.user)
-        .select_related("shop", "region")
-        .order_by("-created_at")[:5]
-    )
+    is_editing = request.GET.get("edit") == "1"
+    form_values = None
+
+    if request.method == "POST":
+        first_name = request.POST.get("first_name", "").strip()[:150]
+        last_name = request.POST.get("last_name", "").strip()[:150]
+        email = request.POST.get("email", "").strip()
+        passport_series = request.POST.get("passport_series", "").strip().upper()[:20]
+        birth_date_raw = request.POST.get("birth_date", "").strip()
+        gender = request.POST.get("gender", "").strip()
+        address = request.POST.get("address", "").strip()[:255]
+        work_address = request.POST.get("work_address", "").strip()[:255]
+        region_id = request.POST.get("region", "").strip()
+
+        errors = []
+
+        if email:
+            try:
+                validate_email(email)
+            except ValidationError:
+                errors.append("Email manzil noto'g'ri kiritilgan.")
+
+        birth_date_obj = None
+        if birth_date_raw:
+            try:
+                birth_date_obj = date.fromisoformat(birth_date_raw)
+                if birth_date_obj > date.today():
+                    errors.append("Tug'ilgan kun kelajakda bo'lishi mumkin emas.")
+            except ValueError:
+                errors.append("Tug'ilgan kun formati noto'g'ri.")
+
+        allowed_genders = {
+            "",
+            request.user.GENDER_MALE,
+            request.user.GENDER_FEMALE,
+        }
+        if gender not in allowed_genders:
+            errors.append("Jins qiymati noto'g'ri.")
+
+        avatar_file = request.FILES.get("avatar")
+        if avatar_file:
+            if avatar_file.size > 5 * 1024 * 1024:
+                errors.append("Profil rasmi 5 MB dan katta bo'lmasligi kerak.")
+            else:
+                try:
+                    from PIL import Image
+
+                    img = Image.open(avatar_file)
+                    img.verify()
+                    avatar_file.seek(0)
+                except Exception:
+                    errors.append("Faqat rasm faylini (JPG, PNG, WEBP) yuklang.")
+
+        if errors:
+            for err in errors:
+                messages.error(request, err)
+            is_editing = True
+            form_values = {
+                "first_name": first_name,
+                "last_name": last_name,
+                "email": email,
+                "passport_series": passport_series,
+                "birth_date": birth_date_raw,
+                "gender": gender,
+                "address": address,
+                "work_address": work_address,
+                "region_id": region_id,
+            }
+        else:
+            request.user.first_name = first_name
+            request.user.last_name = last_name
+            request.user.email = email
+            request.user.passport_series = passport_series
+            request.user.birth_date = birth_date_obj
+            request.user.gender = gender
+            request.user.address = address
+            request.user.work_address = work_address
+
+            update_fields = [
+                "first_name",
+                "last_name",
+                "email",
+                "passport_series",
+                "birth_date",
+                "gender",
+                "address",
+                "work_address",
+            ]
+
+            if "region" in request.POST:
+                if region_id:
+                    region = Region.objects.filter(pk=region_id).first()
+                    request.user.region = region
+                    if region:
+                        request.session["region_id"] = region.pk
+                else:
+                    request.user.region = None
+                update_fields.append("region")
+
+            if avatar_file:
+                request.user.avatar = avatar_file
+                update_fields.append("avatar")
+
+            request.user.save(update_fields=update_fields)
+            messages.success(request, "Profil ma'lumotlari saqlandi.")
+            return redirect("accounts:cabinet")
+
+    orders_qs = Order.objects.filter(user=request.user).select_related("shop", "region")
+    orders_count = orders_qs.count()
+    recent_orders = orders_qs.order_by("-created_at")[:5]
+
+    if form_values is None:
+        form_values = {
+            "first_name": request.user.first_name,
+            "last_name": request.user.last_name,
+            "email": request.user.email,
+            "passport_series": request.user.passport_series,
+            "birth_date": request.user.birth_date.isoformat() if request.user.birth_date else "",
+            "gender": request.user.gender,
+            "address": request.user.address,
+            "work_address": request.user.work_address,
+            "region_id": str(request.user.region_id) if request.user.region_id else "",
+        }
+
     return render(
         request,
         "accounts/cabinet.html",
         {
             "regions": Region.objects.order_by("name"),
             "cashback_balance": get_balance(request.user),
+            "orders_count": orders_count,
             "recent_orders": recent_orders,
+            "is_editing": is_editing,
+            "form_values": form_values,
         },
     )

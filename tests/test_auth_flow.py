@@ -121,6 +121,49 @@ def test_page_refresh_resets_login_to_phone_step(client, auth_data):
     assert "otp_step" not in client.session
 
 
+def test_expired_or_used_otp_resets_to_phone_step(client, auth_data):
+    from datetime import timedelta
+    from django.utils import timezone
+    from apps.accounts.models import PhoneOTP
+
+    phone = "+998909004455"
+    otp = send_otp(phone)
+    # 1. Muddati tugagan kod -> 1-bosqichga (telefon kiritish) qaytadi
+    PhoneOTP.objects.filter(pk=otp.pk).update(expires_at=timezone.now() - timedelta(minutes=1))
+    session = client.session
+    session["otp_step"] = "verify"
+    session["otp_phone"] = phone
+    session.save()
+
+    resp = client.post(
+        reverse("accounts:login"),
+        {"action": "verify_otp", "phone": phone, "code": otp.code},
+        HTTP_HOST=PUBLIC_HOST,
+    )
+    body = resp.content.decode("utf-8")
+    assert resp.status_code == 200
+    assert 'name="phone"' in body
+    assert 'name="code"' not in body
+    assert "otp_step" not in client.session
+    assert "otp_phone" not in client.session
+
+    # 2. Ishlatilgan kodni qayta yuborish (refresh replay) -> 1-bosqichga qaytadi
+    PhoneOTP.objects.filter(pk=otp.pk).update(
+        is_used=True,
+        expires_at=timezone.now() + timedelta(minutes=5),
+    )
+    resp2 = client.post(
+        reverse("accounts:login"),
+        {"action": "verify_otp", "phone": phone, "code": otp.code},
+        HTTP_HOST=PUBLIC_HOST,
+    )
+    body2 = resp2.content.decode("utf-8")
+    assert resp2.status_code == 200
+    assert 'name="phone"' in body2
+    assert 'name="code"' not in body2
+    assert "otp_step" not in client.session
+
+
 def test_resend_cooldown_2_minutes_and_3_sms_per_30_minutes(client, auth_data):
     from datetime import timedelta
     from django.core.exceptions import ValidationError
@@ -172,7 +215,7 @@ def test_existing_user_logs_in_immediately_after_otp(client, auth_data):
         HTTP_HOST=PUBLIC_HOST,
     )
     assert resp.status_code == 302
-    assert resp.url == reverse("accounts:cabinet")
+    assert resp.url == reverse("catalog:home")
     assert int(client.session["_auth_user_id"]) == u.pk
     assert client.session["_site_role"] == "public"
 
@@ -250,6 +293,9 @@ def test_new_user_step3_gps_and_consent_required(client, auth_data):
         HTTP_HOST=PUBLIC_HOST,
     )
     assert r_ok.status_code == 302
+    assert r_ok.url == reverse("catalog:home")
+    msgs = [m.message for m in list(r_ok.wsgi_request._messages)] if hasattr(r_ok.wsgi_request, "_messages") else []
+    assert all("Xush kelibsiz" not in m for m in msgs)
     user = User.objects.get(phone=phone)
     assert user.first_name == "Dilshod"
     assert user.last_name == "Karimov"

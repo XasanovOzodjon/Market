@@ -110,9 +110,9 @@
     </div>
 
     <!-- Buy CTA -->
-    <div class="pt-4 border-t border-slate-100">
+    <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
       {% if product.stock > 0 and delivers_to_current_region %}
-        <form method="post" action="{% url 'orders:cart_add' product.id %}" class="flex items-center gap-3">
+        <form method="post" action="{% url 'orders:cart_add' product.id %}" class="flex-1 flex items-center gap-3">
           {% csrf_token %}
           <input type="hidden" name="next" value="{% url 'orders:cart_detail' %}" />
           <div class="flex items-center border border-slate-300 rounded-xl bg-slate-50">
@@ -125,12 +125,26 @@
           </button>
         </form>
       {% elif not delivers_to_current_region %}
-        <button type="button" onclick="openRegionModal()" class="w-full py-3.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-sm font-bold hover:bg-amber-100">
+        <button type="button" onclick="openRegionModal()" class="flex-1 py-3.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-sm font-bold hover:bg-amber-100">
           Boshqa hududni tanlash
         </button>
       {% else %}
-        <div class="py-3.5 text-center rounded-xl bg-slate-100 text-slate-500 text-sm font-semibold">Hozirda omborda mavjud emas</div>
+        <div class="flex-1 py-3.5 text-center rounded-xl bg-slate-100 text-slate-500 text-sm font-semibold">Hozirda omborda mavjud emas</div>
       {% endif %}
+
+      <button type="button"
+        data-fav-product="{{ product.id }}"
+        data-fav-variant="detail"
+        data-fav-active="{% if product.id in favorite_ids %}true{% else %}false{% endif %}"
+        aria-pressed="{% if product.id in favorite_ids %}true{% else %}false{% endif %}"
+        aria-label="Sevimlilar"
+        title="{% if product.id in favorite_ids %}Sevimlilardan olib tashlash{% else %}Sevimlilarga qo'shish{% endif %}"
+        onclick="toggleFavorite({{ product.id }}, this)"
+        class="w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 hover:scale-105 active:scale-95 transition cursor-pointer {% if product.id in favorite_ids %}border-rose-200 bg-rose-50 text-rose-600{% else %}border-slate-200 bg-white text-slate-600 hover:border-rose-200 hover:text-rose-500{% endif %}">
+        <svg class="fav-heart-icon w-5 h-5" viewBox="0 0 24 24" fill="{% if product.id in favorite_ids %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+        </svg>
+      </button>
     </div>
   </div>
 </div>

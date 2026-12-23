@@ -1,90 +1,336 @@
 {% extends "base.html" %}
 {% load humanize %}
-{% block title %}Shaxsiy kabinet — KeshbekMarket{% endblock %}
+{% block title %}Profil — KeshbekMarket{% endblock %}
 {% block content %}
 
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-  <div class="bg-white border border-slate-200/80 rounded-3xl p-6 space-y-5 shadow-sm h-fit">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 font-extrabold text-lg flex items-center justify-center">
-          {{ user.first_name|default:user.phone|slice:":1"|upper }}
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 mb-5">
+  <a href="{% url 'catalog:home' %}" class="hover:text-brand-600 transition">Bosh sahifa</a>
+  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+  </svg>
+  {% if is_editing %}
+    <a href="{% url 'accounts:cabinet' %}" class="hover:text-brand-600 transition">Profil</a>
+    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+    </svg>
+    <span class="font-semibold text-slate-800">Tahrirlash</span>
+  {% else %}
+    <span class="font-semibold text-slate-800">Profil</span>
+  {% endif %}
+</nav>
+
+<div class="flex flex-col lg:flex-row gap-6">
+  {% include "accounts/_sidebar.html" with active_tab="profile" %}
+
+  <!-- Main Content Area -->
+  <div class="flex-1 min-w-0 km-animate-in">
+    {% if is_editing %}
+      <!-- EDIT MODE -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
+        <h1 class="text-2xl font-extrabold text-slate-900 mb-6">Shaxsiy ma'lumotlar</h1>
+
+        <form method="post" action="{% url 'accounts:cabinet' %}" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <!-- Centered Avatar Upload -->
+          <div class="flex flex-col items-center mb-8">
+            <div class="relative">
+              <div class="w-28 h-28 rounded-full border-[3px] border-slate-300 bg-slate-100 p-1 flex items-center justify-center overflow-hidden">
+                {% if user.avatar %}
+                  <img id="avatar-preview" src="{{ user.avatar.url }}" alt="{{ user.get_full_name|default:user.phone }}"
+                    class="w-full h-full object-cover rounded-full" />
+                {% else %}
+                  <img id="avatar-preview" src="" alt="" class="w-full h-full object-cover rounded-full hidden" />
+                  <div id="avatar-placeholder" class="w-full h-full rounded-full bg-slate-200 flex items-end justify-center overflow-hidden">
+                    <svg class="w-24 h-24 text-white translate-y-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2.2c-4.7 0-8.5 2.4-8.5 5.4V22h17v-2.4c0-3-3.8-5.4-8.5-5.4Z"/>
+                    </svg>
+                  </div>
+                {% endif %}
+              </div>
+              <label for="avatar-input" title="Rasmni o'zgartirish"
+                class="w-9 h-9 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-slate-700 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200 transition cursor-pointer absolute bottom-0 right-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                </svg>
+              </label>
+              <input type="file" id="avatar-input" name="avatar" accept="image/*" class="sr-only" onchange="previewAvatar(this)" />
+            </div>
+          </div>
+
+          <!-- Form Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label for="id_passport_series" class="block text-xs font-medium text-slate-500 mb-1.5">Pasport seriyasi</label>
+              <input id="id_passport_series" type="text" name="passport_series" value="{{ form_values.passport_series }}"
+                placeholder="AA1234567" maxlength="20"
+                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none uppercase transition" />
+            </div>
+
+            <div>
+              <label for="id_birth_date" class="block text-xs font-medium text-slate-500 mb-1.5">Tug'ilgan kun</label>
+              <input id="id_birth_date" type="date" name="birth_date" value="{{ form_values.birth_date }}"
+                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
+            </div>
+
+            <div>
+              <label for="id_first_name" class="block text-xs font-medium text-slate-500 mb-1.5">Ism</label>
+              <input id="id_first_name" type="text" name="first_name" value="{{ form_values.first_name }}"
+                placeholder="Ismingiz"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
+            </div>
+
+            <div>
+              <label for="id_last_name" class="block text-xs font-medium text-slate-500 mb-1.5">Familiya</label>
+              <input id="id_last_name" type="text" name="last_name" value="{{ form_values.last_name }}"
+                placeholder="Familiyangiz"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
+            </div>
+
+            <div>
+              <label for="id_phone" class="block text-xs font-medium text-slate-500 mb-1.5">Telefon</label>
+              <input id="id_phone" type="text" value="{{ user.phone }}" disabled
+                class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-500 cursor-not-allowed" />
+            </div>
+
+            <div>
+              <label for="id_email" class="block text-xs font-medium text-slate-500 mb-1.5">Email</label>
+              <input id="id_email" type="email" name="email" value="{{ form_values.email }}"
+                placeholder="example@mail.com"
+                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
+            </div>
+
+            <div>
+              <label for="id_region" class="block text-xs font-medium text-slate-500 mb-1.5">Hudud</label>
+              <select id="id_region" name="region"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition">
+                <option value="">Tanlang...</option>
+                {% for r in regions %}
+                  <option value="{{ r.id }}" {% if form_values.region_id == r.id|stringformat:"s" %}selected{% endif %}>{{ r.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div>
+              <label for="id_gender" class="block text-xs font-medium text-slate-500 mb-1.5">Jins</label>
+              <select id="id_gender" name="gender"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition">
+                <option value="" {% if not form_values.gender %}selected{% endif %}>Noma'lum</option>
+                <option value="male" {% if form_values.gender == "male" %}selected{% endif %}>Erkak</option>
+                <option value="female" {% if form_values.gender == "female" %}selected{% endif %}>Ayol</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-2">
+              <label for="id_address" class="block text-xs font-medium text-slate-500 mb-1.5">Manzil</label>
+              <input id="id_address" type="text" name="address" value="{{ form_values.address }}"
+                placeholder="Ko'cha, uy, xonadon..."
+                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-2">
+              <label for="id_work_address" class="block text-xs font-medium text-slate-500 mb-1.5">Ish manzili</label>
+              <input id="id_work_address" type="text" name="work_address" value="{{ form_values.work_address }}"
+                placeholder="Ish joyi manzili (ixtiyoriy)"
+                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
+            </div>
+          </div>
+
+          <!-- Centered Buttons -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="{% url 'accounts:cabinet' %}"
+              class="px-7 py-2.5 rounded-xl border border-brand-600 text-brand-700 hover:bg-brand-50 text-sm font-semibold transition">
+              Bekor qilish
+            </a>
+            <button type="submit"
+              class="px-7 py-2.5 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-sm shadow-brand-600/25 text-sm font-semibold transition cursor-pointer">
+              O'zgarishlarni saqlash
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <script>
+        function previewAvatar(input) {
+          if (!input.files || !input.files[0]) return;
+          const file = input.files[0];
+          const preview = document.getElementById('avatar-preview');
+          const placeholder = document.getElementById('avatar-placeholder');
+          preview.src = URL.createObjectURL(file);
+          preview.classList.remove('hidden');
+          if (placeholder) placeholder.classList.add('hidden');
+        }
+      </script>
+    {% else %}
+      <!-- VIEW MODE -->
+      <div class="space-y-5">
+        <!-- Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Mening ma'lumotlarim</h1>
+            <p class="text-sm text-slate-500 mt-0.5">Profilingiz va akkauntingizni boshqaring</p>
+          </div>
+          <a href="{% url 'accounts:cabinet' %}?edit=1"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-sm shadow-brand-600/25 text-sm font-semibold transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+            </svg>
+            <span>Profilni tahrirlash</span>
+          </a>
         </div>
-        <div>
-          <h1 class="text-lg font-extrabold text-slate-900">{{ user.get_full_name|default:"Foydalanuvchi" }}</h1>
-          <div class="text-xs text-slate-500">{{ user.phone }}</div>
-        </div>
-      </div>
-      <a href="{% url 'accounts:logout' %}" class="text-xs font-bold text-red-600 hover:underline">Chiqish</a>
-    </div>
 
-    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs flex items-center justify-between">
-      <span class="text-slate-500">Taklif kodingiz:</span>
-      <strong class="text-brand-700 font-extrabold tracking-wider">{{ user.referral_code }}</strong>
-    </div>
+        <!-- Profile Summary Card -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6">
+          <div class="flex flex-col md:flex-row md:items-center gap-6">
+            <!-- Avatar -->
+            <div class="w-24 h-24 rounded-full border-[3px] border-slate-300 bg-slate-100 p-1 flex items-center justify-center overflow-hidden shrink-0">
+              {% if user.avatar %}
+                <img src="{{ user.avatar.url }}" alt="{{ user.get_full_name|default:user.phone }}"
+                  class="w-full h-full object-cover rounded-full" />
+              {% else %}
+                <div class="w-full h-full rounded-full bg-slate-200 flex items-end justify-center overflow-hidden">
+                  <svg class="w-20 h-20 text-white translate-y-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2.2c-4.7 0-8.5 2.4-8.5 5.4V22h17v-2.4c0-3-3.8-5.4-8.5-5.4Z"/>
+                  </svg>
+                </div>
+              {% endif %}
+            </div>
 
-    <form method="post" class="space-y-3">
-      {% csrf_token %}
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Ism</label>
-        <input type="text" name="first_name" value="{{ user.first_name }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand-600 focus:outline-none" />
-      </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Familiya</label>
-        <input type="text" name="last_name" value="{{ user.last_name }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand-600 focus:outline-none" />
-      </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Asosiy hudud</label>
-        <select name="region" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
-          <option value="">Tanlang...</option>
-          {% for r in regions %}
-            <option value="{{ r.id }}" {% if user.region_id == r.id %}selected{% endif %}>{{ r.name }}</option>
-          {% endfor %}
-        </select>
-      </div>
-      <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition">Saqlash</button>
-    </form>
-  </div>
+            <!-- Identity -->
+            <div class="md:w-64 shrink-0 space-y-1">
+              <div class="text-lg font-extrabold text-slate-900 leading-tight">
+                {{ user.get_full_name|default:"Foydalanuvchi" }}
+              </div>
+              <div class="text-xs font-medium text-slate-400">ID: {{ user.id }}</div>
 
-  <div class="lg:col-span-2 space-y-6">
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <a href="{% url 'cashback:wallet' %}" class="bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-3xl p-6 shadow-md shadow-emerald-600/20 hover:scale-[1.01] transition">
-        <div class="text-xs font-semibold opacity-85 mb-1">Keshbek hamyoni</div>
-        <div class="text-3xl font-extrabold">{{ cashback_balance|intcomma }} so'm</div>
-        <div class="text-xs font-semibold opacity-90 mt-3">Taklif havolasi va tarix &rarr;</div>
-      </a>
-      <a href="{% url 'orders:order_list' %}" class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm hover:border-brand-400 transition flex flex-col justify-between">
-        <div>
-          <div class="text-xs font-semibold text-brand-600 mb-1">Buyurtmalarim</div>
-          <div class="text-xl font-extrabold text-slate-900">
-            {{ recent_orders|length }} ta oxirgi buyurtma
+              <div class="pt-2 space-y-1.5 text-sm text-slate-600">
+                <div class="flex items-center gap-2 min-w-0">
+                  <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                  <span class="truncate">{{ user.email|default:"—" }}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                  </svg>
+                  <span>{{ user.phone }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Metadata Grid -->
+            <div class="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-slate-100 md:pl-6">
+              <div>
+                <div class="text-xs text-slate-400 mb-0.5">Pasport seriyasi</div>
+                <div class="text-sm font-bold text-slate-900">{{ user.passport_series|default:"—" }}</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400 mb-0.5">Tug'ilgan kun</div>
+                <div class="text-sm font-bold text-slate-900">{% if user.birth_date %}{{ user.birth_date|date:"d-m-Y" }}{% else %}—{% endif %}</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400 mb-0.5">Jins</div>
+                <div class="text-sm font-bold text-slate-900">{{ user.get_gender_display|default:"Noma'lum" }}</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400 mb-0.5">Manzil</div>
+                <div class="text-sm font-bold text-slate-900 truncate" title="{{ user.address }}">{{ user.address|default:"—" }}</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400 mb-0.5">Ish manzili</div>
+                <div class="text-sm font-bold text-slate-900 truncate" title="{{ user.work_address }}">{{ user.work_address|default:"—" }}</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400 mb-0.5">Taklif kodingiz</div>
+                <div class="text-sm font-extrabold text-brand-700 tracking-wider">{{ user.referral_code }}</div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="text-xs font-bold text-brand-600 mt-3">Buyurtmalar tarixini ko'rish &rarr;</div>
-      </a>
-    </div>
 
-    <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="font-extrabold text-lg text-slate-900">Oxirgi buyurtmalar</h2>
-        <a href="{% url 'orders:order_list' %}" class="text-xs font-bold text-brand-600 hover:underline">Barchasi &rarr;</a>
-      </div>
-      {% if recent_orders %}
-        <div class="divide-y divide-slate-100">
-          {% for o in recent_orders %}
-            <a href="{% url 'orders:order_detail' o.id %}" class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-3 -mx-3 rounded-xl transition">
-              <div>
-                <div class="font-bold text-sm text-slate-900">Buyurtma #{{ o.id }} &bull; {{ o.shop.name }}</div>
-                <div class="text-xs text-slate-500 mt-0.5">{{ o.created_at|date:"d.m.Y H:i" }} &bull; {{ o.get_status_display }}</div>
+        <!-- Quick Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 6a3 3 0 013-3h10a3 3 0 013 3v1h-4a3 3 0 000 6h4v4a3 3 0 01-3 3H7a3 3 0 01-3-3V6zm12 3h4v4h-4a2 2 0 110-4z"/>
+                </svg>
               </div>
-              <div class="font-extrabold text-sm text-slate-900">{{ o.total|intcomma }} so'm</div>
+              <div class="min-w-0">
+                <div class="text-xs text-slate-400 font-medium">Keshbek balansi</div>
+                <div class="text-xl font-extrabold text-slate-900 mt-0.5">{{ cashback_balance|intcomma }} so'm</div>
+              </div>
+            </div>
+            <a href="{% url 'cashback:wallet' %}" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700">
+              <span>Hamyonni ko'rish</span>
+              <span aria-hidden="true">&rarr;</span>
             </a>
-          {% endfor %}
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a3 3 0 00-2.6 1.5L9 4.2l-.4-.7A3 3 0 003 5v1a3 3 0 002 2.83V19a3 3 0 003 3h8a3 3 0 003-3V8.83A3 3 0 0021 6V5a3 3 0 00-5.6-1.5L15 4.2l-.4-.7A3 3 0 0012 2zm-1 8h2v3h3v2h-3v3h-2v-3H8v-2h3v-3z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs text-slate-400 font-medium">Buyurtmalarim</div>
+                <div class="text-xl font-extrabold text-slate-900 mt-0.5">{{ orders_count }} ta</div>
+              </div>
+            </div>
+            <a href="{% url 'orders:order_list' %}" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700">
+              <span>Barchasini ko'rish</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs text-slate-400 font-medium">Mening hududim</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5 truncate">{{ user.region.name|default:"Tanlanmagan" }}</div>
+              </div>
+            </div>
+            <a href="{% url 'accounts:cabinet' %}?edit=1" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700">
+              <span>O'zgartirish</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
-      {% else %}
-        <div class="text-sm text-slate-500 py-4 text-center">Hali buyurtmalar yo'q.</div>
-      {% endif %}
-    </div>
+
+        <!-- Recent Orders -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-extrabold text-lg text-slate-900">Oxirgi buyurtmalar</h2>
+            <a href="{% url 'orders:order_list' %}" class="text-xs font-bold text-brand-600 hover:underline">Barchasi &rarr;</a>
+          </div>
+          {% if recent_orders %}
+            <div class="divide-y divide-slate-100">
+              {% for o in recent_orders %}
+                <a href="{% url 'orders:order_detail' o.id %}" class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-3 -mx-3 rounded-xl transition">
+                  <div>
+                    <div class="font-bold text-sm text-slate-900">Buyurtma #{{ o.id }} &bull; {{ o.shop.name }}</div>
+                    <div class="text-xs text-slate-500 mt-0.5">{{ o.created_at|date:"d.m.Y H:i" }} &bull; {{ o.get_status_display }}</div>
+                  </div>
+                  <div class="font-extrabold text-sm text-slate-900">{{ o.total|intcomma }} so'm</div>
+                </a>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="text-sm text-slate-500 py-4 text-center">Hali buyurtmalar yo'q.</div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
   </div>
 </div>
 

@@ -121,3 +121,33 @@ class ProductImage(models.Model):
         ordering = ["order", "id"]
         verbose_name = "Tovar rasmi"
         verbose_name_plural = "Tovar rasmlari"
+
+
+class Favorite(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="favorites",
+        verbose_name="Foydalanuvchi",
+    )
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name="favorited_by",
+        verbose_name="Tovar",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Sevimli tovar"
+        verbose_name_plural = "Sevimli tovarlar"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "product"],
+                name="unique_user_favorite_product",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user} → {self.product}"

@@ -23,7 +23,24 @@ class UserAdmin(BaseUserAdmin):
 
     fieldsets = (
         (None, {"fields": ("phone", "password")}),
-        ("Shaxsiy ma'lumotlar", {"fields": ("username", "first_name", "last_name", "email", "region")}),
+        (
+            "Shaxsiy ma'lumotlar",
+            {
+                "fields": (
+                    "username",
+                    "first_name",
+                    "last_name",
+                    "email",
+                    "avatar",
+                    "passport_series",
+                    "birth_date",
+                    "gender",
+                    "region",
+                    "address",
+                    "work_address",
+                )
+            },
+        ),
         ("Referal va partnyor", {"fields": ("referral_code", "referred_by", "partner")}),
         ("Huquqlar", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
         ("Sanalar", {"fields": ("last_login", "date_joined")}),

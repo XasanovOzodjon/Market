@@ -169,12 +169,34 @@ def checkout(request):
 
 @login_required
 def order_list(request):
-    orders = (
+    tab = request.GET.get("tab", "active")
+    if tab not in ("active", "all"):
+        tab = "active"
+
+    base_qs = (
         Order.objects.filter(user=request.user)
         .select_related("shop", "region")
         .prefetch_related("items__product")
     )
-    return render(request, "orders/order_list.html", {"orders": orders})
+    active_statuses = (
+        Order.Status.NEW,
+        Order.Status.PAID,
+        Order.Status.SHIPPED,
+    )
+    active_count = base_qs.filter(status__in=active_statuses).count()
+    all_count = base_qs.count()
+    orders = base_qs.filter(status__in=active_statuses) if tab == "active" else base_qs
+
+    return render(
+        request,
+        "orders/order_list.html",
+        {
+            "orders": orders,
+            "tab": tab,
+            "active_count": active_count,
+            "all_count": all_count,
+        },
+    )
 
 
 @login_required

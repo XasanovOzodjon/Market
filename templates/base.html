@@ -36,6 +36,55 @@
     body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes kmFadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes kmFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes kmPulseRing {
+      0% { box-shadow: 0 0 0 0 currentColor; opacity: 0.55; }
+      100% { box-shadow: 0 0 0 6px currentColor; opacity: 0; }
+    }
+    @keyframes kmHeartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.3); }
+      75% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .km-heart-pop {
+      animation: kmHeartPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .km-animate-in {
+      animation: kmFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .km-float {
+      animation: kmFloat 3.6s ease-in-out infinite;
+    }
+    .km-live-dot {
+      position: relative;
+      display: inline-flex;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: currentColor;
+    }
+    .km-live-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      color: inherit;
+      animation: kmPulseRing 1.6s ease-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .km-animate-in, .km-float, .km-live-dot::after {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-[#F2F4F7] text-slate-900 min-h-screen flex flex-col antialiased">
@@ -113,31 +162,148 @@
       </form>
 
       <!-- Actions -->
-      <nav class="flex items-center gap-1.5 sm:gap-2 order-2 md:order-3">
+      <nav class="flex items-center gap-1 sm:gap-2.5 md:gap-3.5 order-2 md:order-3">
         {% if user.is_authenticated %}
-          <a href="{% url 'cashback:wallet' %}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/70 transition">
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 10v-1m9-4a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span>{{ user_cashback_balance|intcomma }} so'm</span>
-          </a>
-          <a href="{% url 'orders:order_list' %}" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition">
-            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-            Buyurtmalar
-          </a>
-          <a href="{% url 'accounts:cabinet' %}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100 transition">
-            <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-xs font-bold">
-              {{ user.first_name|default:user.phone|slice:":1"|upper }}
-            </span>
-            <span class="hidden sm:inline">Kabinet</span>
-          </a>
+          <!-- Profile with hover dropdown -->
+          <div class="relative group/profile">
+            <a href="{% url 'accounts:cabinet' %}" aria-haspopup="true"
+              class="flex flex-col items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[#8E9AA8] hover:text-slate-900 group-hover/profile:text-slate-900 transition">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.418 0-8 2.239-8 5 0 .828.672 1.5 1.5 1.5h13c.828 0 1.5-.672 1.5-1.5 0-2.761-3.582-5-8-5Z"/>
+              </svg>
+              <span class="text-[11px] font-medium leading-none max-w-[76px] truncate">{{ user.first_name|default:"Profil" }}</span>
+            </a>
+
+            <!-- Hover Dropdown Menu -->
+            <div class="absolute top-full right-0 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto pt-2.5 w-[296px] z-50 opacity-0 invisible translate-y-1 pointer-events-none group-hover/profile:opacity-100 group-hover/profile:visible group-hover/profile:translate-y-0 group-hover/profile:pointer-events-auto group-focus-within/profile:opacity-100 group-focus-within/profile:visible group-focus-within/profile:translate-y-0 group-focus-within/profile:pointer-events-auto transition-all duration-150 ease-out">
+              <div class="bg-white rounded-2xl border border-slate-100 shadow-[0_12px_40px_rgba(15,23,42,0.12)] p-2 space-y-0.5">
+                <a href="{% url 'accounts:cabinet' %}"
+                  class="group/item flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition text-sm font-medium text-slate-900">
+                  <span class="w-9 h-9 rounded-xl bg-[#F2F4F7] text-[#8E9AA8] group-hover/item:text-slate-700 flex items-center justify-center shrink-0 transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm0 2c-4.142 0-7.5 2.015-7.5 4.5 0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25 0-2.485-3.358-4.5-7.5-4.5Z"/>
+                    </svg>
+                  </span>
+                  <span class="truncate">Shaxsiy kabinet</span>
+                </a>
+
+                <a href="{% url 'cashback:wallet' %}"
+                  class="group/item flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition text-sm font-medium text-slate-900">
+                  <span class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-[#F2F4F7] text-[#8E9AA8] group-hover/item:text-emerald-600 flex items-center justify-center shrink-0 transition">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M6.5 3.5h11A3 3 0 0 1 20.5 6.5v11a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3ZM9 7.5a.75.75 0 0 0-.75.75v7.5c0 .414.336.75.75.75h3.5a2.75 2.75 0 0 0 .54-5.446A2.5 2.5 0 0 0 12 7.5H9Zm.75 1.5H12a1 1 0 1 1 0 2H9.75V9Zm0 3.5H12.5a1.25 1.25 0 1 1 0 2.5H9.75v-2.5Z"/>
+                      </svg>
+                    </span>
+                    <span class="truncate">Ballar va bonuslar</span>
+                  </span>
+                  <span class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                    {{ user_cashback_balance|intcomma }} so'm
+                  </span>
+                </a>
+
+                <button type="button" onclick="showToast('Xabarlar bo\'limi tez kunda ishga tushadi')"
+                  class="w-full group/item flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition text-sm font-medium text-slate-900 text-left cursor-pointer">
+                  <span class="w-9 h-9 rounded-xl bg-[#F2F4F7] text-[#8E9AA8] group-hover/item:text-slate-700 flex items-center justify-center shrink-0 transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M4 6.5A3 3 0 0 1 7 3.5h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5.8L7.4 19.8A1 1 0 0 1 5.75 19v-2.5H7A3 3 0 0 1 4 13.5v-7Zm4 3.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/>
+                    </svg>
+                  </span>
+                  <span class="truncate">Xabarlar</span>
+                </button>
+
+                <button type="button" onclick="showToast('Tovarlarni solishtirish tez kunda ishga tushadi')"
+                  class="w-full group/item flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition text-sm font-medium text-slate-900 text-left cursor-pointer">
+                  <span class="w-9 h-9 rounded-xl bg-[#F2F4F7] text-[#8E9AA8] group-hover/item:text-slate-700 flex items-center justify-center shrink-0 transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M9.6 4.1a1.75 1.75 0 0 1 2.08-1.35l6.87 1.44a1.75 1.75 0 0 1 1.35 2.08l-2.06 9.8a1.75 1.75 0 0 1-2.08 1.35l-.68-.14 1.6-7.61a3 3 0 0 0-2.32-3.56L9.4 5.07l.2-.97Z"/>
+                      <rect x="4" y="6.5" width="10.2" height="13.5" rx="2" transform="rotate(-8 4 6.5)"/>
+                    </svg>
+                  </span>
+                  <span class="truncate">Tovarlarni solishtirish</span>
+                </button>
+
+                <button type="button" onclick="showToast('Kodlar va sertifikatlar tez kunda ishga tushadi')"
+                  class="w-full group/item flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition text-sm font-medium text-slate-900 text-left cursor-pointer">
+                  <span class="w-9 h-9 rounded-xl bg-[#F2F4F7] text-[#8E9AA8] group-hover/item:text-slate-700 flex items-center justify-center shrink-0 transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M6.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v12a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18V6a2.5 2.5 0 0 1 2.5-2.5Zm1.75 4.25a.75.75 0 0 1 .75-.75h2a.75.75 0 0 1 .75.75v2a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v-2Zm5 0a.75.75 0 0 1 .75-.75h1.25a.75.75 0 0 1 0 1.5H14a.75.75 0 0 1-.75-.75Zm0 2.5a.75.75 0 0 1 .75-.75h1.25a.75.75 0 0 1 0 1.5H14a.75.75 0 0 1-.75-.75Zm-5 3.25a.75.75 0 0 1 .75-.75h6a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75Zm0 3a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75Z"/>
+                    </svg>
+                  </span>
+                  <span class="truncate">Kodlar va sertifikatlar</span>
+                </button>
+
+                <button type="button" onclick="showToast('Til va valyuta sozlamasi tez kunda ishga tushadi')"
+                  class="w-full group/item flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition text-sm font-medium text-slate-900 text-left cursor-pointer">
+                  <span class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-[#F2F4F7] text-[#8E9AA8] group-hover/item:text-slate-700 flex items-center justify-center shrink-0 transition">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04ZM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12Zm-2.62 7l1.62-4.33L19.12 17h-3.24Z"/>
+                      </svg>
+                    </span>
+                    <span class="truncate">Til va valyuta</span>
+                  </span>
+                  <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F2F4F7] text-slate-800 text-[11px] font-semibold">
+                    <svg class="w-3.5 h-2.5 rounded-[2px] overflow-hidden shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                      <rect width="24" height="5" fill="#1EB53A" y="11"/>
+                      <rect width="24" height="5" fill="#0099B5" y="0"/>
+                      <rect width="24" height="1" fill="#CE1126" y="5"/>
+                      <rect width="24" height="4" fill="#FFFFFF" y="6"/>
+                      <rect width="24" height="1" fill="#CE1126" y="10"/>
+                    </svg>
+                    <span>O'z &bull; UZS</span>
+                  </span>
+                </button>
+
+                <div class="my-1 border-t border-slate-100"></div>
+
+                <a href="{% url 'accounts:logout' %}"
+                  class="group/item flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-red-50 transition text-sm font-medium text-slate-600 hover:text-red-600">
+                  <span class="w-9 h-9 rounded-xl bg-[#F2F4F7] text-[#8E9AA8] group-hover/item:bg-red-100 group-hover/item:text-red-600 flex items-center justify-center shrink-0 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/>
+                    </svg>
+                  </span>
+                  <span class="truncate">Chiqish</span>
+                </a>
+              </div>
+            </div>
+          </div>
         {% else %}
-          <a href="{% url 'accounts:login' %}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-            Kirish
+          <a href="{% url 'accounts:login' %}"
+            class="flex flex-col items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[#8E9AA8] hover:text-slate-900 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.418 0-8 2.239-8 5 0 .828.672 1.5 1.5 1.5h13c.828 0 1.5-.672 1.5-1.5 0-2.761-3.582-5-8-5Z"/>
+            </svg>
+            <span class="text-[11px] font-medium leading-none">Kirish</span>
           </a>
         {% endif %}
 
+        <!-- Orders -->
+        <a href="{% url 'orders:order_list' %}"
+          class="hidden sm:flex flex-col items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[#8E9AA8] hover:text-slate-900 transition">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.1 2.52a2 2 0 0 1 1.8 0l6.6 3.3a2 2 0 0 1 1.1 1.79v8.78a2 2 0 0 1-1.1 1.79l-6.6 3.3a2 2 0 0 1-1.8 0l-6.6-3.3a2 2 0 0 1-1.1-1.79V7.61a2 2 0 0 1 1.1-1.79l6.6-3.3ZM7.9 6.6l4.1 2.05 4.1-2.05a.75.75 0 1 0-.67-1.34L12 6.97 8.57 5.26a.75.75 0 1 0-.67 1.34Zm4.85 4.35a.75.75 0 0 0-1.5 0v5.1a.75.75 0 0 0 1.5 0v-5.1Z"/>
+          </svg>
+          <span class="text-[11px] font-medium leading-none">Buyurtmalar</span>
+        </a>
+
+        <!-- Favorites -->
+        <a href="{% url 'catalog:favorites_list' %}"
+          class="hidden sm:flex flex-col items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[#8E9AA8] hover:text-slate-900 transition">
+          <span class="relative inline-flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 20.6a1.4 1.4 0 0 1-.82-.26C6.05 16.65 3 13.48 3 9.45 3 6.4 5.36 4 8.25 4c1.6 0 3.04.76 3.75 1.98C12.71 4.76 14.15 4 15.75 4 18.64 4 21 6.4 21 9.45c0 4.03-3.05 7.2-8.18 10.89-.24.17-.53.26-.82.26Z"/>
+            </svg>
+            <span id="header-favorites-badge"
+              class="{% if not favorites_count %}hidden {% endif %}absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-none flex items-center justify-center ring-2 ring-white">{{ favorites_count|default:0 }}</span>
+          </span>
+          <span class="text-[11px] font-medium leading-none">Sevimlilar</span>
+        </a>
+
+        <!-- Cart -->
         <a href="{% url 'orders:cart_detail' %}" id="header-cart-badge"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-sm shadow-brand-600/25 transition">
+          class="flex flex-col items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[#8E9AA8] hover:text-slate-900 transition">
           {% include "orders/_cart_badge.html" %}
         </a>
       </nav>
@@ -434,6 +600,85 @@
     document.body.addEventListener('showToast', function(evt) {
       if (evt.detail && evt.detail.message) showToast(evt.detail.message);
     });
+
+    // Sevimlilar (Wishlist) toggle helper
+    async function toggleFavorite(productId, triggerBtn) {
+      try {
+        const res = await fetch(`/favorites/toggle/${productId}/`, {
+          method: 'POST',
+          headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'application/json'
+          }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data.ok) return;
+
+        // Barcha bir xil productId tugmalarini sinxron yangilash
+        document.querySelectorAll(`[data-fav-product="${productId}"]`).forEach((btn) => {
+          btn.dataset.favActive = data.is_favorited ? 'true' : 'false';
+          btn.setAttribute('aria-pressed', data.is_favorited ? 'true' : 'false');
+          btn.setAttribute('title', data.is_favorited ? "Sevimlilardan olib tashlash" : "Sevimlilarga qo'shish");
+          const icon = btn.querySelector('.fav-heart-icon');
+          if (icon) {
+            icon.setAttribute('fill', data.is_favorited ? 'currentColor' : 'none');
+            icon.classList.remove('km-heart-pop');
+            void icon.offsetWidth;
+            icon.classList.add('km-heart-pop');
+          }
+          if (btn.dataset.favVariant === 'detail') {
+            btn.classList.toggle('text-rose-600', data.is_favorited);
+            btn.classList.toggle('border-rose-200', data.is_favorited);
+            btn.classList.toggle('bg-rose-50', data.is_favorited);
+            btn.classList.toggle('text-slate-600', !data.is_favorited);
+            btn.classList.toggle('border-slate-200', !data.is_favorited);
+            btn.classList.toggle('bg-white', !data.is_favorited);
+          } else {
+            btn.classList.toggle('text-rose-500', data.is_favorited);
+            btn.classList.toggle('text-slate-400', !data.is_favorited);
+          }
+        });
+
+        // Header va sidebar son belgilarini yangilash
+        ['header-favorites-badge', 'sidebar-favorites-badge', 'favorites-page-count'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = data.favorites_count;
+          if (id !== 'favorites-page-count') {
+            el.classList.toggle('hidden', data.favorites_count <= 0);
+          }
+        });
+
+        // Sevimlilar sahifasida olib tashlansa kartani silliq yashirish
+        if (!data.is_favorited) {
+          const grid = document.getElementById('favorites-grid');
+          if (grid && triggerBtn) {
+            const card = triggerBtn.closest('[data-fav-card]');
+            if (card) {
+              card.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
+              card.style.opacity = '0';
+              card.style.transform = 'scale(0.95)';
+              setTimeout(() => {
+                card.remove();
+                if (!grid.querySelector('[data-fav-card]')) {
+                  grid.classList.add('hidden');
+                  const clearForm = document.getElementById('favorites-clear-form');
+                  if (clearForm) clearForm.classList.add('hidden');
+                  const empty = document.getElementById('favorites-empty-state');
+                  if (empty) empty.classList.remove('hidden');
+                }
+              }, 220);
+            }
+          }
+        }
+
+        if (data.message) showToast(data.message);
+      } catch (e) {
+        console.error(e);
+      }
+    }
   </script>
 </body>
 </html>

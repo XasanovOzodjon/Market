@@ -459,11 +459,6 @@
 
           {% elif step == "complete_profile" %}
             <!-- STEP 3: New users ONLY — First Name, Last Name, GPS auto region, Consent -->
-            <div class="mb-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">
-              <span>&#10003;</span>
-              <span>{{ phone }} tasdiqlandi</span>
-            </div>
-
             <form method="post" class="space-y-4" id="complete-reg-form">
               {% csrf_token %}
               <input type="hidden" name="action" value="complete_registration" />
@@ -773,6 +768,19 @@
     window.addEventListener('DOMContentLoaded', () => {
       window.detectSignupLocation(false);
     });
+    {% endif %}
+
+    {% if step == "verify" or step == "complete_profile" %}
+    // Brauzerda sahifa yangilansa (F5/Reload) barcha bosqichlar bekor bo'lib,
+    // toza GET orqali 1-bosqichga (telefon kiritish) qaytadi
+    (function resetOnBrowserReload() {
+      try {
+        const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type === 'reload') {
+          window.location.replace("{% url 'accounts:login' %}");
+        }
+      } catch (_) {}
+    })();
     {% endif %}
   </script>
 </body>
