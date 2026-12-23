@@ -33,6 +33,25 @@ cp .env.example .env
 docker compose up --build
 ```
 
+## Ko'p tillilik (uz / ru / en)
+
+Sayt (mijozlar, admin va partnyor domenlari hamda FAQ) 3 tilda ishlaydi: **O'zbekcha (`uz`, standart)**, **Русский (`ru`)**, **English (`en`)**.
+Matnlarni o'zgartirish uchun quyidagi `.po` fayllardagi `msgstr` qatorlarini tahrirlang:
+
+- `locale/uz/LC_MESSAGES/django.po`
+- `locale/ru/LC_MESSAGES/django.po`
+- `locale/en/LC_MESSAGES/django.po`
+
+Tahrirlagandan keyin `.mo` fayllarni yangilang va tekshiring (GNU `gettext` o'rnatilmagan kompyuterda ham ishlaydi):
+
+```bash
+.venv/bin/python manage.py compile_i18n
+.venv/bin/python manage.py compile_i18n --check
+```
+
+> GNU `gettext` o'rnatilgan muhitda (masalan, Docker) standart `python manage.py makemessages -l uz -l ru -l en` va `python manage.py compilemessages` buyruqlari ham ayni shu `.po` fayllar bilan ishlaydi.
+> FAQ savol-javoblari va bo'limlari esa bazada alohida `uz` / `ru` / `en` maydonlarida saqlanadi va admin paneldan tahrirlanadi.
+
 ## Testlar
 
 ```bash
