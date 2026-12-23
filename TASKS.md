@@ -65,6 +65,7 @@ Ish tartibi: **0-bosqich (ASOS)** ketma-ket `Agent-Core` tomonidan bajariladi. U
 | T-061 | Production Nginx konfiguratsiyasi (3 ta server blok, HTTPS, HSTS), `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `README.md` (`.local` hosts yo'riqnomasi, deploy, birinchi superadmin) | Agent-Core | todo | T-042, T-052, T-060 | Nginx sintaksisi va README to'liq |
 | T-062 | Real SMS provayder (Eskiz.uz / Playmobile) integratsiyasi | Agent-Core | blocked | Ochiq savol #4 | Test rejimda SMS yuborish va rate limit o'tgan |
 | T-063 | Rasmiy merchant protokollari (Click Prepare/Complete, Payme JSON-RPC, Uzum) | Agent-Core | blocked | Ochiq savol #5 | Sandbox webhook testlari o'tgan |
+| T-064 | To'liq 3 tilli (uz / ru / en) Django i18n tizimi: `.po`/`.mo` kataloglar (764 kalit), `SiteLocaleMiddleware`, `/i18n/setlang/`, til almashtirgich UI, FAQ `en` maydonlari, `compile_i18n` buyrug'i | Agent-Core | review | T-009 | 73/73 pytest, `compile_i18n --check`, `manage.py check` toza |
 
 ## 5-yo'nalish: Yordam markazi / FAQ (Agent-FAQ)
 

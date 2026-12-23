@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Sum
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from .models import Partner, PartnerEarning
 
 
@@ -16,14 +17,14 @@ def partner_apply(request):
         about = request.POST.get("about", "").strip()
         card_number = request.POST.get("card_number", "").strip()
         if not about:
-            messages.error(request, "Iltimos, qanday tarqatishingiz haqida yozing.")
+            messages.error(request, _("Iltimos, qanday tarqatishingiz haqida yozing."))
         else:
             Partner.objects.create(
                 user=request.user,
                 about=about,
                 card_number=card_number,
             )
-            messages.success(request, "Partnyorlik arizangiz yuborildi. Admin ko'rib chiqadi.")
+            messages.success(request, _("Partnyorlik arizangiz yuborildi. Admin ko'rib chiqadi."))
             return redirect("partners:cabinet")
 
     return render(
@@ -42,7 +43,7 @@ def partner_cabinet(request):
     if request.method == "POST" and "card_number" in request.POST:
         partner.card_number = request.POST.get("card_number", "").strip()
         partner.save(update_fields=["card_number"])
-        messages.success(request, "Karta raqami yangilandi.")
+        messages.success(request, _("Karta raqami yangilandi."))
         return redirect("partners:cabinet")
 
     earnings = partner.earnings.select_related("order", "order__user")

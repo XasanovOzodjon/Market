@@ -1,10 +1,11 @@
-{% load humanize %}
+{% load humanize i18n %}
+{% get_current_language as CURRENT_LANG %}
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="{{ CURRENT_LANG|default:'uz' }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kirish va ro'yxatdan o'tish — KeshbekMarket</title>
+  <title>{% trans "Kirish va ro'yxatdan o'tish — KeshbekMarket" %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,6 +32,10 @@
   </script>
   <style>
     body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    html, body { overflow-x: clip; }
+    @media (max-width: 639px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea { font-size: 16px; }
+    }
 
     @keyframes floatOrb {
       0%, 100% { transform: translate(0, 0) scale(1); }
@@ -106,14 +111,14 @@
               Keshbek<span class="text-fuchsia-300">Market</span>
             </div>
             <div class="text-[11px] text-white/70 font-medium mt-1">
-              {{ site_settings.site_tagline|default:"Sifatli tovarlar va 100% keshbek" }}
+              {% if site_settings.site_tagline %}{% trans site_settings.site_tagline %}{% else %}{% trans "Sifatli tovarlar va 100% keshbek" %}{% endif %}
             </div>
           </div>
         </a>
         {% if site_role != "partner" %}
           <a href="{% url 'catalog:home' %}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-xs font-semibold transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-            Bosh sahifaga
+            {% trans "Bosh sahifaga" %}
           </a>
         {% endif %}
       </div>
@@ -129,10 +134,10 @@
               KeshbekMarket
             </div>
             <h2 class="text-4xl xl:text-5xl font-extrabold leading-[1.12] tracking-tight max-w-xl">
-              Xaridingizdan <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-300 to-fuchsia-300">100% ni Keshbek</span> sifatida oling
+              {% trans "Xaridingizdan" %} <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-300 to-fuchsia-300">{% trans "100% ni Keshbek" %}</span> {% trans "sifatida oling" %}
             </h2>
             <p class="text-base text-white/75 max-w-lg leading-relaxed">
-              Do'stlaringizni taklif qiling, keshbek to'plang va undan keyingi xaridlarda to'liq foydalaning.
+              {% trans "Do'stlaringizni taklif qiling, keshbek to'plang va undan keyingi xaridlarda to'liq foydalaning." %}
             </p>
             <!-- 1-slayd: bozor (market) imkoniyatlari — texnik so'zlarsiz 4 ta animatsiyali karta -->
             <div class="grid grid-cols-2 gap-3 max-w-xl pt-1">
@@ -144,8 +149,8 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="text-sm font-bold text-white leading-tight">Keng tanlov</div>
-                  <div class="text-[11px] text-white/70 mt-0.5 leading-snug">Kundalik va sara tovarlar bir joyda</div>
+                  <div class="text-sm font-bold text-white leading-tight">{% trans "Keng tanlov" %}</div>
+                  <div class="text-[11px] text-white/70 mt-0.5 leading-snug">{% trans "Kundalik va sara tovarlar bir joyda" %}</div>
                 </div>
               </div>
 
@@ -157,8 +162,8 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="text-sm font-bold text-white leading-tight">Keshbek bonus</div>
-                  <div class="text-[11px] text-white/70 mt-0.5 leading-snug">To'plang va xaridga to'liq sarflang</div>
+                  <div class="text-sm font-bold text-white leading-tight">{% trans "Keshbek bonus" %}</div>
+                  <div class="text-[11px] text-white/70 mt-0.5 leading-snug">{% trans "To'plang va xaridga to'liq sarflang" %}</div>
                 </div>
               </div>
 
@@ -170,8 +175,8 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="text-sm font-bold text-white leading-tight">Tez yetkazish</div>
-                  <div class="text-[11px] text-white/70 mt-0.5 leading-snug">Hududingizdagi punktga yetib boradi</div>
+                  <div class="text-sm font-bold text-white leading-tight">{% trans "Tez yetkazish" %}</div>
+                  <div class="text-[11px] text-white/70 mt-0.5 leading-snug">{% trans "Hududingizdagi punktga yetib boradi" %}</div>
                 </div>
               </div>
 
@@ -183,8 +188,8 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="text-sm font-bold text-white leading-tight">Oson qaytarish</div>
-                  <div class="text-[11px] text-white/70 mt-0.5 leading-snug">Mos kelmasa bemalol qaytarish</div>
+                  <div class="text-sm font-bold text-white leading-tight">{% trans "Oson qaytarish" %}</div>
+                  <div class="text-[11px] text-white/70 mt-0.5 leading-snug">{% trans "Mos kelmasa bemalol qaytarish" %}</div>
                 </div>
               </div>
             </div>
@@ -194,10 +199,10 @@
           <div class="promo-slide flex flex-col justify-center gap-6" data-slide-index="1">
             <div class="inline-flex self-start items-center gap-2 px-3.5 py-1.5 rounded-full bg-fuchsia-400/15 border border-fuchsia-300/30 text-fuchsia-200 text-xs font-bold backdrop-blur-sm">
               <span class="w-2 h-2 rounded-full bg-fuchsia-300 animate-pulse"></span>
-              Ommabop keshbek paketlari
+              {% trans "Ommabop keshbek paketlari" %}
             </div>
             <h2 class="text-3xl xl:text-4xl font-extrabold leading-[1.15] tracking-tight max-w-xl">
-              Eng sara takliflar — <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">sifatli va arzon tovarlar</span>
+              {% trans "Eng sara takliflar —" %} <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">{% trans "sifatli va arzon tovarlar" %}</span>
             </h2>
 
             {% if featured_products %}
@@ -214,14 +219,14 @@
                       {% endwith %}
                       {% if p.is_cashback_package %}
                         <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold shadow">
-                          +{{ p.cashback_percent|floatformat:0 }}% keshbek
+                          +{{ p.cashback_percent|floatformat:0 }}% {% trans "keshbek" %}
                         </span>
                       {% endif %}
                     </div>
                     <div>
                       <div class="text-xs font-bold text-slate-900 line-clamp-2 leading-snug">{{ p.name }}</div>
                       <div class="mt-1.5 flex items-center justify-between">
-                        <span class="text-sm font-extrabold text-brand-700">{{ p.sale_price|intcomma }} so'm</span>
+                        <span class="text-sm font-extrabold text-brand-700">{{ p.sale_price|intcomma }} {% trans "so'm" %}</span>
                       </div>
                       <div class="text-[10px] text-slate-400 truncate mt-0.5">{{ p.shop.name }}</div>
                     </div>
@@ -232,18 +237,18 @@
               <div class="grid grid-cols-3 gap-3.5 max-w-xl">
                 <div class="float-slow rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-4">
                   <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-200 flex items-center justify-center mb-3 font-extrabold">%</div>
-                  <div class="font-bold text-sm">Smart Gadgets</div>
-                  <div class="text-xs text-white/65 mt-1">10% keshbek paketlari</div>
+                  <div class="font-bold text-sm">{% trans "Smart gadjetlar" %}</div>
+                  <div class="text-xs text-white/65 mt-1">{% trans "10% keshbek paketlari" %}</div>
                 </div>
                 <div class="float-slow-delay rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-4">
                   <div class="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-200 flex items-center justify-center mb-3 font-extrabold">&#9733;</div>
-                  <div class="font-bold text-sm">Uy-ro'zg'or</div>
-                  <div class="text-xs text-white/65 mt-1">Hamyonbop narxlar</div>
+                  <div class="font-bold text-sm">{% trans "Uy-ro'zg'or" %}</div>
+                  <div class="text-xs text-white/65 mt-1">{% trans "Hamyonbop narxlar" %}</div>
                 </div>
                 <div class="float-slow rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-4">
                   <div class="w-9 h-9 rounded-xl bg-sky-400/20 text-sky-200 flex items-center justify-center mb-3 font-extrabold">&#10003;</div>
-                  <div class="font-bold text-sm">Aksessuarlar</div>
-                  <div class="text-xs text-white/65 mt-1">Tezkor yetkazish</div>
+                  <div class="font-bold text-sm">{% trans "Aksessuarlar" %}</div>
+                  <div class="text-xs text-white/65 mt-1">{% trans "Tezkor yetkazish" %}</div>
                 </div>
               </div>
             {% endif %}
@@ -256,10 +261,10 @@
               BTS Pochta
             </div>
             <h2 class="text-3xl xl:text-5xl font-extrabold leading-[1.12] tracking-tight max-w-xl">
-              Butun O'zbekiston bo'ylab <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-teal-300 to-emerald-300">xizmatlar</span>
+              {% trans "Butun O'zbekiston bo'ylab" %} <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-teal-300 to-emerald-300">{% trans "xizmatlar" %}</span>
             </h2>
             <p class="text-base text-white/75 max-w-lg leading-relaxed">
-              Istalgan hududga tez va ishonchli yetkazib berish. Buyurtmalaringizni qulay tarzda kuzatib boring.
+              {% trans "Istalgan hududga tez va ishonchli yetkazib berish. Buyurtmalaringizni qulay tarzda kuzatib boring." %}
             </p>
             <div class="flex flex-wrap gap-3 pt-1 max-w-xl">
               <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
@@ -267,8 +272,8 @@
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
                 </span>
                 <div>
-                  <div class="text-sm font-bold">14 ta hudud</div>
-                  <div class="text-[11px] text-white/65">Butun respublika bo'ylab</div>
+                  <div class="text-sm font-bold">{% trans "14 ta hudud" %}</div>
+                  <div class="text-[11px] text-white/65">{% trans "Butun respublika bo'ylab" %}</div>
                 </div>
               </div>
               <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
@@ -276,7 +281,7 @@
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                 </span>
                 <div>
-                  <div class="text-sm font-bold">Qulay to'lov</div>
+                  <div class="text-sm font-bold">{% trans "Qulay to'lov" %}</div>
                   <div class="text-[11px] text-white/65">Click · Payme · Uzum</div>
                 </div>
               </div>
@@ -286,13 +291,13 @@
 
         <!-- Slide indicator dots with animated progress -->
         <div class="flex items-center gap-2.5 mt-6">
-          <button type="button" onclick="goToSlide(0)" class="slide-dot is-active h-1.5 w-14 rounded-full bg-white/25 overflow-hidden cursor-pointer" aria-label="1-slayd">
+          <button type="button" onclick="goToSlide(0)" class="slide-dot is-active h-1.5 w-14 rounded-full bg-white/25 overflow-hidden cursor-pointer" aria-label="{% trans '1-slayd' %}">
             <span class="dot-fill block h-full bg-white rounded-full"></span>
           </button>
-          <button type="button" onclick="goToSlide(1)" class="slide-dot h-1.5 w-14 rounded-full bg-white/25 overflow-hidden cursor-pointer" aria-label="2-slayd">
+          <button type="button" onclick="goToSlide(1)" class="slide-dot h-1.5 w-14 rounded-full bg-white/25 overflow-hidden cursor-pointer" aria-label="{% trans '2-slayd' %}">
             <span class="dot-fill block h-full bg-white rounded-full"></span>
           </button>
-          <button type="button" onclick="goToSlide(2)" class="slide-dot h-1.5 w-14 rounded-full bg-white/25 overflow-hidden cursor-pointer" aria-label="3-slayd">
+          <button type="button" onclick="goToSlide(2)" class="slide-dot h-1.5 w-14 rounded-full bg-white/25 overflow-hidden cursor-pointer" aria-label="{% trans '3-slayd' %}">
             <span class="dot-fill block h-full bg-white rounded-full"></span>
           </button>
         </div>
@@ -304,11 +309,11 @@
         <div class="relative group inline-flex items-center">
           <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/90 font-semibold transition cursor-help focus:outline-none focus:ring-2 focus:ring-white/40">
             <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            Xavfsizlik
+            {% trans "Xavfsizlik" %}
           </button>
           <div class="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-200 absolute right-0 bottom-full mb-2.5 w-64 rounded-2xl bg-slate-950/95 backdrop-blur-md border border-white/15 p-3.5 text-[11px] text-white/85 leading-relaxed shadow-2xl z-30">
-            <div class="font-bold text-white mb-1">{{ site_settings.security_tooltip_title|default:"Himoyalangan ulanish" }}</div>
-            {{ site_settings.security_tooltip_text|default:"Barcha ulanishlar shifrlangan va shaxsiy ma'lumotlaringiz zamonaviy xavfsizlik choralari bilan himoyalangan." }}
+            <div class="font-bold text-white mb-1">{% if site_settings.security_tooltip_title %}{% trans site_settings.security_tooltip_title %}{% else %}{% trans "Himoyalangan ulanish" %}{% endif %}</div>
+            {% if site_settings.security_tooltip_text %}{% trans site_settings.security_tooltip_text %}{% else %}{% trans "Barcha ulanishlar shifrlangan va shaxsiy ma'lumotlaringiz zamonaviy xavfsizlik choralari bilan himoyalangan." %}{% endif %}
           </div>
         </div>
       </div>
@@ -317,17 +322,20 @@
     <!-- RIGHT: Dedicated Auth Card -->
     <main class="lg:col-span-6 xl:col-span-5 flex flex-col justify-between min-h-screen p-5 sm:p-8 lg:p-10">
 
-      <!-- Mobile header -->
-      <div class="flex lg:hidden items-center justify-between mb-6">
-        <a href="{% if site_role == 'partner' %}{% url 'partners:cabinet' %}{% else %}{% url 'catalog:home' %}{% endif %}" class="flex items-center gap-2.5">
+      <!-- Top bar with language switcher -->
+      <div class="flex items-center justify-between mb-6 gap-2">
+        <a href="{% if site_role == 'partner' %}{% url 'partners:cabinet' %}{% else %}{% url 'catalog:home' %}{% endif %}" class="flex lg:hidden items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white font-extrabold flex items-center justify-center text-base shadow-sm">
             K
           </div>
           <span class="text-lg font-extrabold text-slate-900">Keshbek<span class="text-brand-600">Market</span></span>
         </a>
-        {% if site_role != "partner" %}
-          <a href="{% url 'catalog:home' %}" class="text-xs font-semibold text-slate-500 hover:text-brand-600">Bosh sahifa</a>
-        {% endif %}
+        <div class="flex items-center gap-3 ml-auto">
+          {% if site_role != "partner" %}
+            <a href="{% url 'catalog:home' %}" class="lg:hidden text-xs font-semibold text-slate-500 hover:text-brand-600">{% trans "Bosh sahifa" %}</a>
+          {% endif %}
+          {% include "_lang_switcher.html" with variant="pill" %}
+        </div>
       </div>
 
       <!-- Centered form card -->
@@ -341,7 +349,7 @@
                 {% if step == 'phone' %}bg-brand-600 text-white shadow-sm shadow-brand-600/30{% else %}bg-emerald-500 text-white{% endif %}">
                 {% if step == 'phone' %}1{% else %}&#10003;{% endif %}
               </span>
-              <span class="text-[11px] font-bold {% if step == 'phone' %}text-slate-900{% else %}text-emerald-700{% endif %}">Telefon</span>
+              <span class="text-[11px] font-bold {% if step == 'phone' %}text-slate-900{% else %}text-emerald-700{% endif %}">{% trans "Telefon" %}</span>
               <span class="flex-1 h-0.5 rounded-full {% if step != 'phone' %}bg-emerald-400{% else %}bg-slate-200{% endif %}"></span>
             </div>
 
@@ -359,30 +367,30 @@
                 {% if step == 'complete_profile' %}bg-brand-600 text-white shadow-sm shadow-brand-600/30{% else %}bg-slate-100 text-slate-400{% endif %}">
                 3
               </span>
-              <span class="text-[11px] font-bold {% if step == 'complete_profile' %}text-slate-900{% else %}text-slate-400{% endif %}">Profil</span>
+              <span class="text-[11px] font-bold {% if step == 'complete_profile' %}text-slate-900{% else %}text-slate-400{% endif %}">{% trans "Profil" %}</span>
             </div>
           </div>
 
           <!-- Header -->
           <div class="mb-6">
             {% if step == "phone" %}
-              <h1 class="text-2xl font-extrabold text-slate-900">Xush kelibsiz!</h1>
-              <p class="text-sm text-slate-500 mt-1">Davom etish uchun telefon raqamingizni kiriting</p>
+              <h1 class="text-2xl font-extrabold text-slate-900">{% trans "Xush kelibsiz!" %}</h1>
+              <p class="text-sm text-slate-500 mt-1">{% trans "Davom etish uchun telefon raqamingizni kiriting" %}</p>
             {% elif step == "verify" %}
-              <h1 class="text-2xl font-extrabold text-slate-900">SMS kodni kiriting</h1>
+              <h1 class="text-2xl font-extrabold text-slate-900">{% trans "SMS kodni kiriting" %}</h1>
               <p class="text-sm text-slate-500 mt-1">
-                <strong class="text-slate-800">{{ phone }}</strong> raqamiga 6 xonali kod yuborildi
+                {% blocktrans with phone=phone %}<strong class="text-slate-800">{{ phone }}</strong> raqamiga 6 xonali kod yuborildi{% endblocktrans %}
               </p>
             {% elif step == "complete_profile" %}
-              <h1 class="text-2xl font-extrabold text-slate-900">Ma'lumotlaringiz</h1>
-              <p class="text-sm text-slate-500 mt-1">Ro'yxatdan o'tishni yakunlash uchun ism va familiyangizni kiriting</p>
+              <h1 class="text-2xl font-extrabold text-slate-900">{% trans "Ma'lumotlaringiz" %}</h1>
+              <p class="text-sm text-slate-500 mt-1">{% trans "Ro'yxatdan o'tishni yakunlash uchun ism va familiyangizni kiriting" %}</p>
             {% endif %}
           </div>
 
           <!-- Referral banner -->
           {% if ref_code %}
             <div class="mb-4 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 space-y-1 font-medium">
-              <div>Taklif kodi faol: <strong>{{ ref_code }}</strong></div>
+              <div>{% trans "Taklif kodi faol:" %} <strong>{{ ref_code }}</strong></div>
             </div>
           {% endif %}
 
@@ -404,7 +412,7 @@
           <!-- Debug OTP helper -->
           {% if debug_otp %}
             <div class="mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between">
-              <span>Test SMS kodi (DEBUG):</span>
+              <span>{% trans "Test SMS kodi (DEBUG):" %}</span>
               <strong class="text-base tracking-widest">{{ debug_otp }}</strong>
             </div>
           {% endif %}
@@ -418,7 +426,7 @@
               {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}" />{% endif %}
 
               <div>
-                <label for="otp-code-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Tasdiqlash kodi</label>
+                <label for="otp-code-input" class="block text-xs font-semibold text-slate-600 mb-1.5">{% trans "Tasdiqlash kodi" %}</label>
                 <input
                   id="otp-code-input"
                   type="text"
@@ -434,7 +442,7 @@
               </div>
 
               <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow-lg shadow-brand-600/25 transition">
-                Tasdiqlash
+                {% trans "Tasdiqlash" %}
               </button>
             </form>
 
@@ -445,14 +453,14 @@
                 <input type="hidden" name="phone" value="{{ phone }}" />
                 {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}" />{% endif %}
                 <button type="submit" id="resend-btn" class="font-semibold text-brand-600 hover:text-brand-700 disabled:text-slate-400 disabled:cursor-not-allowed">
-                  Qayta yuborish
+                  {% trans "Qayta yuborish" %}
                 </button>
               </form>
               <form method="post">
                 {% csrf_token %}
                 <input type="hidden" name="action" value="reset_phone" />
                 <button type="submit" class="font-semibold text-slate-500 hover:text-slate-800">
-                  Boshqa raqam kiritish
+                  {% trans "Boshqa raqam kiritish" %}
                 </button>
               </form>
             </div>
@@ -467,7 +475,7 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label for="first-name-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Ism</label>
+                  <label for="first-name-input" class="block text-xs font-semibold text-slate-600 mb-1.5">{% trans "Ism" %}</label>
                   <input
                     id="first-name-input"
                     type="text"
@@ -475,19 +483,19 @@
                     value="{{ first_name }}"
                     required
                     autofocus
-                    placeholder="Ali"
+                    placeholder="{% trans 'Ali' %}"
                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition"
                   />
                 </div>
                 <div>
-                  <label for="last-name-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Familiya</label>
+                  <label for="last-name-input" class="block text-xs font-semibold text-slate-600 mb-1.5">{% trans "Familiya" %}</label>
                   <input
                     id="last-name-input"
                     type="text"
                     name="last_name"
                     value="{{ last_name }}"
                     required
-                    placeholder="Valiyev"
+                    placeholder="{% trans 'Valiyev' %}"
                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition"
                   />
                 </div>
@@ -503,16 +511,16 @@
                     </svg>
                   </div>
                   <div class="min-w-0">
-                    <div class="text-[11px] font-semibold text-slate-500">Hudud</div>
+                    <div class="text-[11px] font-semibold text-slate-500">{% trans "Hudud" %}</div>
                     <div id="gps-region-label" class="text-sm font-bold text-slate-900 truncate">
-                      {% if detected_region %}{{ detected_region.name }}{% else %}Aniqlanmoqda...{% endif %}
+                      {% if detected_region %}{% trans detected_region.name %}{% else %}{% trans "Aniqlanmoqda..." %}{% endif %}
                     </div>
                   </div>
                 </div>
                 {% if site_role != "partner" %}
                   <button type="button" onclick="detectSignupLocation(true)" id="gps-retry-btn"
                     class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-[11px] font-bold text-brand-700 transition">
-                    Qayta aniqlash
+                    {% trans "Qayta aniqlash" %}
                   </button>
                 {% endif %}
               </div>
@@ -529,23 +537,21 @@
                   class="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 shrink-0"
                 />
                 <span class="text-xs text-slate-600 leading-relaxed">
-                  Davom etgan holda men
-                  <a href="{% url 'accounts:privacy' %}" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline hover:text-brand-800">Shaxsiy ma'lumotlarni qayta ishlash siyosati</a>ga
-                  rozilik bildiraman va
-                  <a href="{% url 'accounts:offer' %}" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline hover:text-brand-800">Ommaviy oferta</a>
-                  bilan roziman.
+                  {% url 'accounts:privacy' as privacy_url %}
+                  {% url 'accounts:offer' as offer_url %}
+                  {% blocktrans with privacy_url=privacy_url offer_url=offer_url %}Davom etgan holda men <a href="{{ privacy_url }}" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline hover:text-brand-800">Shaxsiy ma'lumotlarni qayta ishlash siyosati</a>ga rozilik bildiraman va <a href="{{ offer_url }}" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline hover:text-brand-800">Ommaviy oferta</a> bilan roziman.{% endblocktrans %}
                 </span>
               </label>
 
               <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow-lg shadow-brand-600/25 transition">
-                Ro'yxatdan o'tishni yakunlash
+                {% trans "Ro'yxatdan o'tishni yakunlash" %}
               </button>
             </form>
 
             <form method="post" class="mt-4 text-center">
               {% csrf_token %}
               <input type="hidden" name="action" value="reset_phone" />
-              <button type="submit" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Boshqa raqam kiritish</button>
+              <button type="submit" class="text-xs font-semibold text-slate-500 hover:text-slate-800">{% trans "Boshqa raqam kiritish" %}</button>
             </form>
 
           {% else %}
@@ -556,7 +562,7 @@
               {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}" />{% endif %}
 
               <div>
-                <label for="phone-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Telefon raqam</label>
+                <label for="phone-input" class="block text-xs font-semibold text-slate-600 mb-1.5">{% trans "Telefon raqam" %}</label>
                 <input
                   id="phone-input"
                   type="tel"
@@ -569,7 +575,7 @@
               </div>
 
               <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow-lg shadow-brand-600/25 transition">
-                SMS kod olish
+                {% trans "SMS kod olish" %}
               </button>
             </form>
           {% endif %}
@@ -577,8 +583,8 @@
 
         <p class="text-center text-[11px] text-slate-400 mt-5">
           &copy; KeshbekMarket &bull;
-          <a href="{% url 'accounts:offer' %}" class="hover:text-brand-600 underline">Ommaviy oferta</a> &bull;
-          <a href="{% url 'accounts:privacy' %}" class="hover:text-brand-600 underline">Maxfiylik siyosati</a>
+          <a href="{% url 'accounts:offer' %}" class="hover:text-brand-600 underline">{% trans "Ommaviy oferta" %}</a> &bull;
+          <a href="{% url 'accounts:privacy' %}" class="hover:text-brand-600 underline">{% trans "Maxfiylik siyosati" %}</a>
         </p>
       </div>
 
@@ -587,6 +593,21 @@
   </div>
 
   <script>
+    {% trans "Kodni qayta yuborish" as js_resend_code %}
+    {% trans "Qayta yuborish" as js_resend %}
+    {% trans "Joylashuv aniqlanmadi" as js_loc_not_found %}
+    {% trans "Keyinroq kabinetda hududingizni yangilashingiz mumkin." as js_loc_later %}
+    {% trans "IP lokatsiya orqali aniqlandi." as js_loc_ip %}
+    {% trans "GPS ruxsati berilmadi. Keyinroq kabinetda yangilashingiz mumkin." as js_loc_denied %}
+    {% trans "GPS aniqlanmoqda..." as js_loc_detecting %}
+    {% trans "GPS orqali aniqlandi." as js_loc_gps %}
+
+    document.addEventListener('click', function(e) {
+      document.querySelectorAll('details[data-lang-switcher][open]').forEach(el => {
+        if (!el.contains(e.target)) el.removeAttribute('open');
+      });
+    });
+
     // 1. Desktop animated promo carousel
     (function initPromoSlider() {
       const showcase = document.getElementById('promo-showcase');
@@ -645,20 +666,20 @@
 
       if (remaining <= 0) {
         btn.disabled = false;
-        btn.textContent = 'Kodni qayta yuborish';
+        btn.textContent = '{{ js_resend_code|escapejs }}';
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = `Qayta yuborish (${formatMMSS(remaining)})`;
+      btn.textContent = `{{ js_resend|escapejs }} (${formatMMSS(remaining)})`;
       const interval = setInterval(() => {
         remaining -= 1;
         if (remaining <= 0) {
           clearInterval(interval);
           btn.disabled = false;
-          btn.textContent = 'Kodni qayta yuborish';
+          btn.textContent = '{{ js_resend_code|escapejs }}';
         } else {
-          btn.textContent = `Qayta yuborish (${formatMMSS(remaining)})`;
+          btn.textContent = `{{ js_resend|escapejs }} (${formatMMSS(remaining)})`;
         }
       }, 1000);
     })();
@@ -694,9 +715,9 @@
           helper.classList.remove('hidden');
         }
       } else {
-        label.textContent = "Joylashuv aniqlanmadi";
+        label.textContent = "{{ js_loc_not_found|escapejs }}";
         if (helper) {
-          helper.textContent = note || "Keyinroq kabinetda hududingizni yangilashingiz mumkin.";
+          helper.textContent = note || "{{ js_loc_later|escapejs }}";
           helper.classList.remove('hidden');
         }
       }
@@ -718,12 +739,12 @@
             force: true,
           });
           if (data.ok && data.region_id) {
-            applyDetectedRegion(data.region_id, data.region_name, "IP lokatsiya orqali aniqlandi.");
+            applyDetectedRegion(data.region_id, data.region_name, "{{ js_loc_ip|escapejs }}");
             return true;
           }
         }
       } catch (_) {}
-      applyDetectedRegion(null, null, "GPS ruxsati berilmadi. Keyinroq kabinetda yangilashingiz mumkin.");
+      applyDetectedRegion(null, null, "{{ js_loc_denied|escapejs }}");
       return false;
     }
 
@@ -734,7 +755,7 @@
         fallbackIpLocation();
         return;
       }
-      if (isManualRetry) label.textContent = "GPS aniqlanmoqda...";
+      if (isManualRetry) label.textContent = "{{ js_loc_detecting|escapejs }}";
       if (retryBtn) retryBtn.disabled = true;
 
       navigator.geolocation.getCurrentPosition(
@@ -746,7 +767,7 @@
               force: true,
             });
             if (data.ok && data.region_id) {
-              applyDetectedRegion(data.region_id, data.region_name, "GPS orqali aniqlandi.");
+              applyDetectedRegion(data.region_id, data.region_name, "{{ js_loc_gps|escapejs }}");
             } else {
               await fallbackIpLocation();
             }

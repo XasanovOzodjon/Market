@@ -1,19 +1,19 @@
 {% extends "base.html" %}
-{% load humanize %}
-{% block title %}Mening buyurtmalarim — KeshbekMarket{% endblock %}
+{% load humanize i18n %}
+{% block title %}{% trans "Mening buyurtmalarim — KeshbekMarket" %}{% endblock %}
 {% block content %}
 
 <!-- Breadcrumb -->
 <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 mb-5">
-  <a href="{% url 'catalog:home' %}" class="hover:text-brand-600 transition">Bosh sahifa</a>
+  <a href="{% url 'catalog:home' %}" class="hover:text-brand-600 transition">{% trans "Bosh sahifa" %}</a>
   <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
   </svg>
-  <a href="{% url 'accounts:cabinet' %}" class="hover:text-brand-600 transition">Profil</a>
+  <a href="{% url 'accounts:cabinet' %}" class="hover:text-brand-600 transition">{% trans "Profil" %}</a>
   <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
   </svg>
-  <span class="font-semibold text-slate-800">Buyurtmalar</span>
+  <span class="font-semibold text-slate-800">{% trans "Buyurtmalar" %}</span>
 </nav>
 
 <div class="flex flex-col lg:flex-row gap-6">
@@ -24,8 +24,8 @@
     <div class="space-y-3">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Mening buyurtmalarim</h1>
-          <p class="text-sm text-slate-500 mt-0.5">Buyurtmalaringiz holati va yetkazib berish jarayonini kuzating</p>
+          <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">{% trans "Mening buyurtmalarim" %}</h1>
+          <p class="text-sm text-slate-500 mt-0.5">{% trans "Buyurtmalaringiz holati va yetkazib berish jarayonini kuzating" %}</p>
         </div>
       </div>
 
@@ -37,7 +37,7 @@
           <svg class="w-4 h-4 transition-transform group-hover/tab:scale-110 {% if tab == 'active' %}text-brand-600{% else %}text-slate-400{% endif %}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 2.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
-          <span>Faol</span>
+          <span>{% trans "Faol" %}</span>
           <span class="min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold inline-flex items-center justify-center transition
             {% if tab == 'active' %}bg-brand-50 text-brand-700{% else %}bg-slate-200/70 text-slate-600{% endif %}">{{ active_count }}</span>
           {% if tab == 'active' %}
@@ -51,7 +51,7 @@
           <svg class="w-4 h-4 transition-transform group-hover/tab:scale-110 {% if tab == 'all' %}text-brand-600{% else %}text-slate-400{% endif %}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
           </svg>
-          <span>Barchasi</span>
+          <span>{% trans "Barchasi" %}</span>
           <span class="min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold inline-flex items-center justify-center transition
             {% if tab == 'all' %}bg-brand-50 text-brand-700{% else %}bg-slate-200/70 text-slate-600{% endif %}">{{ all_count }}</span>
           {% if tab == 'all' %}
@@ -66,7 +66,7 @@
         {% for o in orders %}
           <a href="{% url 'orders:order_detail' o.id %}"
             style="animation-delay: {% widthratio forloop.counter0 1 65 %}ms"
-            class="km-animate-in group/card block bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:border-brand-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(15,23,42,0.08)] active:translate-y-0 active:scale-[0.995] transition-all duration-200 relative overflow-hidden">
+            class="km-animate-in group/card block bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 shadow-sm hover:border-brand-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(15,23,42,0.08)] active:translate-y-0 active:scale-[0.995] transition-all duration-200 relative overflow-hidden">
 
             <!-- Subtle left status accent bar -->
             <span class="absolute left-0 top-4 bottom-4 w-1 rounded-r-full transition-all duration-200 group-hover/card:top-2 group-hover/card:bottom-2
@@ -111,11 +111,11 @@
                 <div class="min-w-0 flex-1 space-y-2">
                   <div>
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="font-extrabold text-base text-slate-900 group-hover/card:text-brand-700 transition">Buyurtma #{{ o.id }}</span>
+                      <span class="font-extrabold text-base text-slate-900 group-hover/card:text-brand-700 transition">{% trans "Buyurtma" %} #{{ o.id }}</span>
                       <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">{{ o.shop.name }}</span>
                     </div>
                     <div class="text-xs text-slate-500 mt-1">
-                      {{ o.created_at|date:"d.m.Y H:i" }} &bull; {{ o.region.name }}
+                      {{ o.created_at|date:"d.m.Y H:i" }} &bull; {% trans o.region.name %}
                     </div>
                   </div>
 
@@ -146,7 +146,7 @@
               </div>
 
               <!-- Right side: Status, Price, Details Arrow -->
-              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pl-[60px] sm:pl-0">
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pl-2 sm:pl-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold
                   {% if o.status == 'delivered' %}bg-emerald-50 text-emerald-700 border border-emerald-200/70
                   {% elif o.status == 'returned' or o.status == 'cancelled' %}bg-red-50 text-red-700 border border-red-200/70
@@ -160,9 +160,9 @@
                 </span>
 
                 <div class="text-right">
-                  <div class="font-extrabold text-lg text-slate-900 tracking-tight">{{ o.total|intcomma }} <span class="text-xs font-semibold text-slate-500">so'm</span></div>
+                  <div class="font-extrabold text-lg text-slate-900 tracking-tight">{{ o.total|intcomma }} <span class="text-xs font-semibold text-slate-500">{% trans "so'm" %}</span></div>
                   <div class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-brand-600 mt-1 opacity-80 group-hover/card:opacity-100 transition">
-                    <span>Batafsil</span>
+                    <span>{% trans "Batafsil" %}</span>
                     <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover/card:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                     </svg>
@@ -181,10 +181,10 @@
                   <div class="h-1.5 rounded-full {% if o.status == 'delivered' %}bg-gradient-to-r from-emerald-500 to-teal-500{% else %}bg-slate-200{% endif %}"></div>
                 </div>
                 <div class="grid grid-cols-4 gap-1.5 mt-1.5 text-[10px] font-semibold">
-                  <span class="text-brand-700">Yangi</span>
-                  <span class="{% if o.status == 'paid' or o.status == 'shipped' or o.status == 'delivered' %}text-brand-700{% else %}text-slate-400{% endif %}">To'langan</span>
-                  <span class="{% if o.status == 'shipped' or o.status == 'delivered' %}text-sky-700{% else %}text-slate-400{% endif %}">Yo'lda</span>
-                  <span class="text-right {% if o.status == 'delivered' %}text-emerald-700{% else %}text-slate-400{% endif %}">Yetkazildi</span>
+                  <span class="text-brand-700">{% trans "Yangi" %}</span>
+                  <span class="{% if o.status == 'paid' or o.status == 'shipped' or o.status == 'delivered' %}text-brand-700{% else %}text-slate-400{% endif %}">{% trans "To'langan" %}</span>
+                  <span class="{% if o.status == 'shipped' or o.status == 'delivered' %}text-sky-700{% else %}text-slate-400{% endif %}">{% trans "Yo'lda" %}</span>
+                  <span class="text-right {% if o.status == 'delivered' %}text-emerald-700{% else %}text-slate-400{% endif %}">{% trans "Yetkazildi" %}</span>
                 </div>
               </div>
             {% endif %}
@@ -269,23 +269,23 @@
 
         <h2 class="text-xl font-extrabold text-slate-900">
           {% if tab == 'active' and all_count > 0 %}
-            Sizda hozircha faol xaridlar yo'q
+            {% trans "Sizda hozircha faol xaridlar yo'q" %}
           {% else %}
-            Sizda hali xaridlar yo'q
+            {% trans "Sizda hali xaridlar yo'q" %}
           {% endif %}
         </h2>
         <p class="text-sm text-slate-500 max-w-sm mt-2 leading-relaxed">
           {% if tab == 'active' and all_count > 0 %}
-            Yakunlangan yoki bekor qilingan buyurtmalarni «Barchasi» bo'limida ko'rishingiz mumkin.
+            {% trans "Yakunlangan yoki bekor qilingan buyurtmalarni «Barchasi» bo'limida ko'rishingiz mumkin." %}
           {% else %}
-            Tovarlar buyurtma qilganingizdan so'ng ular shu yerda ko'rinadi
+            {% trans "Tovarlar buyurtma qilganingizdan so'ng ular shu yerda ko'rinadi" %}
           {% endif %}
         </p>
 
         {% if tab == 'active' and all_count > 0 %}
           <a href="{% url 'orders:order_list' %}?tab=all"
             class="group mt-7 inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600 text-white text-sm font-bold shadow-[0_8px_24px_rgba(112,0,255,0.28)] hover:shadow-[0_12px_28px_rgba(112,0,255,0.38)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all">
-            <span>Barcha buyurtmalarni ko'rish</span>
+            <span>{% trans "Barcha buyurtmalarni ko'rish" %}</span>
             <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
             </svg>
@@ -296,7 +296,7 @@
             <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
             </svg>
-            <span>Tovarlarga o'tish</span>
+            <span>{% trans "Tovarlarga o'tish" %}</span>
             <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
             </svg>

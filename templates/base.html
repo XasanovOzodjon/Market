@@ -1,10 +1,11 @@
-{% load humanize %}
+{% load humanize i18n %}
+{% get_current_language as CURRENT_LANG %}
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="{{ CURRENT_LANG|default:'uz' }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}KeshbekMarket — Xaridingizdan 100% Keshbek{% endblock %}</title>
+  <title>{% block title %}{% trans "KeshbekMarket — Xaridingizdan 100% Keshbek" %}{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -85,13 +86,30 @@
         animation: none !important;
       }
     }
+    /* Mobil ekranlar uchun qulayliklar: gorizontal siljishni to'sish, iOS auto-zoom oldini olish */
+    html, body {
+      overflow-x: clip;
+    }
+    @media (max-width: 639px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+      select,
+      textarea {
+        font-size: 16px;
+      }
+    }
+    .km-safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .km-mobile-nav-item {
+      -webkit-tap-highlight-color: transparent;
+    }
   </style>
 </head>
 <body class="bg-[#F2F4F7] text-slate-900 min-h-screen flex flex-col antialiased">
 
   <!-- Top Utility Bar -->
   <div class="bg-white border-b border-slate-100 text-xs text-slate-600">
-    <div class="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 h-10 sm:h-9 flex items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <button type="button" onclick="openRegionModal()" id="region-pill-btn"
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-800 font-semibold transition cursor-pointer truncate">
@@ -100,7 +118,7 @@
             <circle cx="12" cy="10" r="2.2" fill="currentColor"/>
           </svg>
           <span id="region-pill-label" class="truncate">
-            {% if current_region %}{{ current_region.name }}{% else %}Butun O'zbekiston{% endif %}
+            {% if current_region %}{% trans current_region.name %}{% else %}{% trans "Butun O'zbekiston" %}{% endif %}
           </span>
           <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -108,14 +126,15 @@
         </button>
         <span class="hidden md:inline-flex items-center gap-1.5 text-slate-500">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          BTS Pochta orqali 1–5 kunda yetkazib berish
+          {% trans "BTS Pochta orqali 1–5 kunda yetkazib berish" %}
         </span>
       </div>
 
-      <div class="flex items-center gap-4 shrink-0">
+      <div class="flex items-center gap-3 shrink-0">
         <span class="hidden sm:inline-flex items-center gap-1.5 text-slate-600 font-medium">
-          Butun O'zbekiston bo'ylab xizmatlar
+          {% trans "Butun O'zbekiston bo'ylab xizmatlar" %}
         </span>
+        {% include "_lang_switcher.html" with variant="pill" %}
       </div>
     </div>
   </div>
@@ -132,9 +151,9 @@
           <div class="leading-tight">
             <span class="text-xl font-extrabold tracking-tight text-slate-900">Keshbek<span class="text-brand-600">Market</span></span>
             <span class="flex items-center gap-1 text-[10px] font-semibold text-slate-500 mt-0.5">
-              <span>Xaridingizdan</span>
+              <span>{% trans "Xaridingizdan" %}</span>
               <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white font-extrabold text-[10px] leading-none shadow-sm shadow-rose-500/30 -rotate-2">100%</span>
-              <span class="text-slate-700 font-bold">Keshbek</span>
+              <span class="text-slate-700 font-bold">{% trans "Keshbek" %}</span>
             </span>
           </div>
         </a>
@@ -143,7 +162,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
           </svg>
-          Katalog
+          {% trans "Katalog" %}
         </a>
       </div>
 
@@ -153,10 +172,10 @@
           <svg class="w-4 h-4 text-slate-400 ml-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
           </svg>
-          <input type="text" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Mahsulotlar va keshbek paketlarini qidirish..."
+          <input type="text" name="q" value="{{ request.GET.q|default:'' }}" placeholder="{% trans 'Mahsulotlar va keshbek paketlarini qidirish...' %}"
             class="w-full bg-transparent px-3 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none" />
           <button type="submit" class="mr-1.5 px-4 py-1.5 bg-brand-600 text-white text-xs font-semibold rounded-lg hover:bg-brand-700 transition">
-            Topish
+            {% trans "Topish" %}
           </button>
         </div>
       </form>
@@ -171,7 +190,8 @@
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.418 0-8 2.239-8 5 0 .828.672 1.5 1.5 1.5h13c.828 0 1.5-.672 1.5-1.5 0-2.761-3.582-5-8-5Z"/>
               </svg>
-              <span class="text-[11px] font-medium leading-none max-w-[76px] truncate">{{ user.first_name|default:"Profil" }}</span>
+              {% trans "Profil" as default_profile_label %}
+              <span class="text-[11px] font-medium leading-none max-w-[76px] truncate">{{ user.first_name|default:default_profile_label }}</span>
             </a>
 
             <!-- Hover Dropdown Menu -->
@@ -184,7 +204,7 @@
                       <path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm0 2c-4.142 0-7.5 2.015-7.5 4.5 0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25 0-2.485-3.358-4.5-7.5-4.5Z"/>
                     </svg>
                   </span>
-                  <span class="truncate">Shaxsiy kabinet</span>
+                  <span class="truncate">{% trans "Shaxsiy kabinet" %}</span>
                 </a>
 
                 <a href="{% url 'cashback:wallet' %}"
@@ -195,24 +215,26 @@
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M6.5 3.5h11A3 3 0 0 1 20.5 6.5v11a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3ZM9 7.5a.75.75 0 0 0-.75.75v7.5c0 .414.336.75.75.75h3.5a2.75 2.75 0 0 0 .54-5.446A2.5 2.5 0 0 0 12 7.5H9Zm.75 1.5H12a1 1 0 1 1 0 2H9.75V9Zm0 3.5H12.5a1.25 1.25 0 1 1 0 2.5H9.75v-2.5Z"/>
                       </svg>
                     </span>
-                    <span class="truncate">Ballar va bonuslar</span>
+                    <span class="truncate">{% trans "Ballar va bonuslar" %}</span>
                   </span>
                   <span class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">
-                    {{ user_cashback_balance|intcomma }} so'm
+                    {{ user_cashback_balance|intcomma }} {% trans "so'm" %}
                   </span>
                 </a>
 
-                <button type="button" onclick="showToast('Xabarlar bo\'limi tez kunda ishga tushadi')"
+                {% trans "Xabarlar bo'limi tez kunda ishga tushadi" as msg_coming_soon %}
+                <button type="button" onclick="showToast('{{ msg_coming_soon|escapejs }}')"
                   class="w-full group/item flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition text-sm font-medium text-slate-900 text-left cursor-pointer">
                   <span class="w-9 h-9 rounded-xl bg-[#F2F4F7] text-[#8E9AA8] group-hover/item:text-slate-700 flex items-center justify-center shrink-0 transition">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path fill-rule="evenodd" clip-rule="evenodd" d="M4 6.5A3 3 0 0 1 7 3.5h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5.8L7.4 19.8A1 1 0 0 1 5.75 19v-2.5H7A3 3 0 0 1 4 13.5v-7Zm4 3.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/>
                     </svg>
                   </span>
-                  <span class="truncate">Xabarlar</span>
+                  <span class="truncate">{% trans "Xabarlar" %}</span>
                 </button>
 
-                <button type="button" onclick="showToast('Tovarlarni solishtirish tez kunda ishga tushadi')"
+                {% trans "Tovarlarni solishtirish tez kunda ishga tushadi" as cmp_coming_soon %}
+                <button type="button" onclick="showToast('{{ cmp_coming_soon|escapejs }}')"
                   class="w-full group/item flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition text-sm font-medium text-slate-900 text-left cursor-pointer">
                   <span class="w-9 h-9 rounded-xl bg-[#F2F4F7] text-[#8E9AA8] group-hover/item:text-slate-700 flex items-center justify-center shrink-0 transition">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -220,20 +242,21 @@
                       <rect x="4" y="6.5" width="10.2" height="13.5" rx="2" transform="rotate(-8 4 6.5)"/>
                     </svg>
                   </span>
-                  <span class="truncate">Tovarlarni solishtirish</span>
+                  <span class="truncate">{% trans "Tovarlarni solishtirish" %}</span>
                 </button>
 
-                <button type="button" onclick="showToast('Kodlar va sertifikatlar tez kunda ishga tushadi')"
+                {% trans "Kodlar va sertifikatlar tez kunda ishga tushadi" as cert_coming_soon %}
+                <button type="button" onclick="showToast('{{ cert_coming_soon|escapejs }}')"
                   class="w-full group/item flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition text-sm font-medium text-slate-900 text-left cursor-pointer">
                   <span class="w-9 h-9 rounded-xl bg-[#F2F4F7] text-[#8E9AA8] group-hover/item:text-slate-700 flex items-center justify-center shrink-0 transition">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path fill-rule="evenodd" clip-rule="evenodd" d="M6.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v12a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18V6a2.5 2.5 0 0 1 2.5-2.5Zm1.75 4.25a.75.75 0 0 1 .75-.75h2a.75.75 0 0 1 .75.75v2a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v-2Zm5 0a.75.75 0 0 1 .75-.75h1.25a.75.75 0 0 1 0 1.5H14a.75.75 0 0 1-.75-.75Zm0 2.5a.75.75 0 0 1 .75-.75h1.25a.75.75 0 0 1 0 1.5H14a.75.75 0 0 1-.75-.75Zm-5 3.25a.75.75 0 0 1 .75-.75h6a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75Zm0 3a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75Z"/>
                     </svg>
                   </span>
-                  <span class="truncate">Kodlar va sertifikatlar</span>
+                  <span class="truncate">{% trans "Kodlar va sertifikatlar" %}</span>
                 </button>
 
-                <button type="button" onclick="showToast('Til va valyuta sozlamasi tez kunda ishga tushadi')"
+                <button type="button" onclick="openLangModal()"
                   class="w-full group/item flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition text-sm font-medium text-slate-900 text-left cursor-pointer">
                   <span class="flex items-center gap-3 min-w-0">
                     <span class="w-9 h-9 rounded-xl bg-[#F2F4F7] text-[#8E9AA8] group-hover/item:text-slate-700 flex items-center justify-center shrink-0 transition">
@@ -241,17 +264,25 @@
                         <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04ZM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12Zm-2.62 7l1.62-4.33L19.12 17h-3.24Z"/>
                       </svg>
                     </span>
-                    <span class="truncate">Til va valyuta</span>
+                    <span class="truncate">{% trans "Til va valyuta" %}</span>
                   </span>
                   <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F2F4F7] text-slate-800 text-[11px] font-semibold">
-                    <svg class="w-3.5 h-2.5 rounded-[2px] overflow-hidden shrink-0" viewBox="0 0 24 16" aria-hidden="true">
-                      <rect width="24" height="5" fill="#1EB53A" y="11"/>
-                      <rect width="24" height="5" fill="#0099B5" y="0"/>
-                      <rect width="24" height="1" fill="#CE1126" y="5"/>
-                      <rect width="24" height="4" fill="#FFFFFF" y="6"/>
-                      <rect width="24" height="1" fill="#CE1126" y="10"/>
-                    </svg>
-                    <span>O'z &bull; UZS</span>
+                    {% if CURRENT_LANG == 'ru' %}
+                      <svg class="w-3.5 h-2.5 rounded-[2px] overflow-hidden shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                        <rect width="24" height="5.34" fill="#FFFFFF" y="0"/><rect width="24" height="5.33" fill="#0039A6" y="5.34"/><rect width="24" height="5.33" fill="#D52B1E" y="10.67"/>
+                      </svg>
+                      <span>Рус &bull; UZS</span>
+                    {% elif CURRENT_LANG == 'en' %}
+                      <svg class="w-3.5 h-2.5 rounded-[2px] overflow-hidden shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                        <rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="2.6"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.2"/><path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="4.2"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.4"/>
+                      </svg>
+                      <span>Eng &bull; UZS</span>
+                    {% else %}
+                      <svg class="w-3.5 h-2.5 rounded-[2px] overflow-hidden shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                        <rect width="24" height="5" fill="#1EB53A" y="11"/><rect width="24" height="5" fill="#0099B5" y="0"/><rect width="24" height="1" fill="#CE1126" y="5"/><rect width="24" height="4" fill="#FFFFFF" y="6"/><rect width="24" height="1" fill="#CE1126" y="10"/>
+                      </svg>
+                      <span>O'z &bull; UZS</span>
+                    {% endif %}
                   </span>
                 </button>
 
@@ -264,7 +295,7 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/>
                     </svg>
                   </span>
-                  <span class="truncate">Chiqish</span>
+                  <span class="truncate">{% trans "Chiqish" %}</span>
                 </a>
               </div>
             </div>
@@ -275,7 +306,7 @@
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.418 0-8 2.239-8 5 0 .828.672 1.5 1.5 1.5h13c.828 0 1.5-.672 1.5-1.5 0-2.761-3.582-5-8-5Z"/>
             </svg>
-            <span class="text-[11px] font-medium leading-none">Kirish</span>
+            <span class="text-[11px] font-medium leading-none">{% trans "Kirish" %}</span>
           </a>
         {% endif %}
 
@@ -285,7 +316,7 @@
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M11.1 2.52a2 2 0 0 1 1.8 0l6.6 3.3a2 2 0 0 1 1.1 1.79v8.78a2 2 0 0 1-1.1 1.79l-6.6 3.3a2 2 0 0 1-1.8 0l-6.6-3.3a2 2 0 0 1-1.1-1.79V7.61a2 2 0 0 1 1.1-1.79l6.6-3.3ZM7.9 6.6l4.1 2.05 4.1-2.05a.75.75 0 1 0-.67-1.34L12 6.97 8.57 5.26a.75.75 0 1 0-.67 1.34Zm4.85 4.35a.75.75 0 0 0-1.5 0v5.1a.75.75 0 0 0 1.5 0v-5.1Z"/>
           </svg>
-          <span class="text-[11px] font-medium leading-none">Buyurtmalar</span>
+          <span class="text-[11px] font-medium leading-none">{% trans "Buyurtmalar" %}</span>
         </a>
 
         <!-- Favorites -->
@@ -298,7 +329,7 @@
             <span id="header-favorites-badge"
               class="{% if not favorites_count %}hidden {% endif %}absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-none flex items-center justify-center ring-2 ring-white">{{ favorites_count|default:0 }}</span>
           </span>
-          <span class="text-[11px] font-medium leading-none">Sevimlilar</span>
+          <span class="text-[11px] font-medium leading-none">{% trans "Sevimlilar" %}</span>
         </a>
 
         <!-- Cart -->
@@ -313,10 +344,10 @@
     <div class="border-t border-slate-100 bg-white">
       <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-semibold">
         <a href="{% url 'catalog:catalog_list' %}?packages=1" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
-          <span>&#128293; Keshbek paketlar (10%)</span>
+          <span>&#128293; {% trans "Keshbek paketlar (10%)" %}</span>
         </a>
         <a href="{% url 'catalog:catalog_list' %}" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
-          Barcha tovarlar
+          {% trans "Barcha tovarlar" %}
         </a>
         {% for cat in header_categories %}
           <a href="{% url 'catalog:category_detail' cat.slug %}" class="shrink-0 px-3 py-1.5 rounded-full text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
@@ -344,45 +375,59 @@
   {% endif %}
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl mx-auto px-4 py-6 w-full">
+  <main class="flex-1 max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 w-full pb-24 lg:pb-6">
     {% block content %}{% endblock %}
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-14">
-    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-      <div>
+  <footer class="bg-white border-t border-slate-200 mt-10 sm:mt-14 pb-20 lg:pb-0">
+    <div class="max-w-7xl mx-auto px-4 py-7 sm:py-8 grid grid-cols-2 md:grid-cols-3 gap-6 text-sm">
+      <div class="col-span-2 md:col-span-1">
         <div class="flex items-center gap-2 mb-2">
           <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-bold flex items-center justify-center text-sm">K</span>
           <span class="font-extrabold text-slate-900">KeshbekMarket</span>
         </div>
         <p class="text-slate-500 text-xs leading-relaxed">
-          {{ site_settings.site_tagline|default:"Sifatli tovarlar va 100% keshbek" }}. Butun O'zbekiston bo'ylab tez va ishonchli yetkazib berish.
+          {% if site_settings.site_tagline %}{% trans site_settings.site_tagline %}{% else %}{% trans "Sifatli tovarlar va 100% keshbek" %}{% endif %}. {% trans "Butun O'zbekiston bo'ylab tez va ishonchli yetkazib berish." %}
         </p>
       </div>
       <div class="space-y-1.5 text-xs text-slate-600">
-        <div class="font-bold text-slate-900 mb-2">Xaridorlar uchun</div>
-        <div><a href="{% url 'catalog:catalog_list' %}" class="hover:text-brand-600">Katalog</a></div>
-        <div><a href="{% url 'catalog:catalog_list' %}?packages=1" class="hover:text-brand-600">Keshbek paketlari (10%)</a></div>
-        <div><a href="{% url 'orders:order_list' %}" class="hover:text-brand-600">Buyurtmalarim</a></div>
+        <div class="font-bold text-slate-900 mb-2">{% trans "Xaridorlar uchun" %}</div>
+        <div><a href="{% url 'catalog:catalog_list' %}" class="hover:text-brand-600">{% trans "Katalog" %}</a></div>
+        <div><a href="{% url 'catalog:catalog_list' %}?packages=1" class="hover:text-brand-600">{% trans "Keshbek paketlari (10%)" %}</a></div>
+        <div><a href="{% url 'orders:order_list' %}" class="hover:text-brand-600">{% trans "Buyurtmalarim" %}</a></div>
       </div>
       <div class="space-y-1.5 text-xs text-slate-600">
-        <div class="font-bold text-slate-900 mb-2">Ma'lumotlar</div>
-        <div><a href="{% url 'faq:index' %}" class="hover:text-brand-600">Yordam markazi (FAQ)</a></div>
-        <div><a href="{% url 'accounts:offer' %}" class="hover:text-brand-600">Ommaviy oferta</a></div>
-        <div><a href="{% url 'accounts:privacy' %}" class="hover:text-brand-600">Maxfiylik siyosati</a></div>
+        <div class="font-bold text-slate-900 mb-2">{% trans "Ma'lumotlar" %}</div>
+        <div><a href="{% url 'faq:index' %}" class="hover:text-brand-600">{% trans "Yordam markazi (FAQ)" %}</a></div>
+        <div><a href="{% url 'accounts:offer' %}" class="hover:text-brand-600">{% trans "Ommaviy oferta" %}</a></div>
+        <div><a href="{% url 'accounts:privacy' %}" class="hover:text-brand-600">{% trans "Maxfiylik siyosati" %}</a></div>
         <div class="text-slate-500">{{ site_settings.auth_trust_items|default:"Click • Payme • Uzum Bank • BTS Pochta" }}</div>
       </div>
     </div>
   </footer>
 
-  <!-- Region Selection Modal -->
-  <div id="region-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 animate-[fadeIn_0.15s_ease-out]">
+  <!-- Language Selection Modal -->
+  <div id="lang-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-100 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h3 class="text-lg font-bold text-slate-900">Hududingizni tanlang</h3>
-          <p class="text-xs text-slate-500">Sizning hududingizga yetkazadigan do'kon va tovarlar ko'rsatiladi</p>
+          <h3 class="text-lg font-bold text-slate-900">{% trans "Tilni tanlang" %}</h3>
+          <p class="text-xs text-slate-500">{% trans "Valyuta: UZS (O'zbek so'mi)" %}</p>
+        </div>
+        <button type="button" onclick="closeLangModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">&times;</button>
+      </div>
+      {% include "_lang_switcher.html" with variant="modal" %}
+    </div>
+  </div>
+
+  <!-- Region Selection Modal -->
+  <div id="region-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100 animate-[fadeIn_0.15s_ease-out] max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">{% trans "Hududingizni tanlang" %}</h3>
+          <p class="text-xs text-slate-500">{% trans "Sizning hududingizga yetkazadigan do'kon va tovarlar ko'rsatiladi" %}</p>
         </div>
         <button type="button" onclick="closeRegionModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
       </div>
@@ -392,9 +437,9 @@
         <button type="button" onclick="detectByGPS()" id="gps-detect-btn"
           class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 text-xs font-bold transition shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M2 12h2m16 0h2m-4.93-4.93A7 7 0 117.05 16.95 7 7 0 0117.07 7.07z"/><circle cx="12" cy="12" r="2.5"/></svg>
-          <span>Joylashuvni aniqlash</span>
+          <span>{% trans "Joylashuvni aniqlash" %}</span>
         </button>
-        <input type="text" id="region-search-input" oninput="filterRegionList(this.value)" placeholder="Viloyatni qidirish..."
+        <input type="text" id="region-search-input" oninput="filterRegionList(this.value)" placeholder="{% trans 'Viloyatni qidirish...' %}"
           class="flex-1 rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-brand-600 focus:outline-none" />
       </div>
 
@@ -402,17 +447,19 @@
 
       <!-- Regions Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1" id="region-grid">
-        <button type="button" onclick="selectRegion('all')" data-name="butun ozbekiston"
+        {% trans "Butun O'zbekiston" as all_uz_lbl %}
+        <button type="button" onclick="selectRegion('all')" data-name="{{ all_uz_lbl|lower }} butun ozbekiston"
           class="region-item text-left px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition flex items-center justify-between
           {% if not current_region %}border-brand-600 bg-brand-50 text-brand-700{% else %}border-slate-200 hover:border-brand-300 hover:bg-slate-50{% endif %}">
-          <span>Butun O'zbekiston</span>
+          <span>{% trans "Butun O'zbekiston" %}</span>
           {% if not current_region %}<span class="text-brand-600">&#10003;</span>{% endif %}
         </button>
         {% for r in all_regions %}
-          <button type="button" onclick="selectRegion('{{ r.id }}')" data-name="{{ r.name|lower }}"
+          {% trans r.name as r_label %}
+          <button type="button" onclick="selectRegion('{{ r.id }}')" data-name="{{ r_label|lower }} {{ r.name|lower }}"
             class="region-item text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium transition flex items-center justify-between
             {% if current_region and current_region.id == r.id %}border-brand-600 bg-brand-50 text-brand-700 font-semibold{% else %}border-slate-200 hover:border-brand-300 hover:bg-slate-50{% endif %}">
-            <span>{{ r.name }}</span>
+            <span>{{ r_label }}</span>
             {% if current_region and current_region.id == r.id %}<span class="text-brand-600 font-bold">&#10003;</span>{% endif %}
           </button>
         {% endfor %}
@@ -420,14 +467,103 @@
     </div>
   </div>
 
+  <!-- Mobile Bottom Navigation Bar (Uzum uslubida 5 ta bo'lim) -->
+  {% block mobile_bottom_nav %}
+    {% with url_name=request.resolver_match.url_name|default:"" %}
+      <nav aria-label="{% trans 'Katalog' %}"
+        class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] km-safe-bottom">
+        <div class="grid grid-cols-5 h-14 max-w-lg mx-auto">
+          <a href="{% url 'catalog:home' %}"
+            class="km-mobile-nav-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition {% if url_name == 'home' %}text-brand-600{% else %}text-slate-500 active:text-brand-600{% endif %}">
+            <svg class="w-5 h-5" fill="{% if url_name == 'home' %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="{% if url_name == 'home' %}1.5{% else %}1.9{% endif %}" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/>
+            </svg>
+            <span class="truncate max-w-[64px]">{% trans "Bosh" %}</span>
+          </a>
+
+          <a href="{% url 'catalog:catalog_list' %}"
+            class="km-mobile-nav-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition {% if url_name == 'catalog_list' or url_name == 'category_detail' %}text-brand-600{% else %}text-slate-500 active:text-brand-600{% endif %}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+            </svg>
+            <span class="truncate max-w-[64px]">{% trans "Katalog" %}</span>
+          </a>
+
+          <a href="{% url 'orders:cart_detail' %}"
+            class="km-mobile-nav-item relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition {% if url_name == 'cart_detail' or url_name == 'checkout' %}text-brand-600{% else %}text-slate-500 active:text-brand-600{% endif %}">
+            <span class="relative inline-flex">
+              <svg class="w-5 h-5" fill="{% if url_name == 'cart_detail' %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="{% if url_name == 'cart_detail' %}1.5{% else %}1.9{% endif %}" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 5h12m0 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-10 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
+              </svg>
+              {% if cart_count|default:0 > 0 %}
+                <span class="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-brand-600 text-white text-[9px] font-extrabold leading-none flex items-center justify-center ring-2 ring-white">{{ cart_count }}</span>
+              {% endif %}
+            </span>
+            <span class="truncate max-w-[64px]">{% trans "Savat" %}</span>
+          </a>
+
+          <a href="{% url 'catalog:favorites_list' %}"
+            class="km-mobile-nav-item relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition {% if url_name == 'favorites_list' %}text-rose-600{% else %}text-slate-500 active:text-rose-500{% endif %}">
+            <span class="relative inline-flex">
+              <svg class="w-5 h-5" fill="{% if url_name == 'favorites_list' %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+              <span id="mobile-favorites-badge"
+                class="{% if not favorites_count %}hidden {% endif %}absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-extrabold leading-none flex items-center justify-center ring-2 ring-white">{{ favorites_count|default:0 }}</span>
+            </span>
+            <span class="truncate max-w-[64px]">{% trans "Sevimlilar" %}</span>
+          </a>
+
+          <a href="{% if user.is_authenticated %}{% url 'accounts:cabinet' %}{% else %}{% url 'accounts:login' %}{% endif %}"
+            class="km-mobile-nav-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition {% if url_name == 'cabinet' or url_name == 'order_list' or url_name == 'wallet' %}text-brand-600{% else %}text-slate-500 active:text-brand-600{% endif %}">
+            <svg class="w-5 h-5" fill="{% if url_name == 'cabinet' %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="{% if url_name == 'cabinet' %}1.5{% else %}1.9{% endif %}" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <span class="truncate max-w-[64px]">{% if user.is_authenticated %}{% trans "Profil" %}{% else %}{% trans "Kirish" %}{% endif %}</span>
+          </a>
+        </div>
+      </nav>
+    {% endwith %}
+  {% endblock %}
+
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-5 left-4 right-4 lg:left-auto lg:right-5 z-50 space-y-2 pointer-events-none flex flex-col items-center lg:items-end"></div>
 
   <script>
+    {% trans "Brauzeringiz geolokatsiyani qo'llab-quvvatlamaydi." as js_geo_unsupported %}
+    {% trans "Joylashuv aniqlanmoqda..." as js_geo_loading %}
+    {% trans "O'zbekiston hududi aniqlanmadi, ro'yxatdan tanlang." as js_geo_not_found %}
+    {% trans "Joylashuvga ruxsat berilmadi. Ro'yxatdan viloyatingizni tanlang." as js_geo_denied %}
+    {% trans "Sevimlilardan olib tashlash" as js_fav_remove %}
+    {% trans "Sevimlilarga qo'shish" as js_fav_add %}
+
     function getCookie(name) {
       const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
       return match ? decodeURIComponent(match[2]) : '';
     }
+
+    function openLangModal() {
+      const modal = document.getElementById('lang-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLangModal() {
+      const modal = document.getElementById('lang-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('lang-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeLangModal();
+    });
+
+    // Til menyusi tashqarisiga bosilganda yopish
+    document.addEventListener('click', function(e) {
+      document.querySelectorAll('details[data-lang-switcher][open]').forEach(el => {
+        if (!el.contains(e.target)) el.removeAttribute('open');
+      });
+    });
 
     function openRegionModal() {
       const modal = document.getElementById('region-modal');
@@ -490,11 +626,11 @@
       const statusEl = document.getElementById('gps-status');
       const btn = document.getElementById('gps-detect-btn');
       if (!navigator.geolocation) {
-        statusEl.textContent = "Brauzeringiz geolokatsiyani qo'llab-quvvatlamaydi.";
+        statusEl.textContent = "{{ js_geo_unsupported|escapejs }}";
         statusEl.classList.remove('hidden');
         return;
       }
-      statusEl.textContent = "Joylashuv aniqlanmoqda...";
+      statusEl.textContent = "{{ js_geo_loading|escapejs }}";
       statusEl.classList.remove('hidden');
       btn.disabled = true;
 
@@ -509,7 +645,7 @@
           if (data.ok && data.region_id) {
             window.location.reload();
           } else {
-            statusEl.textContent = "O'zbekiston hududi aniqlanmadi, ro'yxatdan tanlang.";
+            statusEl.textContent = "{{ js_geo_not_found|escapejs }}";
           }
         },
         async () => {
@@ -533,7 +669,7 @@
             }
           } catch (_) {}
           btn.disabled = false;
-          statusEl.textContent = "Joylashuvga ruxsat berilmadi. Ro'yxatdan viloyatingizni tanlang.";
+          statusEl.textContent = "{{ js_geo_denied|escapejs }}";
         },
         { timeout: 6000 }
       );
@@ -620,7 +756,7 @@
         document.querySelectorAll(`[data-fav-product="${productId}"]`).forEach((btn) => {
           btn.dataset.favActive = data.is_favorited ? 'true' : 'false';
           btn.setAttribute('aria-pressed', data.is_favorited ? 'true' : 'false');
-          btn.setAttribute('title', data.is_favorited ? "Sevimlilardan olib tashlash" : "Sevimlilarga qo'shish");
+          btn.setAttribute('title', data.is_favorited ? "{{ js_fav_remove|escapejs }}" : "{{ js_fav_add|escapejs }}");
           const icon = btn.querySelector('.fav-heart-icon');
           if (icon) {
             icon.setAttribute('fill', data.is_favorited ? 'currentColor' : 'none');
@@ -641,8 +777,8 @@
           }
         });
 
-        // Header va sidebar son belgilarini yangilash
-        ['header-favorites-badge', 'sidebar-favorites-badge', 'favorites-page-count'].forEach((id) => {
+        // Header, mobile nav va sidebar son belgilarini yangilash
+        ['header-favorites-badge', 'mobile-favorites-badge', 'sidebar-favorites-badge', 'favorites-page-count'].forEach((id) => {
           const el = document.getElementById(id);
           if (!el) return;
           el.textContent = data.favorites_count;

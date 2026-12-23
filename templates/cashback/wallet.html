@@ -1,19 +1,19 @@
 {% extends "base.html" %}
-{% load humanize %}
-{% block title %}Keshbek hamyoni — KeshbekMarket{% endblock %}
+{% load humanize i18n %}
+{% block title %}{% trans "Keshbek hamyoni — KeshbekMarket" %}{% endblock %}
 {% block content %}
 
 <!-- Breadcrumb -->
 <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 mb-5">
-  <a href="{% url 'catalog:home' %}" class="hover:text-brand-600 transition">Bosh sahifa</a>
+  <a href="{% url 'catalog:home' %}" class="hover:text-brand-600 transition">{% trans "Bosh sahifa" %}</a>
   <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
   </svg>
-  <a href="{% url 'accounts:cabinet' %}" class="hover:text-brand-600 transition">Profil</a>
+  <a href="{% url 'accounts:cabinet' %}" class="hover:text-brand-600 transition">{% trans "Profil" %}</a>
   <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
   </svg>
-  <span class="font-semibold text-slate-800">Keshbek hamyoni</span>
+  <span class="font-semibold text-slate-800">{% trans "Keshbek hamyoni" %}</span>
 </nav>
 
 <div class="flex flex-col lg:flex-row gap-6">
@@ -22,8 +22,8 @@
   <!-- Main Content -->
   <div class="flex-1 min-w-0 space-y-5 km-animate-in">
     <div>
-      <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Keshbek hamyoni</h1>
-      <p class="text-sm text-slate-500 mt-0.5">Balansingiz, taklif havolangiz va tranzaksiyalar tarixi</p>
+      <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">{% trans "Keshbek hamyoni" %}</h1>
+      <p class="text-sm text-slate-500 mt-0.5">{% trans "Balansingiz, taklif havolangiz va tranzaksiyalar tarixi" %}</p>
     </div>
 
     <!-- Balance & Stats Grid -->
@@ -37,11 +37,11 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16 12h2"/>
               </svg>
             </span>
-            <span>Ishlatish mumkin</span>
+            <span>{% trans "Ishlatish mumkin" %}</span>
           </div>
-          <div class="text-2xl font-extrabold mt-3 tracking-tight">{{ balance|intcomma }} so'm</div>
+          <div class="text-2xl font-extrabold mt-3 tracking-tight">{{ balance|intcomma }} {% trans "so'm" %}</div>
         </div>
-        <div class="text-[11px] opacity-85 mt-2">Keshbek paketlarini xarid qilishda 100% gacha ishlatiladi</div>
+        <div class="text-[11px] opacity-85 mt-2">{% trans "Keshbek paketlarini xarid qilishda 100% gacha ishlatiladi" %}</div>
       </div>
 
       <div class="bg-white border border-slate-200/80 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
@@ -52,11 +52,11 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 2.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
             </span>
-            <span>Kutilmoqda (7 kun)</span>
+            <span>{% trans "Kutilmoqda (7 kun)" %}</span>
           </div>
-          <div class="text-2xl font-extrabold mt-3 text-amber-600 tracking-tight">{{ pending_balance|intcomma }} so'm</div>
+          <div class="text-2xl font-extrabold mt-3 text-amber-600 tracking-tight">{{ pending_balance|intcomma }} {% trans "so'm" %}</div>
         </div>
-        <div class="text-[11px] text-slate-500 mt-2">Yetkazilib, muddat o'tgach balansga o'tadi</div>
+        <div class="text-[11px] text-slate-500 mt-2">{% trans "Yetkazilib, muddat o'tgach balansga o'tadi" %}</div>
       </div>
 
       <div class="bg-white border border-slate-200/80 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
@@ -67,45 +67,70 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
             </span>
-            <span>Taklif qilingan do'stlar</span>
+            <span>{% trans "Taklif qilingan do'stlar" %}</span>
           </div>
-          <div class="text-2xl font-extrabold mt-3 text-slate-900 tracking-tight">{{ invited_count }} nafar</div>
+          <div class="text-2xl font-extrabold mt-3 text-slate-900 tracking-tight">{{ invited_count }} {% trans "nafar" %}</div>
         </div>
-        <div class="text-[11px] text-slate-500 mt-2">Kodingiz: <strong class="text-brand-700 tracking-wider">{{ user.referral_code }}</strong></div>
+        <div class="text-[11px] text-slate-500 mt-2">{% trans "Kodingiz:" %} <strong class="text-brand-700 tracking-wider">{{ user.referral_code }}</strong></div>
       </div>
     </div>
 
     <!-- Referral Link Card -->
     <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
-      <h2 class="font-extrabold text-base text-slate-900 mb-1">Sizning taklif havolangiz</h2>
-      <p class="text-xs text-slate-500 mb-4">Do'stingiz shu havola orqali ro'yxatdan o'tib keshbek paketini sotib olsa, sizga 10% keshbek tushadi.</p>
+      <h2 class="font-extrabold text-base text-slate-900 mb-1">{% trans "Sizning taklif havolangiz" %}</h2>
+      <p class="text-xs text-slate-500 mb-4">{% trans "Do'stingiz shu havola orqali ro'yxatdan o'tib keshbek paketini sotib olsa, sizga 10% keshbek tushadi." %}</p>
       <div class="flex flex-col sm:flex-row gap-2.5">
         <input type="text" readonly value="{{ referral_url }}" id="ref-link"
           class="flex-1 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none" />
+        {% trans "Taklif havolasi nusxalandi" as ref_copied_msg %}
         <button type="button"
-          onclick="navigator.clipboard.writeText(document.getElementById('ref-link').value); showToast('Taklif havolasi nusxalandi');"
+          onclick="navigator.clipboard.writeText(document.getElementById('ref-link').value); showToast('{{ ref_copied_msg|escapejs }}');"
           class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600 text-white text-sm font-bold shadow-[0_6px_20px_rgba(112,0,255,0.22)] hover:shadow-[0_10px_24px_rgba(112,0,255,0.32)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
           </svg>
-          <span>Nusxalash</span>
+          <span>{% trans "Nusxalash" %}</span>
         </button>
       </div>
     </div>
 
     <!-- Transactions Card -->
-    <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
-      <h2 class="font-extrabold text-lg text-slate-900 mb-4">Tranzaksiyalar tarixi</h2>
+    <div class="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 shadow-sm">
+      <h2 class="font-extrabold text-lg text-slate-900 mb-4">{% trans "Tranzaksiyalar tarixi" %}</h2>
       {% if transactions %}
-        <div class="overflow-x-auto">
+        <!-- Mobil karta ko'rinishi -->
+        <div class="sm:hidden space-y-2.5">
+          {% for tx in transactions %}
+            <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-slate-900">{{ tx.get_kind_display }}</span>
+                <span class="font-extrabold text-sm whitespace-nowrap {% if tx.kind == 'earn' %}text-emerald-700{% else %}text-red-600{% endif %}">
+                  {% if tx.kind == 'earn' %}+{% else %}-{% endif %}{{ tx.amount|intcomma }} {% trans "so'm" %}
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+                <span>{{ tx.created_at|date:"d.m.Y H:i" }}{% if tx.order_id %} &bull; #{{ tx.order_id }}{% endif %}</span>
+                <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold
+                  {% if tx.status == 'available' %}bg-emerald-50 text-emerald-700
+                  {% elif tx.status == 'pending' %}bg-amber-50 text-amber-700
+                  {% else %}bg-slate-200/70 text-slate-600{% endif %}">
+                  {{ tx.get_status_display }}
+                </span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Desktop jadval ko'rinishi -->
+        <div class="hidden sm:block overflow-x-auto">
           <table class="w-full text-sm text-left">
             <thead class="text-xs text-slate-400 border-b border-slate-100">
               <tr>
-                <th class="py-2.5 font-semibold">Sana</th>
-                <th class="py-2.5 font-semibold">Turi</th>
-                <th class="py-2.5 font-semibold">Buyurtma</th>
-                <th class="py-2.5 font-semibold">Summa</th>
-                <th class="py-2.5 font-semibold">Holat</th>
+                <th class="py-2.5 font-semibold">{% trans "Sana" %}</th>
+                <th class="py-2.5 font-semibold">{% trans "Turi" %}</th>
+                <th class="py-2.5 font-semibold">{% trans "Buyurtma" %}</th>
+                <th class="py-2.5 font-semibold">{% trans "Summa" %}</th>
+                <th class="py-2.5 font-semibold">{% trans "Holat" %}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -115,7 +140,7 @@
                   <td class="py-3 font-semibold text-slate-800">{{ tx.get_kind_display }}</td>
                   <td class="py-3 text-slate-600">{% if tx.order_id %}#{{ tx.order_id }}{% else %}—{% endif %}</td>
                   <td class="py-3 font-extrabold whitespace-nowrap {% if tx.kind == 'earn' %}text-emerald-700{% else %}text-red-600{% endif %}">
-                    {% if tx.kind == 'earn' %}+{% else %}-{% endif %}{{ tx.amount|intcomma }} so'm
+                    {% if tx.kind == 'earn' %}+{% else %}-{% endif %}{{ tx.amount|intcomma }} {% trans "so'm" %}
                   </td>
                   <td class="py-3">
                     <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold
@@ -137,8 +162,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l2-2 4 4m-8-9h10a2 2 0 012 2v12l-3-2-3 2-3-2-3 2V7a2 2 0 012-2z"/>
             </svg>
           </div>
-          <div class="text-sm font-semibold text-slate-700">Hali keshbek tranzaksiyalari yo'q</div>
-          <div class="text-xs text-slate-400">Taklif havolangizni ulashing yoki keshbek paketlaridan xarid qiling.</div>
+          <div class="text-sm font-semibold text-slate-700">{% trans "Hali keshbek tranzaksiyalari yo'q" %}</div>
+          <div class="text-xs text-slate-400">{% trans "Taklif havolangizni ulashing yoki keshbek paketlaridan xarid qiling." %}</div>
         </div>
       {% endif %}
     </div>

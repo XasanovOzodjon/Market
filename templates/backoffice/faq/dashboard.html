@@ -1,6 +1,7 @@
 {% extends "backoffice/base.html" %}
-{% block title %}FAQ Dashboard — KeshbekAdmin{% endblock %}
-{% block page_title %}Yordam markazi (FAQ) boshqaruvi{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "FAQ Dashboard — KeshbekAdmin" %}{% endblock %}
+{% block page_title %}{% trans "Yordam markazi (FAQ) boshqaruvi" %}{% endblock %}
 {% block content %}
 {% include "backoffice/faq/_subnav.html" %}
 
@@ -8,27 +9,27 @@
   <!-- KPI kartalar -->
   <div class="grid grid-cols-2 lg:grid-cols-6 gap-4">
     <div class="bg-white rounded-2xl border border-slate-200 p-4">
-      <div class="text-xs font-semibold text-slate-500">Jami savollar</div>
+      <div class="text-xs font-semibold text-slate-500">{% trans "Jami savollar" %}</div>
       <div class="text-2xl font-extrabold mt-1">{{ total_items }}</div>
     </div>
     <div class="bg-white rounded-2xl border border-slate-200 p-4">
-      <div class="text-xs font-semibold text-emerald-600">E'lon qilingan</div>
+      <div class="text-xs font-semibold text-emerald-600">{% trans "E'lon qilingan" %}</div>
       <div class="text-2xl font-extrabold mt-1 text-emerald-700">{{ published_count }}</div>
     </div>
     <div class="bg-white rounded-2xl border border-slate-200 p-4">
-      <div class="text-xs font-semibold text-amber-600">Qoralama</div>
+      <div class="text-xs font-semibold text-amber-600">{% trans "Qoralama" %}</div>
       <div class="text-2xl font-extrabold mt-1 text-amber-700">{{ draft_count }}</div>
     </div>
     <div class="bg-white rounded-2xl border border-slate-200 p-4">
-      <div class="text-xs font-semibold text-slate-500">Bo'limlar</div>
+      <div class="text-xs font-semibold text-slate-500">{% trans "Bo'limlar" %}</div>
       <div class="text-2xl font-extrabold mt-1">{{ categories_count }}</div>
     </div>
     <div class="bg-white rounded-2xl border border-slate-200 p-4">
-      <div class="text-xs font-semibold text-slate-500">Ko'rishlar</div>
+      <div class="text-xs font-semibold text-slate-500">{% trans "Ko'rishlar" %}</div>
       <div class="text-2xl font-extrabold mt-1 text-violet-700">{{ total_views }}</div>
     </div>
     <div class="bg-white rounded-2xl border border-slate-200 p-4">
-      <div class="text-xs font-semibold text-slate-500">Foydalilik</div>
+      <div class="text-xs font-semibold text-slate-500">{% trans "Foydalilik" %}</div>
       <div class="text-2xl font-extrabold mt-1">{{ helpful_pct }}%</div>
       <div class="text-[11px] text-slate-400">👍 {{ total_yes }} / 👎 {{ total_no }}</div>
     </div>
@@ -38,13 +39,13 @@
   {% if total_items == 0 and can_create %}
     <div class="bg-violet-50 border border-violet-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <div class="font-bold text-violet-900">Baza hozircha bo'sh</div>
-        <div class="text-xs text-violet-700 mt-0.5">Tayyor 12 ta bo'lim va 51 ta boshlang'ich savol-javobni qoralama sifatida yuklashingiz mumkin.</div>
+        <div class="font-bold text-violet-900">{% trans "Baza hozircha bo'sh" %}</div>
+        <div class="text-xs text-violet-700 mt-0.5">{% trans "Tayyor 12 ta bo'lim va 51 ta boshlang'ich savol-javobni qoralama sifatida yuklashingiz mumkin." %}</div>
       </div>
       <form method="post" action="{% url 'backoffice:faq_seed' %}">
         {% csrf_token %}
         <button type="submit" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">
-          Boshlang'ich savollarni yuklash
+          {% trans "Boshlang'ich savollarni yuklash" %}
         </button>
       </form>
     </div>
@@ -54,8 +55,8 @@
     <!-- Eng ko'p ko'rilganlar -->
     <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
       <div class="flex items-center justify-between">
-        <h2 class="font-bold text-slate-900">Eng ko'p ko'rilgan savollar</h2>
-        <a href="{% url 'backoffice:faq_item_list' %}?sort=views" class="text-xs font-semibold text-violet-700 hover:underline">Barchasi &rarr;</a>
+        <h2 class="font-bold text-slate-900">{% trans "Eng ko'p ko'rilgan savollar" %}</h2>
+        <a href="{% url 'backoffice:faq_item_list' %}?sort=views" class="text-xs font-semibold text-violet-700 hover:underline">{% trans "Barchasi" %} &rarr;</a>
       </div>
       <div class="divide-y divide-slate-100">
         {% for item in top_viewed %}
@@ -64,10 +65,10 @@
               <div class="text-sm font-semibold text-slate-900 truncate">{{ item.question_uz }}</div>
               <div class="text-[11px] text-slate-400">{{ item.category.title_uz }}</div>
             </div>
-            <span class="text-xs font-bold text-violet-700 shrink-0">{{ item.view_count }} ko'rish</span>
+            <span class="text-xs font-bold text-violet-700 shrink-0">{{ item.view_count }} {% trans "ko'rish" %}</span>
           </a>
         {% empty %}
-          <div class="py-6 text-center text-xs text-slate-400">Hali ma'lumot yo'q.</div>
+          <div class="py-6 text-center text-xs text-slate-400">{% trans "Hali ma'lumot yo'q." %}</div>
         {% endfor %}
       </div>
     </div>
@@ -75,24 +76,24 @@
     <!-- Javobsiz qidiruvlar (yaxshilash uchun!) -->
     <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
       <div class="flex items-center justify-between">
-        <h2 class="font-bold text-slate-900">Javob topilmagan qidiruvlar</h2>
-        <a href="{% url 'backoffice:faq_feedback' %}?tab=search" class="text-xs font-semibold text-violet-700 hover:underline">Barchasi &rarr;</a>
+        <h2 class="font-bold text-slate-900">{% trans "Javob topilmagan qidiruvlar" %}</h2>
+        <a href="{% url 'backoffice:faq_feedback' %}?tab=search" class="text-xs font-semibold text-violet-700 hover:underline">{% trans "Barchasi" %} &rarr;</a>
       </div>
       <div class="divide-y divide-slate-100">
         {% for row in zero_searches %}
           <div class="py-2.5 flex items-center justify-between gap-3">
             <div>
               <span class="text-sm font-semibold text-slate-900">«{{ row.query }}»</span>
-              <span class="ml-2 text-xs text-rose-600 font-bold">{{ row.cnt }} marta</span>
+              <span class="ml-2 text-xs text-rose-600 font-bold">{{ row.cnt }} {% trans "marta" %}</span>
             </div>
             {% if can_create %}
               <a href="{% url 'backoffice:faq_item_create' %}?q={{ row.query|urlencode }}" class="px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 text-xs font-bold hover:bg-violet-100">
-                + Qo'shish
+                + {% trans "Qo'shish" %}
               </a>
             {% endif %}
           </div>
         {% empty %}
-          <div class="py-6 text-center text-xs text-slate-400">Javobsiz qidiruvlar yo'q — ajoyib!</div>
+          <div class="py-6 text-center text-xs text-slate-400">{% trans "Javobsiz qidiruvlar yo'q — ajoyib!" %}</div>
         {% endfor %}
       </div>
     </div>
@@ -100,8 +101,8 @@
     <!-- E'tibor talab qiladigan savollar (👎) -->
     <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
       <div class="flex items-center justify-between">
-        <h2 class="font-bold text-slate-900">Yaxshilash kerak bo'lgan savollar (👎)</h2>
-        <a href="{% url 'backoffice:faq_item_list' %}?sort=dislikes" class="text-xs font-semibold text-violet-700 hover:underline">Barchasi &rarr;</a>
+        <h2 class="font-bold text-slate-900">{% trans "Yaxshilash kerak bo'lgan savollar (👎)" %}</h2>
+        <a href="{% url 'backoffice:faq_item_list' %}?sort=dislikes" class="text-xs font-semibold text-violet-700 hover:underline">{% trans "Barchasi" %} &rarr;</a>
       </div>
       <div class="divide-y divide-slate-100">
         {% for item in needs_attention %}
@@ -113,7 +114,7 @@
             <span class="text-xs font-bold text-rose-600 shrink-0">👎 {{ item.helpful_no }} / 👍 {{ item.helpful_yes }}</span>
           </a>
         {% empty %}
-          <div class="py-6 text-center text-xs text-slate-400">Salbiy baholar yo'q.</div>
+          <div class="py-6 text-center text-xs text-slate-400">{% trans "Salbiy baholar yo'q." %}</div>
         {% endfor %}
       </div>
     </div>
@@ -121,8 +122,8 @@
     <!-- Oxirgi salbiy izohlar -->
     <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
       <div class="flex items-center justify-between">
-        <h2 class="font-bold text-slate-900">Oxirgi mijoz izohlari</h2>
-        <a href="{% url 'backoffice:faq_feedback' %}?helpful=0" class="text-xs font-semibold text-violet-700 hover:underline">Barchasi &rarr;</a>
+        <h2 class="font-bold text-slate-900">{% trans "Oxirgi mijoz izohlari" %}</h2>
+        <a href="{% url 'backoffice:faq_feedback' %}?helpful=0" class="text-xs font-semibold text-violet-700 hover:underline">{% trans "Barchasi" %} &rarr;</a>
       </div>
       <div class="divide-y divide-slate-100">
         {% for fb in recent_negative %}
@@ -132,7 +133,7 @@
             <div class="text-[10px] text-slate-400">{{ fb.created_at|date:"d.m.Y H:i" }}</div>
           </div>
         {% empty %}
-          <div class="py-6 text-center text-xs text-slate-400">Hali izohlar yo'q.</div>
+          <div class="py-6 text-center text-xs text-slate-400">{% trans "Hali izohlar yo'q." %}</div>
         {% endfor %}
       </div>
     </div>

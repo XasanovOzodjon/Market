@@ -6,6 +6,7 @@ from django.contrib.auth import get_user_model, login
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from apps.core.utils import get_client_ip
 from .models import OTPBlockedIP, PhoneOTP, normalize_phone
 
@@ -34,10 +35,10 @@ def get_active_ip_block(ip: str | None) -> OTPBlockedIP | None:
 def _format_block_error(block: OTPBlockedIP) -> str:
     remaining_seconds = max(1, int((block.blocked_until - timezone.now()).total_seconds()))
     remaining_minutes = max(1, -(-remaining_seconds // 60))
-    return (
-        f"Ko'p noto'g'ri urinish sababli IP manzilingiz vaqtincha bloklangan. "
-        f"{remaining_minutes} daqiqadan keyin qayta urinib ko'ring."
-    )
+    return _(
+        "Ko'p noto'g'ri urinish sababli IP manzilingiz vaqtincha bloklangan. "
+        "%(minutes)s daqiqadan keyin qayta urinib ko'ring."
+    ) % {"minutes": remaining_minutes}
 
 
 def block_ip_for_otp(
@@ -85,8 +86,15 @@ def send_otp(phone: str, ip: str | None = None) -> PhoneOTP:
         wait_seconds = max(1, int((oldest_expires_at - now).total_seconds()))
         wait_minutes = max(1, -(-wait_seconds // 60))
         raise ValidationError(
-            f"Bu raqamga {limit_minutes} daqiqa ichida ko'pi bilan {limit_count} ta SMS yuborish mumkin. "
-            f"{wait_minutes} daqiqadan keyin qayta urinib ko'ring."
+            _(
+                "Bu raqamga %(limit_minutes)s daqiqa ichida ko'pi bilan %(limit_count)s ta SMS yuborish mumkin. "
+                "%(wait_minutes)s daqiqadan keyin qayta urinib ko'ring."
+            )
+            % {
+                "limit_minutes": limit_minutes,
+                "limit_count": limit_count,
+                "wait_minutes": wait_minutes,
+            }
         )
 
     # 2. Har SMS dan keyin 2 daqiqa (120 soniya) kutish limiti
@@ -94,9 +102,10 @@ def send_otp(phone: str, ip: str | None = None) -> PhoneOTP:
     wait_sec = get_resend_wait_seconds(phone)
     if wait_sec > 0:
         mins, secs = divmod(wait_sec, 60)
-        wait_label = f"{mins}:{secs:02d}" if mins else f"{secs} soniya"
+        wait_label = f"{mins}:{secs:02d}" if mins else _("%(secs)s soniya") % {"secs": secs}
         raise ValidationError(
-            f"Kod allaqachon yuborilgan. {wait_label}dan keyin qayta urinib ko'ring."
+            _("Kod allaqachon yuborilgan. %(wait_label)sdan keyin qayta urinib ko'ring.")
+            % {"wait_label": wait_label}
         )
 
     code = generate_otp_code()
@@ -188,9 +197,9 @@ def verify_otp_code(phone: str, code: str, ip: str | None = None) -> PhoneOTP:
     phone = normalize_phone(phone)
     otp = PhoneOTP.objects.filter(phone=phone, is_used=False).order_by("-created_at").first()
     if otp is None:
-        raise ValidationError("Tasdiqlash kodi topilmadi. Avval kod so'rang.")
+        raise ValidationError(_("Tasdiqlash kodi topilmadi. Avval kod so'rang."))
     if otp.is_expired():
-        raise ValidationError("Kod muddati tugagan. Yangi kod so'rang.")
+        raise ValidationError(_("Kod muddati tugagan. Yangi kod so'rang."))
 
     max_attempts = getattr(settings, "SMS_OTP_MAX_ATTEMPTS", 5)
     block_minutes = getattr(settings, "SMS_OTP_BLOCK_MINUTES", 30)
@@ -200,7 +209,8 @@ def verify_otp_code(phone: str, code: str, ip: str | None = None) -> PhoneOTP:
         otp.save(update_fields=["is_used"])
         block_ip_for_otp(ip, minutes=block_minutes)
         raise ValidationError(
-            f"Urinishlar soni tugadi. IP manzilingiz {block_minutes} daqiqaga bloklandi."
+            _("Urinishlar soni tugadi. IP manzilingiz %(minutes)s daqiqaga bloklandi.")
+            % {"minutes": block_minutes}
         )
 
     if otp.code != (code or "").strip():
@@ -212,10 +222,13 @@ def verify_otp_code(phone: str, code: str, ip: str | None = None) -> PhoneOTP:
             otp.save(update_fields=["attempts", "is_used"])
             block_ip_for_otp(ip, minutes=block_minutes)
             raise ValidationError(
-                f"Urinishlar soni tugadi. IP manzilingiz {block_minutes} daqiqaga bloklandi."
+                _("Urinishlar soni tugadi. IP manzilingiz %(minutes)s daqiqaga bloklandi.")
+                % {"minutes": block_minutes}
             )
         otp.save(update_fields=["attempts"])
-        raise ValidationError(f"Kod noto'g'ri. Qolgan urinishlar: {remaining}")
+        raise ValidationError(
+            _("Kod noto'g'ri. Qolgan urinishlar: %(remaining)s") % {"remaining": remaining}
+        )
 
     otp.is_used = True
     otp.save(update_fields=["is_used"])
@@ -237,15 +250,15 @@ def complete_registration(
     last_name = (last_name or "").strip()
 
     if not first_name or not last_name:
-        raise ValidationError("Iltimos, ism va familiyangizni to'liq kiriting.")
+        raise ValidationError(_("Iltimos, ism va familiyangizni to'liq kiriting."))
     if not accept_terms:
         raise ValidationError(
-            "Ro'yxatdan o'tish uchun Maxfiylik siyosati va Foydalanish shartlariga rozilik bildiring."
+            _("Ro'yxatdan o'tish uchun Maxfiylik siyosati va Foydalanish shartlariga rozilik bildiring.")
         )
 
     existing = User.objects.filter(phone=phone).first()
     if existing and (existing.is_staff or existing.is_superuser):
-        raise ValidationError("Bu telefon raqam bilan ushbu saytga kirish mumkin emas.")
+        raise ValidationError(_("Bu telefon raqam bilan ushbu saytga kirish mumkin emas."))
 
     user, created = register_or_get_user(
         phone=phone,
@@ -274,7 +287,7 @@ def verify_otp_and_login(request, phone: str, code: str, full_name: str = "", re
         session=request.session,
     )
     if user.is_staff or user.is_superuser:
-        raise ValidationError("Bu telefon raqam bilan ushbu saytga kirish mumkin emas.")
+        raise ValidationError(_("Bu telefon raqam bilan ushbu saytga kirish mumkin emas."))
     login(request, user, backend="apps.accounts.backends.CustomerAuthBackend")
     request.session["_site_role"] = getattr(request, "site_role", "public")
     return user, created

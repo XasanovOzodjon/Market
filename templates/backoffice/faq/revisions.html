@@ -1,6 +1,7 @@
 {% extends "backoffice/base.html" %}
-{% block title %}Versiyalar tarixi — KeshbekAdmin{% endblock %}
-{% block page_title %}Versiyalar tarixi{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Versiyalar tarixi — KeshbekAdmin" %}{% endblock %}
+{% block page_title %}{% trans "Versiyalar tarixi" %}{% endblock %}
 {% block content %}
 {% include "backoffice/faq/_subnav.html" with can_create=False %}
 
@@ -11,14 +12,14 @@
       <h2 class="font-bold text-slate-900">{{ item.question_uz }}</h2>
     </div>
     <a href="{% url 'backoffice:faq_item_edit' item.pk %}" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
-      Tahrirlashga qaytish
+      {% trans "Tahrirlashga qaytish" %}
     </a>
   </div>
 
   {% if diff_rev %}
     <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 space-y-2">
-      <div class="text-xs font-bold text-slate-300">Farq: v{{ diff_rev.number }} &rarr; joriy</div>
-      <pre class="text-xs overflow-x-auto whitespace-pre-wrap font-mono leading-relaxed">{% if selected_diff %}{{ selected_diff }}{% else %}Matn farqi yo'q.{% endif %}</pre>
+      <div class="text-xs font-bold text-slate-300">{% blocktrans with num=diff_rev.number %}Farq: v{{ num }} → joriy{% endblocktrans %}</div>
+      <pre class="text-xs overflow-x-auto whitespace-pre-wrap font-mono leading-relaxed">{% if selected_diff %}{{ selected_diff }}{% else %}{% trans "Matn farqi yo'q." %}{% endif %}</pre>
     </div>
   {% endif %}
 
@@ -26,11 +27,11 @@
     <table class="w-full text-sm text-left">
       <thead class="text-xs text-slate-500 border-b border-slate-100">
         <tr>
-          <th class="py-2">Versiya</th>
-          <th class="py-2">Izoh</th>
-          <th class="py-2">Kim</th>
-          <th class="py-2">Vaqt</th>
-          <th class="py-2 text-right">Amal</th>
+          <th class="py-2">{% trans "Versiya" %}</th>
+          <th class="py-2">{% trans "Izoh" %}</th>
+          <th class="py-2">{% trans "Kim" %}</th>
+          <th class="py-2">{% trans "Vaqt" %}</th>
+          <th class="py-2 text-right">{% trans "Amal" %}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
@@ -41,13 +42,13 @@
             <td class="py-3 text-xs">{{ rev.changed_by.phone|default:"-" }}</td>
             <td class="py-3 text-xs text-slate-500">{{ rev.created_at|date:"d.m.Y H:i:s" }}</td>
             <td class="py-3 text-right space-x-2 text-xs">
-              <a href="?diff={{ rev.pk }}" class="font-bold text-violet-700 hover:underline">Farq (diff)</a>
+              <a href="?diff={{ rev.pk }}" class="font-bold text-violet-700 hover:underline">{% trans "Farq (diff)" %}</a>
               {% if can_edit and not forloop.first %}
                 <form method="post" class="inline">
                   {% csrf_token %}
                   <input type="hidden" name="restore_revision_id" value="{{ rev.pk }}" />
                   <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold">
-                    Tiklash
+                    {% trans "Tiklash" %}
                   </button>
                 </form>
               {% endif %}

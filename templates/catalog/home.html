@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% load humanize %}
-{% block title %}KeshbekMarket — Xaridingizdan 100% Keshbek{% endblock %}
+{% load humanize i18n %}
+{% block title %}{% trans "KeshbekMarket — Xaridingizdan 100% Keshbek" %}{% endblock %}
 {% block content %}
 
 <!-- Split Hero Showcase -->
 <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
-  <div class="lg:col-span-2 rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-600 text-white p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[270px] shadow-lg shadow-brand-600/20">
+  <div class="lg:col-span-2 rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-600 text-white p-5 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[220px] sm:min-h-[270px] shadow-lg shadow-brand-600/20">
     <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
     <div class="absolute -bottom-20 right-10 w-56 h-56 rounded-full bg-indigo-400/20 blur-2xl pointer-events-none"></div>
 
@@ -13,23 +13,23 @@
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold mb-4">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <button type="button" onclick="openRegionModal()" class="hover:underline">
-          {% if current_region %}{{ current_region.name }} uchun ochiq marketlar{% else %}Butun O'zbekiston bo'yicha marketlar{% endif %} &bull; O'zgartirish
+          {% if current_region %}{% trans current_region.name as reg_name %}{% blocktrans with region=reg_name %}{{ region }} uchun ochiq marketlar{% endblocktrans %}{% else %}{% trans "Butun O'zbekiston bo'yicha marketlar" %}{% endif %} &bull; {% trans "O'zgartirish" %}
         </button>
       </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
-        Sifatli tovarlar va xaridingizdan 100% gacha keshbek
+        {% trans "Sifatli tovarlar va xaridingizdan 100% gacha keshbek" %}
       </h1>
       <p class="text-white/85 text-sm sm:text-base mb-6 leading-relaxed">
-        Do'stlaringizni taklif qiling, keshbek paketlaridan 10% bonus jamg'aring va paket narxining 100% igacha balansdan to'lang.
+        {% trans "Do'stlaringizni taklif qiling, keshbek paketlaridan 10% bonus jamg'aring va paket narxining 100% igacha balansdan to'lang." %}
       </p>
     </div>
 
-    <div class="relative z-10 flex flex-wrap gap-3">
-      <a href="{% url 'catalog:catalog_list' %}" class="px-6 py-3 rounded-xl bg-white text-brand-700 font-bold text-sm hover:bg-slate-100 shadow-sm transition">
-        Katalogni ochish
+    <div class="relative z-10 flex flex-wrap gap-2.5 sm:gap-3">
+      <a href="{% url 'catalog:catalog_list' %}" class="flex-1 sm:flex-initial text-center px-5 sm:px-6 py-3 rounded-xl bg-white text-brand-700 font-bold text-xs sm:text-sm hover:bg-slate-100 shadow-sm transition">
+        {% trans "Katalogni ochish" %}
       </a>
-      <a href="{% url 'catalog:catalog_list' %}?packages=1" class="px-6 py-3 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600 shadow-sm transition">
-        Keshbek paketlari (10%)
+      <a href="{% url 'catalog:catalog_list' %}?packages=1" class="flex-1 sm:flex-initial text-center px-5 sm:px-6 py-3 rounded-xl bg-emerald-500 text-white font-bold text-xs sm:text-sm hover:bg-emerald-600 shadow-sm transition">
+        {% trans "Keshbek paketlari (10%)" %}
       </a>
     </div>
   </div>
@@ -40,43 +40,43 @@
       <div class="flex items-start justify-between gap-3">
         <div>
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold mb-2">BTS Pochta</span>
-          <h3 class="font-bold text-base text-slate-900">Tezkor yetkazib berish</h3>
-          <p class="text-xs text-slate-500 mt-1">Viloyatingiz bo'yicha aniq pochta tarifi va treking nazorati</p>
+          <h3 class="font-bold text-base text-slate-900">{% trans "Tezkor yetkazib berish" %}</h3>
+          <p class="text-xs text-slate-500 mt-1">{% trans "Viloyatingiz bo'yicha aniq pochta tarifi va treking nazorati" %}</p>
         </div>
         <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
         </div>
       </div>
       <button type="button" onclick="openRegionModal()" class="mt-3 text-left text-xs font-bold text-brand-600 hover:underline">
-        Hududni tekshirish &rarr;
+        {% trans "Hududni tekshirish" %} &rarr;
       </button>
     </div>
 
     <a href="{% url 'catalog:catalog_list' %}?packages=1" class="rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 text-white p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition group">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 text-[11px] font-bold mb-2">100% Keshbek</span>
-          <h3 class="font-bold text-base">Xaridingizdan 100% ni Keshbek sifatida oling</h3>
-          <p class="text-xs text-slate-300 mt-1">Keshbek paketlarini tanlang va bonuslaringizdan to'liq foydalaning</p>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 text-[11px] font-bold mb-2">{% trans "100% Keshbek" %}</span>
+          <h3 class="font-bold text-base">{% trans "Xaridingizdan 100% ni Keshbek sifatida oling" %}</h3>
+          <p class="text-xs text-slate-300 mt-1">{% trans "Keshbek paketlarini tanlang va bonuslaringizdan to'liq foydalaning" %}</p>
         </div>
         <div class="w-11 h-11 rounded-2xl bg-white/10 text-emerald-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 10v-1"/></svg>
         </div>
       </div>
-      <span class="mt-3 text-xs font-bold text-emerald-300 group-hover:underline">Paketlarni ko'rish &rarr;</span>
+      <span class="mt-3 text-xs font-bold text-emerald-300 group-hover:underline">{% trans "Paketlarni ko'rish" %} &rarr;</span>
     </a>
   </div>
 </section>
 
 <!-- Value Props -->
-<section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
-  <div class="bg-white rounded-2xl p-4 border border-slate-200/70 flex items-center gap-3">
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-8 sm:mb-10">
+  <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/70 flex items-center gap-2.5 sm:gap-3">
     <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
     </div>
     <div>
-      <div class="text-xs font-bold text-slate-900">To'g'ridan-to'g'ri narx</div>
-      <div class="text-[11px] text-slate-500">Vositachisiz arzon</div>
+      <div class="text-xs font-bold text-slate-900">{% trans "To'g'ridan-to'g'ri narx" %}</div>
+      <div class="text-[11px] text-slate-500">{% trans "Vositachisiz arzon" %}</div>
     </div>
   </div>
   <div class="bg-white rounded-2xl p-4 border border-slate-200/70 flex items-center gap-3">
@@ -84,8 +84,8 @@
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 10v-1"/></svg>
     </div>
     <div>
-      <div class="text-xs font-bold text-slate-900">10% Keshbek</div>
-      <div class="text-[11px] text-slate-500">Paket narxigacha 100%</div>
+      <div class="text-xs font-bold text-slate-900">{% trans "10% Keshbek" %}</div>
+      <div class="text-[11px] text-slate-500">{% trans "Paket narxigacha 100%" %}</div>
     </div>
   </div>
   <div class="bg-white rounded-2xl p-4 border border-slate-200/70 flex items-center gap-3">
@@ -93,7 +93,7 @@
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
     </div>
     <div>
-      <div class="text-xs font-bold text-slate-900">Qulay to'lovlar</div>
+      <div class="text-xs font-bold text-slate-900">{% trans "Qulay to'lovlar" %}</div>
       <div class="text-[11px] text-slate-500">Click, Payme, Uzum</div>
     </div>
   </div>
@@ -102,26 +102,26 @@
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 15v-1a4 4 0 00-4-4H8m0 0l3 3m-3-3l3-3"/></svg>
     </div>
     <div>
-      <div class="text-xs font-bold text-slate-900">7 kun qaytarish</div>
-      <div class="text-[11px] text-slate-500">Xavfsiz xarid kafolati</div>
+      <div class="text-xs font-bold text-slate-900">{% trans "7 kun qaytarish" %}</div>
+      <div class="text-[11px] text-slate-500">{% trans "Xavfsiz xarid kafolati" %}</div>
     </div>
   </div>
 </section>
 
 <!-- Cashback Packages -->
 {% if cashback_packages %}
-<section class="mb-10 bg-gradient-to-br from-emerald-50 via-white to-teal-50 border border-emerald-200/80 rounded-3xl p-5 sm:p-7">
+<section class="mb-8 sm:mb-10 bg-gradient-to-br from-emerald-50 via-white to-teal-50 border border-emerald-200/80 rounded-3xl p-4 sm:p-7">
   <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
     <div>
-      <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold mb-1.5">MAXSUS TAKLIF</span>
-      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Keshbek paketlari (10% bonus)</h2>
-      <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Taklif qilingan do'st paket xarid qilsa — 10% keshbek olasiz va uni to'liq paket xaridiga sarflaysiz.</p>
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold mb-1.5">{% trans "MAXSUS TAKLIF" %}</span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">{% trans "Keshbek paketlari (10% bonus)" %}</h2>
+      <p class="text-xs sm:text-sm text-slate-600 mt-0.5">{% trans "Taklif qilingan do'st paket xarid qilsa — 10% keshbek olasiz va uni to'liq paket xaridiga sarflaysiz." %}</p>
     </div>
     <a href="{% url 'catalog:catalog_list' %}?packages=1" class="px-4 py-2 rounded-xl bg-white border border-emerald-200 text-emerald-700 text-xs font-bold hover:bg-emerald-600 hover:text-white transition">
-      Barchasi &rarr;
+      {% trans "Barchasi" %} &rarr;
     </a>
   </div>
-  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
     {% for product in cashback_packages %}
       {% include "catalog/_product_card.html" %}
     {% endfor %}
@@ -135,12 +135,12 @@
   <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
     <div>
       <h2 class="text-xl font-extrabold text-slate-900">
-        {% if current_region %}{{ current_region.name }}da ochiq marketlar{% else %}Ochiq marketlar{% endif %}
+        {% if current_region %}{% trans current_region.name as reg_name %}{% blocktrans with region=reg_name %}{{ region }}da ochiq marketlar{% endblocktrans %}{% else %}{% trans "Ochiq marketlar" %}{% endif %}
       </h2>
-      <p class="text-xs text-slate-500">Hududingizga yetkazib berish kafolatlangan do'konlar</p>
+      <p class="text-xs text-slate-500">{% trans "Hududingizga yetkazib berish kafolatlangan do'konlar" %}</p>
     </div>
     <button type="button" onclick="openRegionModal()" class="text-xs font-bold text-brand-600 hover:underline">
-      Hududni almashtirish
+      {% trans "Hududni almashtirish" %}
     </button>
   </div>
   <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -152,7 +152,7 @@
         <div class="font-bold text-sm text-slate-900 truncate w-full">{{ shop.name }}</div>
         <span class="mt-1.5 inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold
           {% if shop.delivers_everywhere %}bg-emerald-50 text-emerald-700{% else %}bg-brand-50 text-brand-700{% endif %}">
-          {% if shop.delivers_everywhere %}Butun O'zbekiston{% else %}Hududiy market{% endif %}
+          {% if shop.delivers_everywhere %}{% trans "Butun O'zbekiston" %}{% else %}{% trans "Hududiy market" %}{% endif %}
         </span>
       </a>
     {% endfor %}
@@ -163,11 +163,11 @@
 <!-- Products Grid -->
 <section>
   <div class="flex items-center justify-between mb-4">
-    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Mashhur tovarlar</h2>
-    <a href="{% url 'catalog:catalog_list' %}" class="text-sm text-brand-600 font-bold hover:underline">Barchasini ko'rish &rarr;</a>
+    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">{% trans "Mashhur tovarlar" %}</h2>
+    <a href="{% url 'catalog:catalog_list' %}" class="text-sm text-brand-600 font-bold hover:underline">{% trans "Barchasini ko'rish" %} &rarr;</a>
   </div>
   {% if products %}
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
       {% for product in products %}
         {% include "catalog/_product_card.html" %}
       {% endfor %}
@@ -175,10 +175,10 @@
   {% else %}
     <div class="bg-white border border-slate-200 rounded-3xl p-12 text-center space-y-3">
       <div class="text-slate-600 font-semibold">
-        {% if current_region %}{{ current_region.name }} hududida hozircha ochiq tovarlar topilmadi.{% else %}Hozircha tovarlar qo'shilmagan.{% endif %}
+        {% if current_region %}{% trans current_region.name as reg_name %}{% blocktrans with region=reg_name %}{{ region }} hududida hozircha ochiq tovarlar topilmadi.{% endblocktrans %}{% else %}{% trans "Hozircha tovarlar qo'shilmagan." %}{% endif %}
       </div>
       <button type="button" onclick="openRegionModal()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700">
-        Boshqa hududni ko'rish
+        {% trans "Boshqa hududni ko'rish" %}
       </button>
     </div>
   {% endif %}

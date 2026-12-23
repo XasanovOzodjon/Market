@@ -4,6 +4,7 @@ from datetime import timedelta
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 
 def gen_code():
@@ -24,7 +25,7 @@ class UserManager(BaseUserManager):
 
     def _create_user(self, phone, username, password, **extra_fields):
         if not phone:
-            raise ValueError("Telefon raqam kiritilishi shart")
+            raise ValueError(_("Telefon raqam kiritilishi shart"))
         phone = normalize_phone(phone)
         if not username:
             username = f"u_{re.sub(r'\D', '', phone)}"
@@ -55,34 +56,34 @@ class User(AbstractUser):
     GENDER_MALE = "male"
     GENDER_FEMALE = "female"
     GENDER_CHOICES = [
-        (GENDER_MALE, "Erkak"),
-        (GENDER_FEMALE, "Ayol"),
+        (GENDER_MALE, _("Erkak")),
+        (GENDER_FEMALE, _("Ayol")),
     ]
 
-    phone = models.CharField("Telefon", max_length=20, unique=True)
+    phone = models.CharField(_("Telefon"), max_length=20, unique=True)
     avatar = models.ImageField(
-        "Profil rasmi", upload_to="avatars/", null=True, blank=True
+        _("Profil rasmi"), upload_to="avatars/", null=True, blank=True
     )
     passport_series = models.CharField(
-        "Pasport seriyasi", max_length=20, blank=True
+        _("Pasport seriyasi"), max_length=20, blank=True
     )
     birth_date = models.DateField(
-        "Tug'ilgan kun", null=True, blank=True
+        _("Tug'ilgan kun"), null=True, blank=True
     )
-    address = models.CharField("Manzil", max_length=255, blank=True)
-    work_address = models.CharField("Ish manzili", max_length=255, blank=True)
+    address = models.CharField(_("Manzil"), max_length=255, blank=True)
+    work_address = models.CharField(_("Ish manzili"), max_length=255, blank=True)
     gender = models.CharField(
-        "Jins", max_length=10, choices=GENDER_CHOICES, blank=True
+        _("Jins"), max_length=10, choices=GENDER_CHOICES, blank=True
     )
     region = models.ForeignKey(
         "shops.Region",
         null=True,
         blank=True,
         on_delete=models.SET_NULL,
-        verbose_name="Viloyat",
+        verbose_name=_("Viloyat"),
     )
     referral_code = models.CharField(
-        "Taklif kodi", max_length=12, unique=True, default=gen_code
+        _("Taklif kodi"), max_length=12, unique=True, default=gen_code
     )
     referred_by = models.ForeignKey(
         "self",
@@ -90,7 +91,7 @@ class User(AbstractUser):
         blank=True,
         on_delete=models.SET_NULL,
         related_name="invited_users",
-        verbose_name="Kim taklif qilgan",
+        verbose_name=_("Kim taklif qilgan"),
     )
     partner = models.ForeignKey(
         "partners.Partner",
@@ -98,16 +99,16 @@ class User(AbstractUser):
         blank=True,
         on_delete=models.SET_NULL,
         related_name="customers",
-        verbose_name="Partnyor",
+        verbose_name=_("Partnyor"),
     )
     terms_accepted_at = models.DateTimeField(
-        "Shartlar qabul qilingan vaqt", null=True, blank=True
+        _("Shartlar qabul qilingan vaqt"), null=True, blank=True
     )
     terms_accepted_ip = models.GenericIPAddressField(
-        "Shartlar qabul qilingan IP", null=True, blank=True
+        _("Shartlar qabul qilingan IP"), null=True, blank=True
     )
     terms_user_agent = models.CharField(
-        "Qurilma / Brauzer", max_length=300, blank=True
+        _("Qurilma / Brauzer"), max_length=300, blank=True
     )
 
     objects = UserManager()
@@ -116,8 +117,8 @@ class User(AbstractUser):
     REQUIRED_FIELDS = ["username"]
 
     class Meta:
-        verbose_name = "Foydalanuvchi"
-        verbose_name_plural = "Foydalanuvchilar"
+        verbose_name = _("Foydalanuvchi")
+        verbose_name_plural = _("Foydalanuvchilar")
 
     def save(self, *args, **kwargs):
         if self.phone:
@@ -140,8 +141,8 @@ class PhoneOTP(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
-        verbose_name = "SMS kod"
-        verbose_name_plural = "SMS kodlar"
+        verbose_name = _("SMS kod")
+        verbose_name_plural = _("SMS kodlar")
 
     def is_expired(self) -> bool:
         return timezone.now() > self.expires_at
@@ -154,10 +155,10 @@ class PhoneOTP(models.Model):
 class OTPBlockedIP(models.Model):
     """OTP urinishlari tugagandan keyin vaqtincha bloklangan IP manzillar."""
 
-    ip = models.GenericIPAddressField("IP manzil", db_index=True)
-    blocked_until = models.DateTimeField("Blok tugash vaqti", db_index=True)
+    ip = models.GenericIPAddressField(_("IP manzil"), db_index=True)
+    blocked_until = models.DateTimeField(_("Blok tugash vaqti"), db_index=True)
     reason = models.CharField(
-        "Sabab",
+        _("Sabab"),
         max_length=120,
         default="SMS kod urinishlari limiti tugadi",
     )
@@ -165,8 +166,8 @@ class OTPBlockedIP(models.Model):
 
     class Meta:
         ordering = ["-blocked_until"]
-        verbose_name = "Bloklangan IP (OTP)"
-        verbose_name_plural = "Bloklangan IPlar (OTP)"
+        verbose_name = _("Bloklangan IP (OTP)")
+        verbose_name_plural = _("Bloklangan IPlar (OTP)")
 
     def is_active(self) -> bool:
         return self.blocked_until > timezone.now()

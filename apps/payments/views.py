@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from apps.orders.models import Order
@@ -45,7 +46,7 @@ def payment_start(request, order_id):
         )
         # Agar user boshqa provayder tanlagan bo'lsa, Payment yozuvida provayder nomini saqlash:
         Payment.objects.filter(transaction_id=tx_id).update(provider=provider)
-        messages.success(request, f"Buyurtma #{order.pk} to'lovi tasdiqlandi!")
+        messages.success(request, _("Buyurtma #%(id)s to'lovi tasdiqlandi!") % {"id": order.pk})
         return redirect("orders:order_detail", order_id=order.pk)
 
     return render(
@@ -72,7 +73,7 @@ def payment_webhook(request, provider):
     transaction_id = payload.get("transaction_id") or payload.get("click_trans_id") or payload.get("id") or ""
 
     if not order_id or amount is None or not transaction_id:
-        return JsonResponse({"ok": False, "error": "Majburiy maydonlar yetishmaydi."}, status=400)
+        return JsonResponse({"ok": False, "error": _("Majburiy maydonlar yetishmaydi.")}, status=400)
 
     try:
         payment, order = process_payment_webhook(
@@ -94,7 +95,7 @@ def payment_webhook(request, provider):
     except PermissionDenied as exc:
         return JsonResponse({"ok": False, "error": str(exc)}, status=403)
     except Order.DoesNotExist:
-        return JsonResponse({"ok": False, "error": "Buyurtma topilmadi."}, status=404)
+        return JsonResponse({"ok": False, "error": _("Buyurtma topilmadi.")}, status=404)
     except (ValidationError, ValueError) as exc:
         msg = getattr(exc, "message", str(exc))
         return JsonResponse({"ok": False, "error": msg}, status=400)

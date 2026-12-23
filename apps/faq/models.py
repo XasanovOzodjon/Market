@@ -1,25 +1,27 @@
 from django.conf import settings
 from django.db import models, transaction
+from django.utils.translation import gettext_lazy as _
 
 
 class Audience(models.TextChoices):
-    CUSTOMER = "customer", "Mijoz"
-    PARTNER = "partner", "Partnyor"
-    BOTH = "both", "Ikkalasi"
+    CUSTOMER = "customer", _("Mijoz")
+    PARTNER = "partner", _("Partnyor")
+    BOTH = "both", _("Ikkalasi")
 
 
 class FaqCategory(models.Model):
     slug = models.SlugField(unique=True)
     title_uz = models.CharField(max_length=150)
     title_ru = models.CharField(max_length=150, blank=True)
+    title_en = models.CharField(max_length=150, blank=True)
     audience = models.CharField(max_length=10, choices=Audience.choices, default=Audience.CUSTOMER)
     order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
 
     class Meta:
         ordering = ["order", "title_uz"]
-        verbose_name = "FAQ bo'limi"
-        verbose_name_plural = "FAQ bo'limlari"
+        verbose_name = _("FAQ bo'limi")
+        verbose_name_plural = _("FAQ bo'limlari")
 
     def __str__(self):
         return self.title_uz
@@ -27,16 +29,18 @@ class FaqCategory(models.Model):
 
 class FaqItem(models.Model):
     class Status(models.TextChoices):
-        DRAFT = "draft", "Qoralama"
-        PUBLISHED = "published", "E'lon qilingan"
-        ARCHIVED = "archived", "Arxiv"
+        DRAFT = "draft", _("Qoralama")
+        PUBLISHED = "published", _("E'lon qilingan")
+        ARCHIVED = "archived", _("Arxiv")
 
     category = models.ForeignKey(FaqCategory, on_delete=models.PROTECT, related_name="items")
     slug = models.SlugField()
     question_uz = models.CharField(max_length=300)
     question_ru = models.CharField(max_length=300, blank=True)
+    question_en = models.CharField(max_length=300, blank=True)
     answer_uz = models.TextField()
     answer_ru = models.TextField(blank=True)
+    answer_en = models.TextField(blank=True)
     audience = models.CharField(max_length=10, choices=Audience.choices, default=Audience.CUSTOMER)
     order = models.PositiveIntegerField(default=0)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)
@@ -58,8 +62,8 @@ class FaqItem(models.Model):
     class Meta:
         ordering = ["order", "question_uz"]
         constraints = [models.UniqueConstraint(fields=["category", "slug"], name="faq_item_category_slug_uniq")]
-        verbose_name = "Savol-javob"
-        verbose_name_plural = "Savol-javoblar"
+        verbose_name = _("Savol-javob")
+        verbose_name_plural = _("Savol-javoblar")
 
     def __str__(self):
         return self.question_uz
@@ -77,8 +81,10 @@ class FaqItem(models.Model):
                 "slug": self.slug,
                 "question_uz": self.question_uz,
                 "question_ru": self.question_ru,
+                "question_en": self.question_en,
                 "answer_uz": self.answer_uz,
                 "answer_ru": self.answer_ru,
+                "answer_en": self.answer_en,
                 "audience": self.audience,
                 "order": self.order,
                 "status": self.status,

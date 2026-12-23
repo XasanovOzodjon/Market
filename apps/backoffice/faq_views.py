@@ -9,6 +9,7 @@ from django.db.models import Count, Q, Sum
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.faq.models import Audience, FaqCategory, FaqFeedback, FaqItem, FaqItemRevision, FaqSearchLog
@@ -120,7 +121,7 @@ def faq_item_list(request):
             qs = FaqItem.objects.filter(pk__in=ids)
             if action == "publish":
                 if not user_has_perm(request.user, "faq", "publish"):
-                    messages.error(request, "E'lon qilish uchun ruxsatingiz yo'q.")
+                    messages.error(request, _("E'lon qilish uchun ruxsatingiz yo'q."))
                 else:
                     count = 0
                     for item in qs:
@@ -130,7 +131,7 @@ def faq_item_list(request):
                         item.save()
                         count += 1
                     log_audit(request, action="faq_bulk_publish", object_type="faq_item", changes={"ids": ids, "count": count})
-                    messages.success(request, f"{count} ta savol e'lon qilindi.")
+                    messages.success(request, _("%(count)s ta savol e'lon qilindi.") % {"count": count})
             elif action == "draft":
                 count = 0
                 for item in qs:
@@ -140,7 +141,7 @@ def faq_item_list(request):
                     item.save()
                     count += 1
                 log_audit(request, action="faq_bulk_draft", object_type="faq_item", changes={"ids": ids, "count": count})
-                messages.info(request, f"{count} ta savol qoralamaga qaytarildi.")
+                messages.info(request, _("%(count)s ta savol qoralamaga qaytarildi.") % {"count": count})
             elif action == "archive":
                 count = 0
                 for item in qs:
@@ -150,15 +151,15 @@ def faq_item_list(request):
                     item.save()
                     count += 1
                 log_audit(request, action="faq_bulk_archive", object_type="faq_item", changes={"ids": ids, "count": count})
-                messages.warning(request, f"{count} ta savol arxivlandi.")
+                messages.warning(request, _("%(count)s ta savol arxivlandi.") % {"count": count})
             elif action == "pin":
                 count = qs.update(is_pinned=True)
                 log_audit(request, action="faq_bulk_pin", object_type="faq_item", changes={"ids": ids})
-                messages.success(request, f"{count} ta savol yuqoriga qadaldi.")
+                messages.success(request, _("%(count)s ta savol yuqoriga qadaldi.") % {"count": count})
             elif action == "unpin":
                 count = qs.update(is_pinned=False)
                 log_audit(request, action="faq_bulk_unpin", object_type="faq_item", changes={"ids": ids})
-                messages.info(request, f"{count} ta savol qadashdan olindi.")
+                messages.info(request, _("%(count)s ta savol qadashdan olindi.") % {"count": count})
         return redirect(request.get_full_path())
 
     qs = FaqItem.objects.select_related("category").annotate(rev_count=Count("revisions"))
@@ -236,8 +237,10 @@ def faq_item_edit(request, item_id=None):
         category = get_object_or_404(FaqCategory, pk=cat_id)
         question_uz = request.POST.get("question_uz", "").strip()
         question_ru = request.POST.get("question_ru", "").strip()
+        question_en = request.POST.get("question_en", "").strip()
         answer_uz = request.POST.get("answer_uz", "").strip()
         answer_ru = request.POST.get("answer_ru", "").strip()
+        answer_en = request.POST.get("answer_en", "").strip()
         raw_slug = request.POST.get("slug", "").strip()
         audience = request.POST.get("audience", Audience.CUSTOMER)
         order_raw = request.POST.get("order", "0").strip()
@@ -246,10 +249,10 @@ def faq_item_edit(request, item_id=None):
         change_note = request.POST.get("change_note", "").strip()[:300]
 
         if not question_uz or not answer_uz:
-            messages.error(request, "O'zbekcha savol va javob matni kiritilishi shart.")
+            messages.error(request, _("O'zbekcha savol va javob matni kiritilishi shart."))
         else:
             if status == FaqItem.Status.PUBLISHED and not can_publish:
-                messages.warning(request, "E'lon qilish huquqingiz yo'q — qoralama sifatida saqlandi.")
+                messages.warning(request, _("E'lon qilish huquqingiz yo'q — qoralama sifatida saqlandi."))
                 status = FaqItem.Status.DRAFT
 
             old_snapshot = None
@@ -267,8 +270,10 @@ def faq_item_edit(request, item_id=None):
             item.slug = _unique_item_slug(category, raw_slug, question_uz, exclude_pk=item.pk)
             item.question_uz = question_uz
             item.question_ru = question_ru
+            item.question_en = question_en
             item.answer_uz = answer_uz
             item.answer_ru = answer_ru
+            item.answer_en = answer_en
             item.audience = audience if audience in Audience.values else Audience.CUSTOMER
             item.order = int(order_raw) if order_raw.isdigit() else 0
             item.status = status if status in FaqItem.Status.values else FaqItem.Status.DRAFT
@@ -281,9 +286,10 @@ def faq_item_edit(request, item_id=None):
             related_ids = [int(i) for i in request.POST.getlist("related") if str(i).isdigit() and int(i) != item.pk]
             item.related.set(FaqItem.objects.filter(pk__in=related_ids))
 
-            _, unknown_uz = render_faq_answer(item.answer_uz, faq_vars)
-            _, unknown_ru = render_faq_answer(item.answer_ru, faq_vars)
-            unknown_all = sorted(unknown_uz | unknown_ru)
+            _html_uz, unknown_uz = render_faq_answer(item.answer_uz, faq_vars)
+            _html_ru, unknown_ru = render_faq_answer(item.answer_ru, faq_vars)
+            _html_en, unknown_en = render_faq_answer(item.answer_en, faq_vars)
+            unknown_all = sorted(unknown_uz | unknown_ru | unknown_en)
 
             log_audit(
                 request,
@@ -293,11 +299,12 @@ def faq_item_edit(request, item_id=None):
                 object_repr=item.question_uz[:120],
                 changes={"old": old_snapshot, "status": item.status, "note": change_note},
             )
-            messages.success(request, "Savol-javob muvaffaqiyatli saqlandi.")
+            messages.success(request, _("Savol-javob muvaffaqiyatli saqlandi."))
             if unknown_all:
                 messages.warning(
                     request,
-                    f"Diqqat: noma'lum o'zgaruvchilar topildi (bo'sh chiqariladi): {', '.join(unknown_all)}",
+                    _("Diqqat: noma'lum o'zgaruvchilar topildi (bo'sh chiqariladi): %(vars)s")
+                    % {"vars": ", ".join(unknown_all)},
                 )
             return redirect("backoffice:faq_item_edit", item_id=item.pk)
 
@@ -352,8 +359,10 @@ def faq_item_revisions(request, item_id: int):
         snap = rev.snapshot or {}
         item.question_uz = snap.get("question_uz", item.question_uz)
         item.question_ru = snap.get("question_ru", "")
+        item.question_en = snap.get("question_en", "")
         item.answer_uz = snap.get("answer_uz", item.answer_uz)
         item.answer_ru = snap.get("answer_ru", "")
+        item.answer_en = snap.get("answer_en", "")
         item.audience = snap.get("audience", item.audience)
         item.order = snap.get("order", item.order)
         item.is_pinned = snap.get("is_pinned", item.is_pinned)
@@ -371,7 +380,7 @@ def faq_item_revisions(request, item_id: int):
             object_repr=item.question_uz[:120],
             changes={"restored_from": rev.number},
         )
-        messages.success(request, f"Savol v{rev.number} versiyasidan muvaffaqiyatli tiklandi.")
+        messages.success(request, _("Savol v%(num)s versiyasidan muvaffaqiyatli tiklandi.") % {"num": rev.number})
         return redirect("backoffice:faq_item_revisions", item_id=item.pk)
 
     selected_diff = ""
@@ -411,7 +420,7 @@ def faq_item_delete(request, item_id: int):
     repr_text = item.question_uz[:120]
     item.delete()
     log_audit(request, action="faq_item_delete", object_type="faq_item", object_id=item_id, object_repr=repr_text)
-    messages.success(request, "Savol o'chirildi.")
+    messages.success(request, _("Savol o'chirildi."))
     return redirect("backoffice:faq_item_list")
 
 
@@ -427,17 +436,19 @@ def faq_category_list(request):
 
         title_uz = request.POST.get("title_uz", "").strip()
         title_ru = request.POST.get("title_ru", "").strip()
+        title_en = request.POST.get("title_en", "").strip()
         raw_slug = request.POST.get("slug", "").strip()
         audience = request.POST.get("audience", Audience.CUSTOMER)
         order_raw = request.POST.get("order", "0").strip()
         is_active = request.POST.get("is_active") in ("1", "on", "true")
 
         if not title_uz:
-            messages.error(request, "Bo'lim nomi kiritilishi shart.")
+            messages.error(request, _("Bo'lim nomi kiritilishi shart."))
         else:
             cat = FaqCategory() if is_new else get_object_or_404(FaqCategory, pk=int(cat_id))
             cat.title_uz = title_uz
             cat.title_ru = title_ru
+            cat.title_en = title_en
             cat.slug = _unique_category_slug(raw_slug, title_uz, exclude_pk=cat.pk)
             cat.audience = audience if audience in Audience.values else Audience.CUSTOMER
             cat.order = int(order_raw) if order_raw.isdigit() else 0
@@ -450,7 +461,7 @@ def faq_category_list(request):
                 object_id=cat.pk,
                 object_repr=cat.title_uz,
             )
-            messages.success(request, "Bo'lim saqlandi.")
+            messages.success(request, _("Bo'lim saqlandi."))
         return redirect("backoffice:faq_categories")
 
     categories = FaqCategory.objects.annotate(
@@ -482,12 +493,16 @@ def faq_category_list(request):
 def faq_category_delete(request, category_id: int):
     cat = get_object_or_404(FaqCategory, pk=category_id)
     if cat.items.exists():
-        messages.error(request, f"«{cat.title_uz}» bo'limida savollar bor — avval ularni boshqa bo'limga ko'chiring yoki o'chiring.")
+        messages.error(
+            request,
+            _("«%(name)s» bo'limida savollar bor — avval ularni boshqa bo'limga ko'chiring yoki o'chiring.")
+            % {"name": cat.title_uz},
+        )
     else:
         name = cat.title_uz
         cat.delete()
         log_audit(request, action="faq_category_delete", object_type="faq_category", object_id=category_id, object_repr=name)
-        messages.success(request, f"«{name}» bo'limi o'chirildi.")
+        messages.success(request, _("«%(name)s» bo'limi o'chirildi.") % {"name": name})
     return redirect("backoffice:faq_categories")
 
 
@@ -535,7 +550,7 @@ def faq_export_csv(request):
     buf.write("\ufeff")
     writer = csv.writer(buf)
     writer.writerow([
-        "ID", "Bo'lim", "Slug", "Savol (UZ)", "Javob (UZ)", "Savol (RU)",
+        "ID", "Bo'lim", "Slug", "Savol (UZ)", "Javob (UZ)", "Savol (RU)", "Javob (RU)", "Savol (EN)", "Javob (EN)",
         "Auditoriya", "Holat", "Qadalgan", "Ko'rishlar", "Foydali (Ha)", "Foydali (Yo'q)", "Yangilangan",
     ])
     for item in FaqItem.objects.select_related("category").order_by("category__order", "order"):
@@ -546,6 +561,9 @@ def faq_export_csv(request):
             item.question_uz,
             item.answer_uz,
             item.question_ru,
+            item.answer_ru,
+            item.question_en,
+            item.answer_en,
             item.get_audience_display(),
             item.get_status_display(),
             "Ha" if item.is_pinned else "Yo'q",
@@ -568,5 +586,5 @@ def faq_run_seed(request):
     out = StringIO()
     call_command("seed_faq", stdout=out)
     log_audit(request, action="faq_run_seed", object_type="faq_item")
-    messages.success(request, out.getvalue().strip() or "FAQ boshlang'ich savollari yuklandi.")
+    messages.success(request, out.getvalue().strip() or _("FAQ boshlang'ich savollari yuklandi."))
     return redirect("backoffice:faq_dashboard")

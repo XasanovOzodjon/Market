@@ -4,6 +4,7 @@ from django.contrib import messages
 from apps.backoffice.decorators import staff_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from apps.orders.models import Order
 from apps.orders.services import mark_delivered, mark_returned, mark_shipped
 from apps.partners.models import Partner, PartnerEarning
@@ -46,35 +47,35 @@ def dashboard_home(request):
                     amount=Decimal(amount),
                     note=note,
                 )
-                messages.success(request, "Reklama xarajati qo'shildi.")
+                messages.success(request, _("Reklama xarajati qo'shildi."))
             except Exception as exc:
-                messages.error(request, f"Xato: {exc}")
+                messages.error(request, _("Xato: %(err)s") % {"err": exc})
             return redirect("dashboard:home")
 
         elif action == "ship_order":
             order = get_object_or_404(Order, pk=request.POST.get("order_id"))
             tracking = request.POST.get("bts_tracking", "")
             mark_shipped(order, tracking=tracking)
-            messages.success(request, f"Buyurtma #{order.pk} yuborildi.")
+            messages.success(request, _("Buyurtma #%(id)s yuborildi.") % {"id": order.pk})
             return redirect("dashboard:home")
 
         elif action == "deliver_order":
             order = get_object_or_404(Order, pk=request.POST.get("order_id"))
             mark_delivered(order)
-            messages.success(request, f"Buyurtma #{order.pk} yetkazildi.")
+            messages.success(request, _("Buyurtma #%(id)s yetkazildi.") % {"id": order.pk})
             return redirect("dashboard:home")
 
         elif action == "return_order":
             order = get_object_or_404(Order, pk=request.POST.get("order_id"))
             mark_returned(order)
-            messages.warning(request, f"Buyurtma #{order.pk} qaytarildi.")
+            messages.warning(request, _("Buyurtma #%(id)s qaytarildi.") % {"id": order.pk})
             return redirect("dashboard:home")
 
         elif action == "approve_partner":
             partner = get_object_or_404(Partner, pk=request.POST.get("partner_id"))
             partner.status = Partner.Status.APPROVED
             partner.save(update_fields=["status"])
-            messages.success(request, f"Partnyor {partner.code} tasdiqlandi.")
+            messages.success(request, _("Partnyor %(code)s tasdiqlandi.") % {"code": partner.code})
             return redirect("dashboard:home")
 
         elif action == "pay_partner_earnings":
@@ -83,7 +84,7 @@ def dashboard_home(request):
                 partner_id=partner_id, status=PartnerEarning.Status.AVAILABLE
             )
             count = mark_earnings_paid(qs)
-            messages.success(request, f"{count} ta partnyor daromadi to'langan deb belgilandi.")
+            messages.success(request, _("%(count)s ta partnyor daromadi to'langan deb belgilandi.") % {"count": count})
             return redirect("dashboard:home")
 
     recent_orders = (

@@ -4,6 +4,7 @@ from django.urls import include, path
 from apps.accounts import views as account_views
 
 urlpatterns = [
+    path("i18n/", include("django.conf.urls.i18n")),
     path("r/<str:code>/", account_views.referral_redirect, name="referral_link"),
     path("p/<str:code>/", account_views.partner_redirect, name="partner_link"),
     path("", include("apps.accounts.urls")),

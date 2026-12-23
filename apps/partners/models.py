@@ -2,6 +2,7 @@ import secrets
 from decimal import Decimal
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 def gen_partner_code():
@@ -10,9 +11,9 @@ def gen_partner_code():
 
 class Partner(models.Model):
     class Status(models.TextChoices):
-        PENDING = "pending", "Ariza ko'rib chiqilmoqda"
-        APPROVED = "approved", "Tasdiqlangan"
-        REJECTED = "rejected", "Rad etilgan"
+        PENDING = "pending", _("Ariza ko'rib chiqilmoqda")
+        APPROVED = "approved", _("Tasdiqlangan")
+        REJECTED = "rejected", _("Rad etilgan")
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -44,10 +45,10 @@ class Partner(models.Model):
 
 class PartnerEarning(models.Model):
     class Status(models.TextChoices):
-        PENDING = "pending", "Kutilmoqda"
-        AVAILABLE = "available", "To'lashga tayyor"
-        PAID = "paid", "To'langan"
-        CANCELLED = "cancelled", "Bekor qilingan"
+        PENDING = "pending", _("Kutilmoqda")
+        AVAILABLE = "available", _("To'lashga tayyor")
+        PAID = "paid", _("To'langan")
+        CANCELLED = "cancelled", _("Bekor qilingan")
 
     partner = models.ForeignKey(
         Partner,

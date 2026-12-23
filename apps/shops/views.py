@@ -1,6 +1,7 @@
 import json
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 from .context_processors import get_current_region
 from .geo import match_region
@@ -39,7 +40,7 @@ def set_region(request):
             {
                 "ok": True,
                 "region_id": selected.pk if selected else None,
-                "region_name": selected.name if selected else "Butun O'zbekiston",
+                "region_name": _(selected.name) if selected else _("Butun O'zbekiston"),
             }
         )
 
@@ -69,7 +70,7 @@ def detect_region(request):
                 "skipped": True,
                 "changed": False,
                 "region_id": current.pk if current else None,
-                "region_name": current.name if current else "Butun O'zbekiston",
+                "region_name": _(current.name) if current else _("Butun O'zbekiston"),
             }
         )
 
@@ -95,7 +96,7 @@ def detect_region(request):
                 "ok": True,
                 "changed": prev_id != region.pk,
                 "region_id": region.pk,
-                "region_name": region.name,
+                "region_name": _(region.name),
             }
         )
 
@@ -104,7 +105,7 @@ def detect_region(request):
             "ok": True,
             "changed": False,
             "region_id": prev_id,
-            "region_name": "Butun O'zbekiston",
+            "region_name": _("Butun O'zbekiston"),
         }
     )
 

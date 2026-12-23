@@ -6,6 +6,7 @@ from django.contrib.auth import login as auth_login
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext as _
 from apps.accounts.models import normalize_phone
 from apps.catalog.models import Product
 from apps.core.models import SiteSettings
@@ -78,7 +79,7 @@ def admin_login(request):
                 object_type="user",
                 object_repr=phone,
             )
-            messages.error(request, "Juda ko'p noto'g'ri urinish. 15 daqiqadan keyin qayta urinib ko'ring.")
+            messages.error(request, _("Juda ko'p noto'g'ri urinish. 15 daqiqadan keyin qayta urinib ko'ring."))
             return render(request, "backoffice/login.html", {"phone": phone}, status=429)
 
         user = authenticate(request, username=phone, password=password)
@@ -90,7 +91,7 @@ def admin_login(request):
                 object_type="user",
                 object_repr=phone,
             )
-            messages.error(request, "Telefon raqam yoki parol noto'g'ri.")
+            messages.error(request, _("Telefon raqam yoki parol noto'g'ri."))
             return render(request, "backoffice/login.html", {"phone": phone}, status=401)
 
         clear_failed_login_attempts(phone, ip, kind="password")
@@ -113,7 +114,7 @@ def admin_login(request):
             )
             messages.error(
                 request,
-                "Bu admin akkauntga 2FA ulanmagan. Superuser yaratishda (`python manage.py createsuperuser`) terminalda ulang.",
+                _("Bu admin akkauntga 2FA ulanmagan. Superuser yaratishda (`python manage.py createsuperuser`) terminalda ulang."),
             )
             return render(request, "backoffice/login.html", {"phone": phone}, status=403)
 
@@ -133,7 +134,7 @@ def admin_2fa_verify(request):
     if not profile.totp_enabled or not profile.totp_secret:
         messages.error(
             request,
-            "2FA ulanmagan. Superuser yaratishda (`python manage.py createsuperuser`) terminalda ulang.",
+            _("2FA ulanmagan. Superuser yaratishda (`python manage.py createsuperuser`) terminalda ulang."),
         )
         return redirect("backoffice:login")
 
@@ -141,14 +142,14 @@ def admin_2fa_verify(request):
     if request.method == "POST":
         if is_login_rate_limited(user.phone, ip, kind="2fa"):
             log_audit(request, actor=user, action="2fa_rate_limited", object_type="user", object_id=user.pk, object_repr=user.phone)
-            messages.error(request, "Juda ko'p noto'g'ri 2FA urinish. 15 daqiqa kuting.")
+            messages.error(request, _("Juda ko'p noto'g'ri 2FA urinish. 15 daqiqa kuting."))
             return render(request, "backoffice/2fa_verify.html", {"user_phone": user.phone}, status=429)
 
         code = request.POST.get("code", "").strip()
         if not verify_totp_code(profile.totp_secret, code):
             record_login_attempt(user.phone, ip, succeeded=False, kind="2fa")
             log_audit(request, actor=user, action="2fa_failed", object_type="user", object_id=user.pk, object_repr=user.phone)
-            messages.error(request, "2FA kodi noto'g'ri.")
+            messages.error(request, _("2FA kodi noto'g'ri."))
             return render(request, "backoffice/2fa_verify.html", {"user_phone": user.phone}, status=401)
 
         clear_failed_login_attempts(user.phone, ip, kind="2fa")
@@ -298,7 +299,7 @@ def site_settings_edit(request):
             object_repr="Sayt sozlamalari",
             changes=changes,
         )
-        messages.success(request, "Sayt sozlamalari saqlandi.")
+        messages.success(request, _("Sayt sozlamalari saqlandi."))
         return redirect("backoffice:settings")
 
     all_products = (

@@ -3,6 +3,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 from apps.cashback.services import get_balance, max_cashback_for_cart
 from apps.catalog.models import Product
@@ -41,7 +42,7 @@ def cart_add(request, product_id):
     qty = request.POST.get("qty", 1)
     try:
         cart.add(product, qty)
-        messages.success(request, f"«{product.name}» savatga qo'shildi.")
+        messages.success(request, _("«%(name)s» savatga qo'shildi.") % {"name": product.name})
     except ValidationError as exc:
         messages.error(request, exc.message)
 
@@ -55,7 +56,7 @@ def cart_add(request, product_id):
         import json
         response["HX-Trigger"] = json.dumps({
             "showToast": {
-                "message": f"«{product.name}» savatga qo'shildi",
+                "message": _("«%(name)s» savatga qo'shildi") % {"name": product.name},
                 "type": "success",
             }
         })
@@ -78,14 +79,14 @@ def cart_update(request, product_id):
 def cart_remove(request, product_id):
     cart = Cart(request)
     cart.remove(product_id)
-    messages.info(request, "Tovar savatdan o'chirildi.")
+    messages.info(request, _("Tovar savatdan o'chirildi."))
     return redirect("orders:cart_detail")
 
 
 @require_POST
 def cart_clear(request):
     Cart(request).clear()
-    messages.info(request, "Savat tozalandi.")
+    messages.info(request, _("Savat tozalandi."))
     return redirect("orders:cart_detail")
 
 
@@ -94,7 +95,7 @@ def checkout(request):
     cart = Cart(request)
     items = cart.items()
     if not items:
-        messages.warning(request, "Buyurtma berish uchun savatga tovar qo'shing.")
+        messages.warning(request, _("Buyurtma berish uchun savatga tovar qo'shing."))
         return redirect("orders:cart_detail")
 
     shop = cart.shop()
@@ -128,7 +129,7 @@ def checkout(request):
         region = Region.objects.filter(pk=region_id).first() if region_id else current_region
 
         if not full_name or not phone or not address or not region:
-            messages.error(request, "Barcha manzil maydonlarini to'ldiring.")
+            messages.error(request, _("Barcha manzil maydonlarini to'ldiring."))
         else:
             try:
                 cb_val = Decimal(cb_input) if (use_cashback and cb_input) else None
@@ -142,7 +143,10 @@ def checkout(request):
                     cashback_amount=cb_val,
                     use_max_cashback=use_cashback and not cb_input,
                 )
-                messages.success(request, f"Buyurtma #{order.pk} yaratildi. Endi to'lovni amalga oshiring.")
+                messages.success(
+                    request,
+                    _("Buyurtma #%(id)s yaratildi. Endi to'lovni amalga oshiring.") % {"id": order.pk},
+                )
                 return redirect("payments:start", order_id=order.pk)
             except (ValidationError, Exception) as exc:
                 msg = getattr(exc, "message", str(exc))

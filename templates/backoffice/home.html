@@ -1,19 +1,20 @@
 {% extends "backoffice/base.html" %}
-{% block title %}Bosh sahifa — KeshbekAdmin{% endblock %}
-{% block page_title %}Boshqaruv paneli (1-bosqich){% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Bosh sahifa — KeshbekAdmin" %}{% endblock %}
+{% block page_title %}{% trans "Boshqaruv paneli (1-bosqich)" %}{% endblock %}
 {% block content %}
 <div class="space-y-6">
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
     <div class="bg-white rounded-2xl border border-slate-200 p-5">
-      <div class="text-xs font-semibold text-slate-500">Xodimlar soni</div>
+      <div class="text-xs font-semibold text-slate-500">{% trans "Xodimlar soni" %}</div>
       <div class="text-2xl font-extrabold mt-1">{{ staff_count }}</div>
     </div>
     <div class="bg-white rounded-2xl border border-slate-200 p-5">
-      <div class="text-xs font-semibold text-slate-500">RBAC rollar</div>
+      <div class="text-xs font-semibold text-slate-500">{% trans "RBAC rollar" %}</div>
       <div class="text-2xl font-extrabold mt-1">{{ roles_count }}</div>
     </div>
     <div class="bg-white rounded-2xl border border-slate-200 p-5">
-      <div class="text-xs font-semibold text-slate-500">Audit yozuvlari</div>
+      <div class="text-xs font-semibold text-slate-500">{% trans "Audit yozuvlari" %}</div>
       <div class="text-2xl font-extrabold mt-1">{{ audit_count }}</div>
     </div>
   </div>
@@ -21,27 +22,27 @@
   <!-- Tezkor havolalar -->
   <div class="flex flex-wrap gap-2.5">
     <a href="{% url 'backoffice:faq_dashboard' %}" class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">
-      Savol-javoblar (FAQ) boshqaruvi &rarr;
+      {% trans "Savol-javoblar (FAQ) boshqaruvi" %} &rarr;
     </a>
     <a href="{% url 'backoffice:settings' %}" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold">
-      Sayt sozlamalari
+      {% trans "Sayt sozlamalari" %}
     </a>
   </div>
 
   {% if can_view_audit %}
   <div class="bg-white rounded-2xl border border-slate-200 p-5">
     <div class="flex items-center justify-between mb-3">
-      <h2 class="font-bold text-slate-900">Oxirgi audit yozuvlari</h2>
-      <a href="{% url 'backoffice:audit_list' %}" class="text-xs font-semibold text-violet-700 hover:underline">Barchasi &rarr;</a>
+      <h2 class="font-bold text-slate-900">{% trans "Oxirgi audit yozuvlari" %}</h2>
+      <a href="{% url 'backoffice:audit_list' %}" class="text-xs font-semibold text-violet-700 hover:underline">{% trans "Barchasi" %} &rarr;</a>
     </div>
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
         <thead class="text-xs text-slate-500 border-b border-slate-100">
           <tr>
-            <th class="py-2">Vaqt</th>
-            <th class="py-2">Kim</th>
-            <th class="py-2">Amal</th>
-            <th class="py-2">Obyekt</th>
+            <th class="py-2">{% trans "Vaqt" %}</th>
+            <th class="py-2">{% trans "Kim" %}</th>
+            <th class="py-2">{% trans "Amal" %}</th>
+            <th class="py-2">{% trans "Obyekt" %}</th>
             <th class="py-2">IP</th>
           </tr>
         </thead>
@@ -55,7 +56,7 @@
               <td class="py-2 text-xs font-mono text-slate-500">{{ log.ip|default:"-" }}</td>
             </tr>
           {% empty %}
-            <tr><td colspan="5" class="py-4 text-center text-slate-400">Hali yozuv yo'q.</td></tr>
+            <tr><td colspan="5" class="py-4 text-center text-slate-400">{% trans "Hali yozuv yo'q." %}</td></tr>
           {% endfor %}
         </tbody>
       </table>

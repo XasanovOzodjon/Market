@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.core.exceptions import PermissionDenied
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Role(models.Model):
@@ -82,10 +83,10 @@ class LoginAttempt(models.Model):
 
 class AuditLogQuerySet(models.QuerySet):
     def update(self, **kwargs):
-        raise PermissionDenied("Audit jurnali yozuvlarini tahrirlash taqiqlangan.")
+        raise PermissionDenied(_("Audit jurnali yozuvlarini tahrirlash taqiqlangan."))
 
     def delete(self):
-        raise PermissionDenied("Audit jurnali yozuvlarini o'chirish taqiqlangan.")
+        raise PermissionDenied(_("Audit jurnali yozuvlarini o'chirish taqiqlangan."))
 
 
 class AuditLogManager(models.Manager.from_queryset(AuditLogQuerySet)):
@@ -122,11 +123,11 @@ class AuditLog(models.Model):
 
     def save(self, *args, **kwargs):
         if self.pk is not None:
-            raise PermissionDenied("Audit jurnali yozuvlarini tahrirlash taqiqlangan.")
+            raise PermissionDenied(_("Audit jurnali yozuvlarini tahrirlash taqiqlangan."))
         super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
-        raise PermissionDenied("Audit jurnali yozuvlarini o'chirish taqiqlangan.")
+        raise PermissionDenied(_("Audit jurnali yozuvlarini o'chirish taqiqlangan."))
 
     def __str__(self):
         return f"{self.created_at:%Y-%m-%d %H:%M} | {self.actor_phone or '-'} | {self.action}"

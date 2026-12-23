@@ -1,9 +1,14 @@
 from django.contrib import admin
-from .models import Category, Favorite, Product, ProductImage
+from .models import Category, Favorite, Product, ProductImage, ProductReview, ProductReviewImage
 
 
 class ImageInline(admin.TabularInline):
     model = ProductImage
+    extra = 1
+
+
+class ReviewImageInline(admin.TabularInline):
+    model = ProductReviewImage
     extra = 1
 
 
@@ -62,4 +67,13 @@ class ProductAdmin(admin.ModelAdmin):
 class FavoriteAdmin(admin.ModelAdmin):
     list_display = ("user", "product", "created_at")
     search_fields = ("user__phone", "product__name")
+    raw_id_fields = ("user", "product")
+
+
+@admin.register(ProductReview)
+class ProductReviewAdmin(admin.ModelAdmin):
+    inlines = [ReviewImageInline]
+    list_display = ("product", "user", "rating", "is_approved", "created_at")
+    list_filter = ("rating", "is_approved")
+    search_fields = ("product__name", "user__phone", "pros", "cons", "comment")
     raw_id_fields = ("user", "product")

@@ -2,27 +2,28 @@ from datetime import timedelta
 from django.conf import settings
 from django.db.models import Q
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 from apps.core.utils import get_client_ip
 from .models import AuditLog, LoginAttempt, Role, StaffProfile
 
 MODULES = [
-    ("dashboard", "Bosh sahifa"),
-    ("products", "Tovarlar"),
-    ("categories", "Kategoriyalar"),
-    ("shops", "Do'konlar va hududlar"),
-    ("orders", "Buyurtmalar"),
-    ("delivery", "Yetkazib berish"),
-    ("customers", "Mijozlar"),
-    ("cashback", "Keshbek"),
-    ("partners", "Partnyorlar"),
-    ("payments", "To'lovlar"),
-    ("legal", "Huquqiy hujjatlar"),
-    ("settings", "Sozlamalar"),
-    ("content", "Kontent"),
-    ("faq", "Yordam markazi (FAQ)"),
-    ("staff", "Xodimlar va rollar"),
-    ("audit", "Audit jurnali"),
-    ("reports", "Hisobotlar"),
+    ("dashboard", _("Bosh sahifa")),
+    ("products", _("Tovarlar")),
+    ("categories", _("Kategoriyalar")),
+    ("shops", _("Do'konlar va hududlar")),
+    ("orders", _("Buyurtmalar")),
+    ("delivery", _("Yetkazib berish")),
+    ("customers", _("Mijozlar")),
+    ("cashback", _("Keshbek")),
+    ("partners", _("Partnyorlar")),
+    ("payments", _("To'lovlar")),
+    ("legal", _("Huquqiy hujjatlar")),
+    ("settings", _("Sozlamalar")),
+    ("content", _("Kontent")),
+    ("faq", _("Yordam markazi (FAQ)")),
+    ("staff", _("Xodimlar va rollar")),
+    ("audit", _("Audit jurnali")),
+    ("reports", _("Hisobotlar")),
 ]
 
 DEFAULT_ROLES = [

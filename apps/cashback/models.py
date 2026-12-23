@@ -1,17 +1,18 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class CashbackTransaction(models.Model):
     class Kind(models.TextChoices):
-        EARN = "earn", "Tushgan"
-        SPEND = "spend", "Ishlatilgan"
-        EXPIRE = "expire", "Muddati o'tgan"
+        EARN = "earn", _("Tushgan")
+        SPEND = "spend", _("Ishlatilgan")
+        EXPIRE = "expire", _("Muddati o'tgan")
 
     class Status(models.TextChoices):
-        PENDING = "pending", "Kutilmoqda (qaytarish muddati)"
-        AVAILABLE = "available", "Ishlatish mumkin"
-        CANCELLED = "cancelled", "Bekor qilingan"
+        PENDING = "pending", _("Kutilmoqda (qaytarish muddati)")
+        AVAILABLE = "available", _("Ishlatish mumkin")
+        CANCELLED = "cancelled", _("Bekor qilingan")
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -44,8 +45,8 @@ class CashbackTransaction(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
-        verbose_name = "Keshbek tranzaksiya"
-        verbose_name_plural = "Keshbek tranzaksiyalar"
+        verbose_name = _("Keshbek tranzaksiya")
+        verbose_name_plural = _("Keshbek tranzaksiyalar")
 
     def __str__(self):
         return f"{self.user} | {self.get_kind_display()} | {self.amount} ({self.status})"
