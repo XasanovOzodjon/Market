@@ -1,10 +1,11 @@
 from django.conf import settings
 from django.conf.urls.static import static
-from django.urls import path
+from django.urls import include, path
 from apps.accounts import views as account_views
 from apps.partners import views as partner_views
 
 urlpatterns = [
+    path("i18n/", include("django.conf.urls.i18n")),
     path("", partner_views.partner_cabinet, name="partner_home"),
     path("apply/", partner_views.partner_apply, name="partner_apply"),
     path("login/", account_views.login_view, name="partner_login"),
@@ -15,7 +16,6 @@ urlpatterns = [
 ]
 
 # Eski reverse() nomlari ishlashi uchun namespace aliaslar
-from django.urls import include  # noqa: E402
 
 urlpatterns += [
     path("accounts/", include(([

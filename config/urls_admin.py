@@ -7,6 +7,7 @@ admin.site.site_header = "KeshbekMarket — Django Admin (Superadmin)"
 admin.site.site_title = "KeshbekMarket Admin"
 
 urlpatterns = [
+    path("i18n/", include("django.conf.urls.i18n")),
     path("", include("apps.backoffice.urls")),
     path("", include("apps.dashboard.urls")),
 ]

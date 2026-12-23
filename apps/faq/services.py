@@ -136,7 +136,11 @@ def search_faq_items(queryset, query: str):
             | Q(answer_uz__icontains=token)
             | Q(question_ru__icontains=token)
             | Q(answer_ru__icontains=token)
+            | Q(question_en__icontains=token)
+            | Q(answer_en__icontains=token)
             | Q(category__title_uz__icontains=token)
+            | Q(category__title_ru__icontains=token)
+            | Q(category__title_en__icontains=token)
             | Q(slug__icontains=token)
         )
 
@@ -145,6 +149,7 @@ def search_faq_items(queryset, query: str):
         title_match=Case(
             When(question_uz__icontains=cleaned, then=Value(0)),
             When(question_ru__icontains=cleaned, then=Value(0)),
+            When(question_en__icontains=cleaned, then=Value(0)),
             default=Value(1),
             output_field=IntegerField(),
         )
