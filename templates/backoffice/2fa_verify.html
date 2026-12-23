@@ -1,16 +1,21 @@
+{% load i18n %}
+{% get_current_language as CURRENT_LANG %}
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="{{ CURRENT_LANG|default:'uz' }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2FA tasdiqlash — KeshbekAdmin</title>
+  <title>{% trans "2FA tasdiqlash — KeshbekAdmin" %}</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-900 min-h-screen flex items-center justify-center p-4">
   <div class="max-w-sm w-full bg-white rounded-3xl p-7 shadow-2xl space-y-5">
+    <div class="flex justify-end">
+      {% include "_lang_switcher.html" with variant="pill" %}
+    </div>
     <div class="text-center">
-      <h1 class="text-xl font-extrabold text-slate-900">2FA tasdiqlash</h1>
-      <p class="text-xs text-slate-500 mt-1">{{ user_phone }} &bull; Authenticator kodini kiriting</p>
+      <h1 class="text-xl font-extrabold text-slate-900">{% trans "2FA tasdiqlash" %}</h1>
+      <p class="text-xs text-slate-500 mt-1">{{ user_phone }} &bull; {% trans "Authenticator kodini kiriting" %}</p>
     </div>
 
     {% if messages %}
@@ -28,11 +33,11 @@
           class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-center text-xl font-bold tracking-widest focus:border-slate-900 focus:outline-none" />
       </div>
       <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
-        Tasdiqlash
+        {% trans "Tasdiqlash" %}
       </button>
     </form>
     <div class="text-center">
-      <a href="{% url 'backoffice:login' %}" class="text-xs text-slate-500 hover:text-slate-900">Orqaga</a>
+      <a href="{% url 'backoffice:login' %}" class="text-xs text-slate-500 hover:text-slate-900">{% trans "Orqaga" %}</a>
     </div>
   </div>
 </body>

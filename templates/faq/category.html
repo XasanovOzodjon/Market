@@ -1,26 +1,27 @@
 {% extends "base.html" %}
-{% block title %}{{ category.title_uz }} — Yordam markazi{% endblock %}
+{% load i18n %}
+{% block title %}{{ category.display_title|default:category.title_uz }} — {% trans "Yordam markazi" %}{% endblock %}
 {% block content %}
 <div class="space-y-6">
   <nav class="text-xs text-slate-500 flex items-center gap-2">
-    <a href="{% url 'faq:index' %}" class="hover:text-brand-600 font-medium">Yordam markazi</a>
+    <a href="{% url 'faq:index' %}" class="hover:text-brand-600 font-medium">{% trans "Yordam markazi" %}</a>
     <span>/</span>
-    <span class="text-slate-800 font-semibold">{{ category.title_uz }}</span>
+    <span class="text-slate-800 font-semibold">{{ category.display_title|default:category.title_uz }}</span>
   </nav>
 
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <aside class="lg:col-span-3 bg-white rounded-3xl border border-slate-200/80 p-4 space-y-1 shadow-sm">
-      <div class="px-3 py-1.5 text-xs font-extrabold text-slate-400 uppercase">Bo'limlar</div>
+    <aside class="lg:col-span-3 bg-white rounded-2xl lg:rounded-3xl border border-slate-200/80 p-2 lg:p-4 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible no-scrollbar shadow-sm">
+      <div class="hidden lg:block px-3 py-1.5 text-xs font-extrabold text-slate-400 uppercase">{% trans "Bo'limlar" %}</div>
       {% for cat in all_categories %}
         <a href="{% url 'faq:category' cat.slug %}"
-          class="block px-3 py-2 rounded-xl text-sm transition {% if cat.pk == category.pk %}bg-brand-50 text-brand-700 font-bold{% else %}text-slate-700 hover:bg-slate-50{% endif %}">
-          {{ cat.title_uz }}
+          class="shrink-0 whitespace-nowrap block px-3 py-2 rounded-xl text-xs lg:text-sm transition {% if cat.pk == category.pk %}bg-brand-50 text-brand-700 font-bold{% else %}bg-slate-100 lg:bg-transparent text-slate-700 hover:bg-slate-50{% endif %}">
+          {{ cat.display_title|default:cat.title_uz }}
         </a>
       {% endfor %}
     </aside>
 
-    <div class="lg:col-span-9 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm space-y-4">
-      <h1 class="text-2xl font-extrabold text-slate-900">{{ category.title_uz }}</h1>
+    <div class="lg:col-span-9 bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-sm space-y-4">
+      <h1 class="text-2xl font-extrabold text-slate-900">{{ category.display_title|default:category.title_uz }}</h1>
       <div class="divide-y divide-slate-100">
         {% for item in items %}
           <details class="group py-3.5" {% if forloop.first %}open{% endif %}>
@@ -34,12 +35,12 @@
               <div class="space-y-2">{{ item.rendered_answer }}</div>
               <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
                 {% include "faq/_feedback_widget.html" with item=item user_vote=item.user_vote %}
-                <a href="{% url 'faq:detail' category.slug item.slug %}" class="text-xs font-bold text-brand-600 hover:underline">Batafsil &rarr;</a>
+                <a href="{% url 'faq:detail' category.slug item.slug %}" class="text-xs font-bold text-brand-600 hover:underline">{% trans "Batafsil" %} &rarr;</a>
               </div>
             </div>
           </details>
         {% empty %}
-          <div class="py-8 text-center text-sm text-slate-400">Bu bo'limda hali e'lon qilingan savollar yo'q.</div>
+          <div class="py-8 text-center text-sm text-slate-400">{% trans "Bu bo'limda hali e'lon qilingan savollar yo'q." %}</div>
         {% endfor %}
       </div>
     </div>

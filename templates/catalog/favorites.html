@@ -1,21 +1,21 @@
 {% extends "base.html" %}
-{% load humanize %}
-{% block title %}Sevimlilar — KeshbekMarket{% endblock %}
+{% load humanize i18n %}
+{% block title %}{% trans "Sevimlilar — KeshbekMarket" %}{% endblock %}
 {% block content %}
 
 <!-- Breadcrumb -->
 <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 mb-5">
-  <a href="{% url 'catalog:home' %}" class="hover:text-brand-600 transition">Bosh sahifa</a>
+  <a href="{% url 'catalog:home' %}" class="hover:text-brand-600 transition">{% trans "Bosh sahifa" %}</a>
   <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
   </svg>
   {% if user.is_authenticated %}
-    <a href="{% url 'accounts:cabinet' %}" class="hover:text-brand-600 transition">Profil</a>
+    <a href="{% url 'accounts:cabinet' %}" class="hover:text-brand-600 transition">{% trans "Profil" %}</a>
     <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
     </svg>
   {% endif %}
-  <span class="font-semibold text-slate-800">Sevimlilar</span>
+  <span class="font-semibold text-slate-800">{% trans "Sevimlilar" %}</span>
 </nav>
 
 <div class="flex flex-col lg:flex-row gap-6">
@@ -29,11 +29,11 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <div class="flex items-center gap-2.5">
-          <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Sevimlilar</h1>
+          <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">{% trans "Sevimlilar" %}</h1>
           <span id="favorites-page-count"
             class="min-w-[26px] h-6 px-2 rounded-full bg-rose-50 text-rose-600 border border-rose-200/70 text-xs font-extrabold inline-flex items-center justify-center">{{ products|length }}</span>
         </div>
-        <p class="text-sm text-slate-500 mt-0.5">Yoqtirgan tovarlaringiz shu yerda saqlanadi</p>
+        <p class="text-sm text-slate-500 mt-0.5">{% trans "Yoqtirgan tovarlaringiz shu yerda saqlanadi" %}</p>
       </div>
 
       <form id="favorites-clear-form" method="post" action="{% url 'catalog:favorites_clear' %}"
@@ -44,14 +44,14 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
           </svg>
-          <span>Hammasini tozalash</span>
+          <span>{% trans "Hammasini tozalash" %}</span>
         </button>
       </form>
     </div>
 
     <!-- Favorites Grid -->
     <div id="favorites-grid"
-      class="{% if not products %}hidden {% endif %}grid grid-cols-2 md:grid-cols-3 {% if user.is_authenticated %}xl:grid-cols-3{% else %}xl:grid-cols-4{% endif %} gap-4">
+      class="{% if not products %}hidden {% endif %}grid grid-cols-2 md:grid-cols-3 {% if user.is_authenticated %}xl:grid-cols-3{% else %}xl:grid-cols-4{% endif %} gap-2.5 sm:gap-4">
       {% for product in products %}
         <div style="animation-delay: {% widthratio forloop.counter0 1 50 %}ms" class="km-animate-in">
           {% include "catalog/_product_card.html" %}
@@ -112,9 +112,9 @@
         </svg>
       </div>
 
-      <h2 class="text-xl font-extrabold text-slate-900">Sevimlilar ro'yxati hozircha bo'sh</h2>
+      <h2 class="text-xl font-extrabold text-slate-900">{% trans "Sevimlilar ro'yxati hozircha bo'sh" %}</h2>
       <p class="text-sm text-slate-500 max-w-sm mt-2 leading-relaxed">
-        Yoqtirgan tovarlaringizdagi yurakcha tugmasini bosing — ular shu yerda saqlanadi.
+        {% trans "Yoqtirgan tovarlaringizdagi yurakcha tugmasini bosing — ular shu yerda saqlanadi." %}
       </p>
 
       <a href="{% url 'catalog:catalog_list' %}"
@@ -122,7 +122,7 @@
         <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
         </svg>
-        <span>Tovarlarga o'tish</span>
+        <span>{% trans "Tovarlarga o'tish" %}</span>
         <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
         </svg>

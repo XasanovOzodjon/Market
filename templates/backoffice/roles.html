@@ -1,10 +1,11 @@
 {% extends "backoffice/base.html" %}
-{% block title %}Xodimlar va rollar — KeshbekAdmin{% endblock %}
-{% block page_title %}Xodimlar va rollar (RBAC){% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Xodimlar va rollar — KeshbekAdmin" %}{% endblock %}
+{% block page_title %}{% trans "Xodimlar va rollar (RBAC)" %}{% endblock %}
 {% block content %}
 <div class="space-y-6">
   <div class="bg-white rounded-2xl border border-slate-200 p-5">
-    <h2 class="font-bold text-slate-900 mb-3">Rollar</h2>
+    <h2 class="font-bold text-slate-900 mb-3">{% trans "Rollar" %}</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       {% for role in roles %}
         <div class="p-4 rounded-xl border border-slate-200 space-y-1.5">
@@ -20,15 +21,15 @@
   </div>
 
   <div class="bg-white rounded-2xl border border-slate-200 p-5">
-    <h2 class="font-bold text-slate-900 mb-3">Xodimlar</h2>
+    <h2 class="font-bold text-slate-900 mb-3">{% trans "Xodimlar" %}</h2>
     <table class="w-full text-sm text-left">
       <thead class="text-xs text-slate-500 border-b border-slate-100">
         <tr>
-          <th class="py-2">Telefon</th>
-          <th class="py-2">Ism</th>
-          <th class="py-2">Rol</th>
+          <th class="py-2">{% trans "Telefon" %}</th>
+          <th class="py-2">{% trans "Ism" %}</th>
+          <th class="py-2">{% trans "Rol" %}</th>
           <th class="py-2">2FA</th>
-          <th class="py-2">Oxirgi IP</th>
+          <th class="py-2">{% trans "Oxirgi IP" %}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
@@ -36,12 +37,12 @@
           <tr>
             <td class="py-2 font-medium">{{ u.phone }}</td>
             <td class="py-2">{{ u.get_full_name|default:"-" }}</td>
-            <td class="py-2">{% if u.staff_profile and u.staff_profile.role %}{{ u.staff_profile.role.name }}{% else %}Superuser{% endif %}</td>
+            <td class="py-2">{% if u.staff_profile and u.staff_profile.role %}{{ u.staff_profile.role.name }}{% else %}{% trans "Superuser" %}{% endif %}</td>
             <td class="py-2 text-xs">
               {% if u.staff_profile and u.staff_profile.totp_enabled %}
-                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Yoqilgan</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">{% trans "Yoqilgan" %}</span>
               {% else %}
-                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Sozlanmagan</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">{% trans "Sozlanmagan" %}</span>
               {% endif %}
             </td>
             <td class="py-2 text-xs font-mono text-slate-500">{{ u.staff_profile.last_login_ip|default:"-" }}</td>

@@ -1,6 +1,7 @@
 {% extends "backoffice/base.html" %}
-{% block title %}FAQ bo'limlari — KeshbekAdmin{% endblock %}
-{% block page_title %}FAQ bo'limlari{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "FAQ bo'limlari — KeshbekAdmin" %}{% endblock %}
+{% block page_title %}{% trans "FAQ bo'limlari" %}{% endblock %}
 {% block content %}
 {% include "backoffice/faq/_subnav.html" with can_create=False %}
 
@@ -10,23 +11,27 @@
     <form method="post" class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 space-y-3.5">
       {% csrf_token %}
       <input type="hidden" name="category_id" value="{{ edit_cat.pk|default:'' }}" />
-      <h2 class="font-bold text-slate-900">{% if edit_cat %}Bo'limni tahrirlash{% else %}Yangi bo'lim qo'shish{% endif %}</h2>
+      <h2 class="font-bold text-slate-900">{% if edit_cat %}{% trans "Bo'limni tahrirlash" %}{% else %}{% trans "Yangi bo'lim qo'shish" %}{% endif %}</h2>
 
       <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Nomi (O'zbekcha) *</label>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">{% trans "Nomi (O'zbekcha) *" %}</label>
         <input type="text" name="title_uz" value="{{ edit_cat.title_uz|default:'' }}" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Nomi (Ruscha)</label>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">{% trans "Nomi (Ruscha)" %}</label>
         <input type="text" name="title_ru" value="{{ edit_cat.title_ru|default:'' }}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
       </div>
       <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">{% trans "Nomi (Inglizcha)" %}</label>
+        <input type="text" name="title_en" value="{{ edit_cat.title_en|default:'' }}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+      <div>
         <label class="block text-xs font-semibold text-slate-600 mb-1">Slug</label>
-        <input type="text" name="slug" value="{{ edit_cat.slug|default:'' }}" placeholder="avtomatik" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono" />
+        <input type="text" name="slug" value="{{ edit_cat.slug|default:'' }}" placeholder="{% trans 'avtomatik' %}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono" />
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Auditoriya</label>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">{% trans "Auditoriya" %}</label>
           <select name="audience" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
             {% for val, label in audiences %}
               <option value="{{ val }}" {% if edit_cat and edit_cat.audience == val %}selected{% endif %}>{{ label }}</option>
@@ -34,18 +39,18 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Tartib</label>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">{% trans "Tartib" %}</label>
           <input type="number" name="order" value="{{ edit_cat.order|default:0 }}" min="0" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         </div>
       </div>
       <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
         <input type="checkbox" name="is_active" value="1" {% if not edit_cat or edit_cat.is_active %}checked{% endif %} />
-        Faol
+        {% trans "Faol" %}
       </label>
       <div class="flex gap-2">
-        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Saqlash</button>
+        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">{% trans "Saqlash" %}</button>
         {% if edit_cat %}
-          <a href="{% url 'backoffice:faq_categories' %}" class="px-4 py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Bekor</a>
+          <a href="{% url 'backoffice:faq_categories' %}" class="px-4 py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">{% trans "Bekor" %}</a>
         {% endif %}
       </div>
     </form>
@@ -57,11 +62,11 @@
       <thead class="text-xs text-slate-500 border-b border-slate-100">
         <tr>
           <th class="py-2">#</th>
-          <th class="py-2">Bo'lim</th>
-          <th class="py-2">Auditoriya</th>
-          <th class="py-2">Savollar</th>
-          <th class="py-2">Holat</th>
-          <th class="py-2 text-right">Amal</th>
+          <th class="py-2">{% trans "Bo'lim" %}</th>
+          <th class="py-2">{% trans "Auditoriya" %}</th>
+          <th class="py-2">{% trans "Savollar" %}</th>
+          <th class="py-2">{% trans "Holat" %}</th>
+          <th class="py-2 text-right">{% trans "Amal" %}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
@@ -76,25 +81,26 @@
             <td class="py-3 text-xs">{{ cat.published_count }} / {{ cat.item_count }}</td>
             <td class="py-3 text-xs">
               {% if cat.is_active %}
-                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Faol</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">{% trans "Faol" %}</span>
               {% else %}
-                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold">Nofaol</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold">{% trans "Nofaol" %}</span>
               {% endif %}
             </td>
             <td class="py-3 text-right text-xs space-x-2">
               {% if can_edit %}
-                <a href="?edit={{ cat.pk }}" class="font-bold text-violet-700 hover:underline">Tahrirlash</a>
+                <a href="?edit={{ cat.pk }}" class="font-bold text-violet-700 hover:underline">{% trans "Tahrirlash" %}</a>
               {% endif %}
               {% if can_delete and cat.item_count == 0 %}
-                <form method="post" action="{% url 'backoffice:faq_category_delete' cat.pk %}" class="inline" onsubmit="return confirm('O\'chirishga ishonchingiz komilmi?');">
+                {% trans "O'chirishga ishonchingiz komilmi?" as confirm_del_cat %}
+                <form method="post" action="{% url 'backoffice:faq_category_delete' cat.pk %}" class="inline" onsubmit="return confirm('{{ confirm_del_cat|escapejs }}');">
                   {% csrf_token %}
-                  <button type="submit" class="font-bold text-red-600 hover:underline">O'chirish</button>
+                  <button type="submit" class="font-bold text-red-600 hover:underline">{% trans "O'chirish" %}</button>
                 </form>
               {% endif %}
             </td>
           </tr>
         {% empty %}
-          <tr><td colspan="6" class="py-6 text-center text-slate-400">Hali bo'limlar yo'q.</td></tr>
+          <tr><td colspan="6" class="py-6 text-center text-slate-400">{% trans "Hali bo'limlar yo'q." %}</td></tr>
         {% endfor %}
       </tbody>
     </table>

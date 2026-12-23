@@ -1,25 +1,26 @@
 {% extends "base.html" %}
-{% block title %}{{ item.display_question }} — Yordam markazi{% endblock %}
+{% load i18n %}
+{% block title %}{{ item.display_question }} — {% trans "Yordam markazi" %}{% endblock %}
 {% block content %}
 <div class="max-w-4xl mx-auto space-y-6">
   <nav class="text-xs text-slate-500 flex flex-wrap items-center gap-2">
-    <a href="{% url 'faq:index' %}" class="hover:text-brand-600 font-medium">Yordam markazi</a>
+    <a href="{% url 'faq:index' %}" class="hover:text-brand-600 font-medium">{% trans "Yordam markazi" %}</a>
     <span>/</span>
-    <a href="{% url 'faq:category' item.category.slug %}" class="hover:text-brand-600 font-medium">{{ item.category.title_uz }}</a>
+    <a href="{% url 'faq:category' item.category.slug %}" class="hover:text-brand-600 font-medium">{{ item.display_category_title|default:item.category.title_uz }}</a>
     <span>/</span>
     <span class="text-slate-800 font-semibold truncate">{{ item.display_question }}</span>
   </nav>
 
-  <article class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-9 shadow-sm space-y-5">
+  <article class="bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-9 shadow-sm space-y-5">
     <div class="space-y-2">
       <a href="{% url 'faq:category' item.category.slug %}" class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">
-        {{ item.category.title_uz }}
+        {{ item.display_category_title|default:item.category.title_uz }}
       </a>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">{{ item.display_question }}</h1>
       <div class="text-xs text-slate-400 flex flex-wrap gap-3">
-        <span>Yangilangan: {{ item.updated_at|date:"d.m.Y" }}</span>
+        <span>{% trans "Yangilangan:" %} {{ item.updated_at|date:"d.m.Y" }}</span>
         <span>&bull;</span>
-        <span>{{ item.view_count }} marta ko'rilgan</span>
+        <span>{% blocktrans with count=item.view_count %}{{ count }} marta ko'rilgan{% endblocktrans %}</span>
       </div>
     </div>
 
@@ -30,11 +31,12 @@
     <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
       {% include "faq/_feedback_widget.html" with item=item user_vote=item.user_vote %}
       <!-- Havolani nusxalash: ikonka + faqat tugma ustiga olib borganda chiqadigan tooltip (named group/copy) -->
+      {% trans "Havola nusxalandi" as link_copied_msg %}
       <div class="relative group/copy inline-flex items-center">
         <button
           type="button"
-          onclick="navigator.clipboard.writeText(window.location.href); if (typeof showToast === 'function') showToast('Havola nusxalandi');"
-          aria-label="Havolani nusxalash"
+          onclick="navigator.clipboard.writeText(window.location.href); if (typeof showToast === 'function') showToast('{{ link_copied_msg|escapejs }}');"
+          aria-label="{% trans 'Havolani nusxalash' %}"
           class="w-9 h-9 rounded-xl border border-slate-200 bg-white text-slate-500 hover:text-brand-600 hover:border-brand-300 hover:bg-brand-50 flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-brand-500/30"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -42,7 +44,7 @@
           </svg>
         </button>
         <span class="pointer-events-none opacity-0 invisible translate-y-1 group-hover/copy:opacity-100 group-hover/copy:visible group-hover/copy:translate-y-0 group-focus-within/copy:opacity-100 group-focus-within/copy:visible group-focus-within/copy:translate-y-0 transition-all duration-150 absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white shadow-lg z-20">
-          Havolani nusxalash
+          {% trans "Havolani nusxalash" %}
         </span>
       </div>
     </div>
@@ -50,11 +52,11 @@
 
   {% if related_items %}
     <section class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm space-y-3">
-      <h2 class="font-extrabold text-base text-slate-900">Tegishli savollar</h2>
+      <h2 class="font-extrabold text-base text-slate-900">{% trans "Tegishli savollar" %}</h2>
       <div class="divide-y divide-slate-100">
         {% for rel in related_items %}
           <a href="{% url 'faq:detail' rel.category.slug rel.slug %}" class="py-3 flex items-center justify-between gap-3 hover:text-brand-700 transition">
-            <span class="text-sm font-semibold">{{ rel.question_uz }}</span>
+            <span class="text-sm font-semibold">{{ rel.display_question|default:rel.question_uz }}</span>
             <span class="text-xs text-brand-600 shrink-0">&rarr;</span>
           </a>
         {% endfor %}

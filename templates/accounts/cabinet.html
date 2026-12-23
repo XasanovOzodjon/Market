@@ -1,22 +1,22 @@
 {% extends "base.html" %}
-{% load humanize %}
-{% block title %}Profil — KeshbekMarket{% endblock %}
+{% load humanize i18n %}
+{% block title %}{% trans "Profil — KeshbekMarket" %}{% endblock %}
 {% block content %}
 
 <!-- Breadcrumb -->
 <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 mb-5">
-  <a href="{% url 'catalog:home' %}" class="hover:text-brand-600 transition">Bosh sahifa</a>
+  <a href="{% url 'catalog:home' %}" class="hover:text-brand-600 transition">{% trans "Bosh sahifa" %}</a>
   <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
   </svg>
   {% if is_editing %}
-    <a href="{% url 'accounts:cabinet' %}" class="hover:text-brand-600 transition">Profil</a>
+    <a href="{% url 'accounts:cabinet' %}" class="hover:text-brand-600 transition">{% trans "Profil" %}</a>
     <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
     </svg>
-    <span class="font-semibold text-slate-800">Tahrirlash</span>
+    <span class="font-semibold text-slate-800">{% trans "Tahrirlash" %}</span>
   {% else %}
-    <span class="font-semibold text-slate-800">Profil</span>
+    <span class="font-semibold text-slate-800">{% trans "Profil" %}</span>
   {% endif %}
 </nav>
 
@@ -27,8 +27,8 @@
   <div class="flex-1 min-w-0 km-animate-in">
     {% if is_editing %}
       <!-- EDIT MODE -->
-      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
-        <h1 class="text-2xl font-extrabold text-slate-900 mb-6">Shaxsiy ma'lumotlar</h1>
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-8">
+        <h1 class="text-2xl font-extrabold text-slate-900 mb-6">{% trans "Shaxsiy ma'lumotlar" %}</h1>
 
         <form method="post" action="{% url 'accounts:cabinet' %}" enctype="multipart/form-data">
           {% csrf_token %}
@@ -49,7 +49,7 @@
                   </div>
                 {% endif %}
               </div>
-              <label for="avatar-input" title="Rasmni o'zgartirish"
+              <label for="avatar-input" title="{% trans "Rasmni o'zgartirish" %}"
                 class="w-9 h-9 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-slate-700 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200 transition cursor-pointer absolute bottom-0 right-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
@@ -62,90 +62,90 @@
           <!-- Form Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <label for="id_passport_series" class="block text-xs font-medium text-slate-500 mb-1.5">Pasport seriyasi</label>
+              <label for="id_passport_series" class="block text-xs font-medium text-slate-500 mb-1.5">{% trans "Pasport seriyasi" %}</label>
               <input id="id_passport_series" type="text" name="passport_series" value="{{ form_values.passport_series }}"
                 placeholder="AA1234567" maxlength="20"
                 class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none uppercase transition" />
             </div>
 
             <div>
-              <label for="id_birth_date" class="block text-xs font-medium text-slate-500 mb-1.5">Tug'ilgan kun</label>
+              <label for="id_birth_date" class="block text-xs font-medium text-slate-500 mb-1.5">{% trans "Tug'ilgan kun" %}</label>
               <input id="id_birth_date" type="date" name="birth_date" value="{{ form_values.birth_date }}"
                 class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
             </div>
 
             <div>
-              <label for="id_first_name" class="block text-xs font-medium text-slate-500 mb-1.5">Ism</label>
+              <label for="id_first_name" class="block text-xs font-medium text-slate-500 mb-1.5">{% trans "Ism" %}</label>
               <input id="id_first_name" type="text" name="first_name" value="{{ form_values.first_name }}"
-                placeholder="Ismingiz"
+                placeholder="{% trans 'Ismingiz' %}"
                 class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
             </div>
 
             <div>
-              <label for="id_last_name" class="block text-xs font-medium text-slate-500 mb-1.5">Familiya</label>
+              <label for="id_last_name" class="block text-xs font-medium text-slate-500 mb-1.5">{% trans "Familiya" %}</label>
               <input id="id_last_name" type="text" name="last_name" value="{{ form_values.last_name }}"
-                placeholder="Familiyangiz"
+                placeholder="{% trans 'Familiyangiz' %}"
                 class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
             </div>
 
             <div>
-              <label for="id_phone" class="block text-xs font-medium text-slate-500 mb-1.5">Telefon</label>
+              <label for="id_phone" class="block text-xs font-medium text-slate-500 mb-1.5">{% trans "Telefon" %}</label>
               <input id="id_phone" type="text" value="{{ user.phone }}" disabled
                 class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-500 cursor-not-allowed" />
             </div>
 
             <div>
-              <label for="id_email" class="block text-xs font-medium text-slate-500 mb-1.5">Email</label>
+              <label for="id_email" class="block text-xs font-medium text-slate-500 mb-1.5">{% trans "Email" %}</label>
               <input id="id_email" type="email" name="email" value="{{ form_values.email }}"
                 placeholder="example@mail.com"
                 class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
             </div>
 
             <div>
-              <label for="id_region" class="block text-xs font-medium text-slate-500 mb-1.5">Hudud</label>
+              <label for="id_region" class="block text-xs font-medium text-slate-500 mb-1.5">{% trans "Hudud" %}</label>
               <select id="id_region" name="region"
                 class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition">
-                <option value="">Tanlang...</option>
+                <option value="">{% trans "Tanlang..." %}</option>
                 {% for r in regions %}
-                  <option value="{{ r.id }}" {% if form_values.region_id == r.id|stringformat:"s" %}selected{% endif %}>{{ r.name }}</option>
+                  <option value="{{ r.id }}" {% if form_values.region_id == r.id|stringformat:"s" %}selected{% endif %}>{% trans r.name %}</option>
                 {% endfor %}
               </select>
             </div>
 
             <div>
-              <label for="id_gender" class="block text-xs font-medium text-slate-500 mb-1.5">Jins</label>
+              <label for="id_gender" class="block text-xs font-medium text-slate-500 mb-1.5">{% trans "Jins" %}</label>
               <select id="id_gender" name="gender"
                 class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition">
-                <option value="" {% if not form_values.gender %}selected{% endif %}>Noma'lum</option>
-                <option value="male" {% if form_values.gender == "male" %}selected{% endif %}>Erkak</option>
-                <option value="female" {% if form_values.gender == "female" %}selected{% endif %}>Ayol</option>
+                <option value="" {% if not form_values.gender %}selected{% endif %}>{% trans "Noma'lum" %}</option>
+                <option value="male" {% if form_values.gender == "male" %}selected{% endif %}>{% trans "Erkak" %}</option>
+                <option value="female" {% if form_values.gender == "female" %}selected{% endif %}>{% trans "Ayol" %}</option>
               </select>
             </div>
 
             <div class="sm:col-span-2 lg:col-span-2">
-              <label for="id_address" class="block text-xs font-medium text-slate-500 mb-1.5">Manzil</label>
+              <label for="id_address" class="block text-xs font-medium text-slate-500 mb-1.5">{% trans "Manzil" %}</label>
               <input id="id_address" type="text" name="address" value="{{ form_values.address }}"
-                placeholder="Ko'cha, uy, xonadon..."
+                placeholder="{% trans "Ko'cha, uy, xonadon..." %}"
                 class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
             </div>
 
             <div class="sm:col-span-2 lg:col-span-2">
-              <label for="id_work_address" class="block text-xs font-medium text-slate-500 mb-1.5">Ish manzili</label>
+              <label for="id_work_address" class="block text-xs font-medium text-slate-500 mb-1.5">{% trans "Ish manzili" %}</label>
               <input id="id_work_address" type="text" name="work_address" value="{{ form_values.work_address }}"
-                placeholder="Ish joyi manzili (ixtiyoriy)"
+                placeholder="{% trans 'Ish joyi manzili (ixtiyoriy)' %}"
                 class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 focus:outline-none transition" />
             </div>
           </div>
 
           <!-- Centered Buttons -->
-          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div class="mt-8 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-center gap-3">
             <a href="{% url 'accounts:cabinet' %}"
-              class="px-7 py-2.5 rounded-xl border border-brand-600 text-brand-700 hover:bg-brand-50 text-sm font-semibold transition">
-              Bekor qilish
+              class="text-center px-7 py-3 sm:py-2.5 rounded-xl border border-brand-600 text-brand-700 hover:bg-brand-50 text-sm font-semibold transition">
+              {% trans "Bekor qilish" %}
             </a>
             <button type="submit"
-              class="px-7 py-2.5 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-sm shadow-brand-600/25 text-sm font-semibold transition cursor-pointer">
-              O'zgarishlarni saqlash
+              class="px-7 py-3 sm:py-2.5 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-sm shadow-brand-600/25 text-sm font-semibold transition cursor-pointer">
+              {% trans "O'zgarishlarni saqlash" %}
             </button>
           </div>
         </form>
@@ -168,20 +168,20 @@
         <!-- Header Row -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Mening ma'lumotlarim</h1>
-            <p class="text-sm text-slate-500 mt-0.5">Profilingiz va akkauntingizni boshqaring</p>
+            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">{% trans "Mening ma'lumotlarim" %}</h1>
+            <p class="text-sm text-slate-500 mt-0.5">{% trans "Profilingiz va akkauntingizni boshqaring" %}</p>
           </div>
           <a href="{% url 'accounts:cabinet' %}?edit=1"
             class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-sm shadow-brand-600/25 text-sm font-semibold transition shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
             </svg>
-            <span>Profilni tahrirlash</span>
+            <span>{% trans "Profilni tahrirlash" %}</span>
           </a>
         </div>
 
         <!-- Profile Summary Card -->
-        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-6">
           <div class="flex flex-col md:flex-row md:items-center gap-6">
             <!-- Avatar -->
             <div class="w-24 h-24 rounded-full border-[3px] border-slate-300 bg-slate-100 p-1 flex items-center justify-center overflow-hidden shrink-0">
@@ -199,8 +199,9 @@
 
             <!-- Identity -->
             <div class="md:w-64 shrink-0 space-y-1">
+              {% trans "Foydalanuvchi" as default_user_label %}
               <div class="text-lg font-extrabold text-slate-900 leading-tight">
-                {{ user.get_full_name|default:"Foydalanuvchi" }}
+                {{ user.get_full_name|default:default_user_label }}
               </div>
               <div class="text-xs font-medium text-slate-400">ID: {{ user.id }}</div>
 
@@ -223,27 +224,28 @@
             <!-- Metadata Grid -->
             <div class="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-slate-100 md:pl-6">
               <div>
-                <div class="text-xs text-slate-400 mb-0.5">Pasport seriyasi</div>
+                <div class="text-xs text-slate-400 mb-0.5">{% trans "Pasport seriyasi" %}</div>
                 <div class="text-sm font-bold text-slate-900">{{ user.passport_series|default:"—" }}</div>
               </div>
               <div>
-                <div class="text-xs text-slate-400 mb-0.5">Tug'ilgan kun</div>
+                <div class="text-xs text-slate-400 mb-0.5">{% trans "Tug'ilgan kun" %}</div>
                 <div class="text-sm font-bold text-slate-900">{% if user.birth_date %}{{ user.birth_date|date:"d-m-Y" }}{% else %}—{% endif %}</div>
               </div>
               <div>
-                <div class="text-xs text-slate-400 mb-0.5">Jins</div>
-                <div class="text-sm font-bold text-slate-900">{{ user.get_gender_display|default:"Noma'lum" }}</div>
+                <div class="text-xs text-slate-400 mb-0.5">{% trans "Jins" %}</div>
+                {% trans "Noma'lum" as unknown_gender_label %}
+                <div class="text-sm font-bold text-slate-900">{{ user.get_gender_display|default:unknown_gender_label }}</div>
               </div>
               <div>
-                <div class="text-xs text-slate-400 mb-0.5">Manzil</div>
+                <div class="text-xs text-slate-400 mb-0.5">{% trans "Manzil" %}</div>
                 <div class="text-sm font-bold text-slate-900 truncate" title="{{ user.address }}">{{ user.address|default:"—" }}</div>
               </div>
               <div>
-                <div class="text-xs text-slate-400 mb-0.5">Ish manzili</div>
+                <div class="text-xs text-slate-400 mb-0.5">{% trans "Ish manzili" %}</div>
                 <div class="text-sm font-bold text-slate-900 truncate" title="{{ user.work_address }}">{{ user.work_address|default:"—" }}</div>
               </div>
               <div>
-                <div class="text-xs text-slate-400 mb-0.5">Taklif kodingiz</div>
+                <div class="text-xs text-slate-400 mb-0.5">{% trans "Taklif kodingiz" %}</div>
                 <div class="text-sm font-extrabold text-brand-700 tracking-wider">{{ user.referral_code }}</div>
               </div>
             </div>
@@ -260,12 +262,12 @@
                 </svg>
               </div>
               <div class="min-w-0">
-                <div class="text-xs text-slate-400 font-medium">Keshbek balansi</div>
-                <div class="text-xl font-extrabold text-slate-900 mt-0.5">{{ cashback_balance|intcomma }} so'm</div>
+                <div class="text-xs text-slate-400 font-medium">{% trans "Keshbek balansi" %}</div>
+                <div class="text-xl font-extrabold text-slate-900 mt-0.5">{{ cashback_balance|intcomma }} {% trans "so'm" %}</div>
               </div>
             </div>
             <a href="{% url 'cashback:wallet' %}" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700">
-              <span>Hamyonni ko'rish</span>
+              <span>{% trans "Hamyonni ko'rish" %}</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -278,12 +280,12 @@
                 </svg>
               </div>
               <div class="min-w-0">
-                <div class="text-xs text-slate-400 font-medium">Buyurtmalarim</div>
-                <div class="text-xl font-extrabold text-slate-900 mt-0.5">{{ orders_count }} ta</div>
+                <div class="text-xs text-slate-400 font-medium">{% trans "Buyurtmalarim" %}</div>
+                <div class="text-xl font-extrabold text-slate-900 mt-0.5">{{ orders_count }} {% trans "ta" %}</div>
               </div>
             </div>
             <a href="{% url 'orders:order_list' %}" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700">
-              <span>Barchasini ko'rish</span>
+              <span>{% trans "Barchasini ko'rish" %}</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -296,12 +298,12 @@
                 </svg>
               </div>
               <div class="min-w-0">
-                <div class="text-xs text-slate-400 font-medium">Mening hududim</div>
-                <div class="text-lg font-extrabold text-slate-900 mt-0.5 truncate">{{ user.region.name|default:"Tanlanmagan" }}</div>
+                <div class="text-xs text-slate-400 font-medium">{% trans "Mening hududim" %}</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5 truncate">{% if user.region %}{% trans user.region.name %}{% else %}{% trans "Tanlanmagan" %}{% endif %}</div>
               </div>
             </div>
             <a href="{% url 'accounts:cabinet' %}?edit=1" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700">
-              <span>O'zgartirish</span>
+              <span>{% trans "O'zgartirish" %}</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -310,23 +312,23 @@
         <!-- Recent Orders -->
         <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="font-extrabold text-lg text-slate-900">Oxirgi buyurtmalar</h2>
-            <a href="{% url 'orders:order_list' %}" class="text-xs font-bold text-brand-600 hover:underline">Barchasi &rarr;</a>
+            <h2 class="font-extrabold text-lg text-slate-900">{% trans "Oxirgi buyurtmalar" %}</h2>
+            <a href="{% url 'orders:order_list' %}" class="text-xs font-bold text-brand-600 hover:underline">{% trans "Barchasi" %} &rarr;</a>
           </div>
           {% if recent_orders %}
             <div class="divide-y divide-slate-100">
               {% for o in recent_orders %}
-                <a href="{% url 'orders:order_detail' o.id %}" class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-3 -mx-3 rounded-xl transition">
-                  <div>
-                    <div class="font-bold text-sm text-slate-900">Buyurtma #{{ o.id }} &bull; {{ o.shop.name }}</div>
+                <a href="{% url 'orders:order_detail' o.id %}" class="py-3.5 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50 px-3 -mx-3 rounded-xl transition">
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm text-slate-900">{% trans "Buyurtma" %} #{{ o.id }} &bull; {{ o.shop.name }}</div>
                     <div class="text-xs text-slate-500 mt-0.5">{{ o.created_at|date:"d.m.Y H:i" }} &bull; {{ o.get_status_display }}</div>
                   </div>
-                  <div class="font-extrabold text-sm text-slate-900">{{ o.total|intcomma }} so'm</div>
+                  <div class="font-extrabold text-sm text-slate-900 whitespace-nowrap">{{ o.total|intcomma }} {% trans "so'm" %}</div>
                 </a>
               {% endfor %}
             </div>
           {% else %}
-            <div class="text-sm text-slate-500 py-4 text-center">Hali buyurtmalar yo'q.</div>
+            <div class="text-sm text-slate-500 py-4 text-center">{% trans "Hali buyurtmalar yo'q." %}</div>
           {% endif %}
         </div>
       </div>

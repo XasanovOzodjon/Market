@@ -1,53 +1,54 @@
 {% extends "base.html" %}
-{% load humanize %}
-{% block title %}Buyurtmani rasmiylashtirish — KeshbekMarket{% endblock %}
+{% load humanize i18n %}
+{% block title %}{% trans "Buyurtmani rasmiylashtirish — KeshbekMarket" %}{% endblock %}
 {% block content %}
 
-<h1 class="text-2xl font-extrabold text-slate-900 mb-6">Buyurtmani rasmiylashtirish</h1>
+<h1 class="text-2xl font-extrabold text-slate-900 mb-6">{% trans "Buyurtmani rasmiylashtirish" %}</h1>
 
 <form method="post" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
   {% csrf_token %}
-  <div class="lg:col-span-2 bg-white border border-slate-200/80 rounded-3xl p-6 space-y-5 shadow-sm">
-    <h2 class="font-extrabold text-lg text-slate-900">Yetkazib berish ma'lumotlari</h2>
+  <div class="lg:col-span-2 bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-sm">
+    <h2 class="font-extrabold text-lg text-slate-900">{% trans "Yetkazib berish ma'lumotlari" %}</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">F.I.Sh</label>
-        <input type="text" name="full_name" required value="{{ user.get_full_name }}" placeholder="Ali Valiyev" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none" />
+        <label class="block text-xs font-semibold text-slate-600 mb-1">{% trans "F.I.Sh" %}</label>
+        <input type="text" name="full_name" required value="{{ user.get_full_name }}" placeholder="{% trans 'Ali Valiyev' %}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none" />
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Telefon raqam</label>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">{% trans "Telefon raqam" %}</label>
         <input type="text" name="phone" required value="{{ user.phone }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none" />
       </div>
     </div>
     <div>
-      <label class="block text-xs font-semibold text-slate-600 mb-1">Viloyat ({{ shop.name }} ochiq hududlari)</label>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">{% blocktrans with shop=shop.name %}Viloyat ({{ shop }} ochiq hududlari){% endblocktrans %}</label>
       <select name="region" onchange="window.location='?region='+this.value" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium" required>
         {% for r in regions %}
-          <option value="{{ r.id }}" {% if selected_region and selected_region.id == r.id %}selected{% endif %}>{{ r.name }}</option>
+          <option value="{{ r.id }}" {% if selected_region and selected_region.id == r.id %}selected{% endif %}>{% trans r.name %}</option>
         {% endfor %}
       </select>
     </div>
     <div>
-      <label class="block text-xs font-semibold text-slate-600 mb-1">To'liq manzil (tuman, ko'cha, uy, mo'ljal)</label>
-      <textarea name="address" rows="3" required placeholder="Samarqand sh., Amir Temur ko'chasi 12-uy" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none"></textarea>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">{% trans "To'liq manzil (tuman, ko'cha, uy, mo'ljal)" %}</label>
+      <textarea name="address" rows="3" required placeholder="{% trans "Samarqand sh., Amir Temur ko'chasi 12-uy" %}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none"></textarea>
     </div>
 
     {% if max_cashback > 0 %}
       <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2.5">
         <label class="flex items-center gap-2.5 font-bold text-sm text-emerald-900 cursor-pointer">
           <input type="checkbox" name="use_cashback" value="1" checked class="accent-emerald-600 w-4 h-4" />
-          <span>Keshbek balansidan foydalanish (maksimum: {{ max_cashback|intcomma }} so'm)</span>
+          <span>{% blocktrans with amount=max_cashback|intcomma %}Keshbek balansidan foydalanish (maksimum: {{ amount }} so'm){% endblocktrans %}</span>
         </label>
         <div class="text-xs text-emerald-700">
-          Balansingiz: {{ cashback_balance|intcomma }} so'm. Keshbek faqat keshbek paketlari narxining 100% igacha ishlatiladi, BTS pochta puliga ishlatilmaydi.
+          {% blocktrans with balance=cashback_balance|intcomma %}Balansingiz: {{ balance }} so'm. Keshbek faqat keshbek paketlari narxining 100% igacha ishlatiladi, BTS pochta puliga ishlatilmaydi.{% endblocktrans %}
         </div>
-        <input type="number" name="cashback_amount" min="0" max="{{ max_cashback }}" placeholder="Bo'sh qoldirsangiz maksimum ishlatiladi ({{ max_cashback }})" class="w-full rounded-xl border border-emerald-300 bg-white px-3.5 py-2 text-sm" />
+        {% blocktrans with amount=max_cashback asvar cb_placeholder %}Bo'sh qoldirsangiz maksimum ishlatiladi ({{ amount }}){% endblocktrans %}
+        <input type="number" name="cashback_amount" min="0" max="{{ max_cashback }}" placeholder="{{ cb_placeholder }}" class="w-full rounded-xl border border-emerald-300 bg-white px-3.5 py-2 text-sm" />
       </div>
     {% endif %}
   </div>
 
-  <div class="bg-white border border-slate-200/80 rounded-3xl p-6 h-fit space-y-4 shadow-sm">
-    <h2 class="font-extrabold text-lg text-slate-900">Hisob-kitob</h2>
+  <div class="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 h-fit space-y-4 shadow-sm">
+    <h2 class="font-extrabold text-lg text-slate-900">{% trans "Hisob-kitob" %}</h2>
     <div class="divide-y divide-slate-100 text-sm">
       {% for item in items %}
         <div class="py-2.5 flex justify-between gap-2">
@@ -58,26 +59,26 @@
     </div>
     <div class="space-y-2 text-sm pt-2 border-t border-slate-100">
       <div class="flex justify-between">
-        <span class="text-slate-500">Tovarlar jami:</span>
-        <span class="font-bold">{{ items_total|intcomma }} so'm</span>
+        <span class="text-slate-500">{% trans "Tovarlar jami:" %}</span>
+        <span class="font-bold">{{ items_total|intcomma }} {% trans "so'm" %}</span>
       </div>
       <div class="flex justify-between">
-        <span class="text-slate-500">BTS pochta puli:</span>
-        <span class="font-bold">{{ delivery_cost|intcomma }} so'm</span>
+        <span class="text-slate-500">{% trans "BTS pochta puli:" %}</span>
+        <span class="font-bold">{{ delivery_cost|intcomma }} {% trans "so'm" %}</span>
       </div>
       {% if max_cashback > 0 %}
         <div class="flex justify-between text-emerald-700 font-semibold">
-          <span>Mumkin bo'lgan keshbek:</span>
-          <span>-{{ max_cashback|intcomma }} so'm</span>
+          <span>{% trans "Mumkin bo'lgan keshbek:" %}</span>
+          <span>-{{ max_cashback|intcomma }} {% trans "so'm" %}</span>
         </div>
       {% endif %}
     </div>
     <div class="pt-4 border-t border-slate-100 flex justify-between font-extrabold text-lg">
-      <span>To'lanadigan summa:</span>
-      <span class="text-brand-700">{{ total_with_max_cb|intcomma }} so'm</span>
+      <span>{% trans "To'lanadigan summa:" %}</span>
+      <span class="text-brand-700">{{ total_with_max_cb|intcomma }} {% trans "so'm" %}</span>
     </div>
     <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow-md shadow-brand-600/20 transition">
-      Buyurtma berish va to'lash
+      {% trans "Buyurtma berish va to'lash" %}
     </button>
   </div>
 </form>

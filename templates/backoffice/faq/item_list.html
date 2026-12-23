@@ -1,40 +1,41 @@
 {% extends "backoffice/base.html" %}
-{% block title %}FAQ savol-javoblar — KeshbekAdmin{% endblock %}
-{% block page_title %}Savol-javoblar ro'yxati{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "FAQ savol-javoblar — KeshbekAdmin" %}{% endblock %}
+{% block page_title %}{% trans "Savol-javoblar ro'yxati" %}{% endblock %}
 {% block content %}
 {% include "backoffice/faq/_subnav.html" %}
 
 <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
   <!-- Filtrlar -->
   <form method="get" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-    <input type="text" name="q" value="{{ q }}" placeholder="Savol yoki slug qidirish..."
+    <input type="text" name="q" value="{{ q }}" placeholder="{% trans 'Savol yoki slug qidirish...' %}"
       class="lg:col-span-2 rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
     <select name="category" class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
-      <option value="">Barcha bo'limlar</option>
+      <option value="">{% trans "Barcha bo'limlar" %}</option>
       {% for cat in categories %}
         <option value="{{ cat.pk }}" {% if selected_category == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat.title_uz }}</option>
       {% endfor %}
     </select>
     <select name="status" class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
-      <option value="">Barcha holatlar</option>
+      <option value="">{% trans "Barcha holatlar" %}</option>
       {% for val, label in statuses %}
         <option value="{{ val }}" {% if selected_status == val %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
     <select name="audience" class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
-      <option value="">Barcha auditoriya</option>
+      <option value="">{% trans "Barcha auditoriya" %}</option>
       {% for val, label in audiences %}
         <option value="{{ val }}" {% if selected_audience == val %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
     <div class="flex gap-2">
       <select name="sort" class="flex-1 rounded-xl border border-slate-200 px-2.5 py-2 text-xs">
-        <option value="order" {% if selected_sort == "order" %}selected{% endif %}>Tartib</option>
-        <option value="views" {% if selected_sort == "views" %}selected{% endif %}>Ko'rishlar</option>
-        <option value="updated" {% if selected_sort == "updated" %}selected{% endif %}>Yangilangan</option>
-        <option value="dislikes" {% if selected_sort == "dislikes" %}selected{% endif %}>Salbiy (👎)</option>
+        <option value="order" {% if selected_sort == "order" %}selected{% endif %}>{% trans "Tartib" %}</option>
+        <option value="views" {% if selected_sort == "views" %}selected{% endif %}>{% trans "Ko'rishlar" %}</option>
+        <option value="updated" {% if selected_sort == "updated" %}selected{% endif %}>{% trans "Yangilangan" %}</option>
+        <option value="dislikes" {% if selected_sort == "dislikes" %}selected{% endif %}>{% trans "Salbiy (👎)" %}</option>
       </select>
-      <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Filtr</button>
+      <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">{% trans "Filtr" %}</button>
     </div>
   </form>
 
@@ -44,14 +45,14 @@
     {% if can_edit %}
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <select name="bulk_action" class="rounded-lg border border-slate-200 px-3 py-1.5">
-          <option value="">Ommaviy amal...</option>
-          {% if can_publish %}<option value="publish">E'lon qilish</option>{% endif %}
-          <option value="draft">Qoralamaga qaytarish</option>
-          <option value="archive">Arxivlash</option>
-          <option value="pin">Yuqoriga qadash</option>
-          <option value="unpin">Qadashdan olish</option>
+          <option value="">{% trans "Ommaviy amal..." %}</option>
+          {% if can_publish %}<option value="publish">{% trans "E'lon qilish" %}</option>{% endif %}
+          <option value="draft">{% trans "Qoralamaga qaytarish" %}</option>
+          <option value="archive">{% trans "Arxivlash" %}</option>
+          <option value="pin">{% trans "Yuqoriga qadash" %}</option>
+          <option value="unpin">{% trans "Qadashdan olish" %}</option>
         </select>
-        <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800">Qo'llash</button>
+        <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800">{% trans "Qo'llash" %}</button>
       </div>
     {% endif %}
 
@@ -60,13 +61,13 @@
         <thead class="text-xs text-slate-500 border-b border-slate-100">
           <tr>
             <th class="py-2.5 w-8"><input type="checkbox" onclick="document.querySelectorAll('.row-chk').forEach(c => c.checked = this.checked)" /></th>
-            <th class="py-2.5">Savol</th>
-            <th class="py-2.5">Bo'lim</th>
-            <th class="py-2.5">Auditoriya</th>
-            <th class="py-2.5">Holat</th>
-            <th class="py-2.5">Statistika</th>
-            <th class="py-2.5">Versiya</th>
-            <th class="py-2.5 text-right">Amallar</th>
+            <th class="py-2.5">{% trans "Savol" %}</th>
+            <th class="py-2.5">{% trans "Bo'lim" %}</th>
+            <th class="py-2.5">{% trans "Auditoriya" %}</th>
+            <th class="py-2.5">{% trans "Holat" %}</th>
+            <th class="py-2.5">{% trans "Statistika" %}</th>
+            <th class="py-2.5">{% trans "Versiya" %}</th>
+            <th class="py-2.5 text-right">{% trans "Amallar" %}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
@@ -91,18 +92,18 @@
                 </span>
               </td>
               <td class="py-3 text-xs text-slate-500 whitespace-nowrap">
-                {{ item.view_count }} ko'rish &bull; 👍{{ item.helpful_yes }} / 👎{{ item.helpful_no }}
+                {{ item.view_count }} {% trans "ko'rish" %} &bull; 👍{{ item.helpful_yes }} / 👎{{ item.helpful_no }}
               </td>
               <td class="py-3 text-xs">
                 <a href="{% url 'backoffice:faq_item_revisions' item.pk %}" class="font-mono text-violet-700 hover:underline">v{{ item.rev_count }}</a>
               </td>
               <td class="py-3 text-right text-xs whitespace-nowrap space-x-2">
-                <a href="{% url 'backoffice:faq_item_edit' item.pk %}" class="font-bold text-slate-700 hover:text-violet-700">Tahrirlash</a>
-                <a href="{% url 'backoffice:faq_item_revisions' item.pk %}" class="font-semibold text-slate-400 hover:text-slate-700">Tarix</a>
+                <a href="{% url 'backoffice:faq_item_edit' item.pk %}" class="font-bold text-slate-700 hover:text-violet-700">{% trans "Tahrirlash" %}</a>
+                <a href="{% url 'backoffice:faq_item_revisions' item.pk %}" class="font-semibold text-slate-400 hover:text-slate-700">{% trans "Tarix" %}</a>
               </td>
             </tr>
           {% empty %}
-            <tr><td colspan="8" class="py-8 text-center text-slate-400">Savol topilmadi.</td></tr>
+            <tr><td colspan="8" class="py-8 text-center text-slate-400">{% trans "Savol topilmadi." %}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -111,13 +112,13 @@
 
   {% if page_obj.has_other_pages %}
     <div class="flex items-center justify-between pt-2 text-xs text-slate-600">
-      <span>Sahifa {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      <span>{% trans "Sahifa" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
       <div class="flex gap-2">
         {% if page_obj.has_previous %}
-          <a href="?page={{ page_obj.previous_page_number }}&q={{ q }}&category={{ selected_category }}&status={{ selected_status }}&audience={{ selected_audience }}&sort={{ selected_sort }}" class="px-3 py-1 rounded border border-slate-200 hover:bg-slate-50">Oldingi</a>
+          <a href="?page={{ page_obj.previous_page_number }}&q={{ q }}&category={{ selected_category }}&status={{ selected_status }}&audience={{ selected_audience }}&sort={{ selected_sort }}" class="px-3 py-1 rounded border border-slate-200 hover:bg-slate-50">{% trans "Oldingi" %}</a>
         {% endif %}
         {% if page_obj.has_next %}
-          <a href="?page={{ page_obj.next_page_number }}&q={{ q }}&category={{ selected_category }}&status={{ selected_status }}&audience={{ selected_audience }}&sort={{ selected_sort }}" class="px-3 py-1 rounded border border-slate-200 hover:bg-slate-50">Keyingi</a>
+          <a href="?page={{ page_obj.next_page_number }}&q={{ q }}&category={{ selected_category }}&status={{ selected_status }}&audience={{ selected_audience }}&sort={{ selected_sort }}" class="px-3 py-1 rounded border border-slate-200 hover:bg-slate-50">{% trans "Keyingi" %}</a>
         {% endif %}
       </div>
     </div>
