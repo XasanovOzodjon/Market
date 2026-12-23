@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
 from apps.catalog.models import Product
 from apps.core.models import SiteSettings
 from apps.core.utils import get_client_ip
@@ -53,7 +54,7 @@ def _get_verified_phone(session):
 
 def referral_redirect(request, code):
     request.session["referral_code"] = code.strip().upper()
-    messages.info(request, f"Taklif kodi saqlandi: {request.session['referral_code']}")
+    messages.info(request, _("Taklif kodi saqlandi: %(code)s") % {"code": request.session["referral_code"]})
     if request.user.is_authenticated:
         return redirect("catalog:home")
     return redirect("accounts:login")
@@ -61,7 +62,7 @@ def referral_redirect(request, code):
 
 def partner_redirect(request, code):
     request.session["partner_code"] = code.strip().upper()
-    messages.info(request, f"Partnyor kodi saqlandi: {request.session['partner_code']}")
+    messages.info(request, _("Partnyor kodi saqlandi: %(code)s") % {"code": request.session["partner_code"]})
     if request.user.is_authenticated:
         return redirect("catalog:home")
     return redirect("accounts:login")
@@ -102,7 +103,7 @@ def login_view(request):
         if action == "send_otp":
             phone = normalize_phone(request.POST.get("phone", ""))
             if not phone or len(phone) < 9:
-                messages.error(request, "To'g'ri telefon raqam kiriting (masalan +998901234567).")
+                messages.error(request, _("To'g'ri telefon raqam kiriting (masalan +998901234567)."))
             else:
                 try:
                     otp = send_otp(phone, ip=client_ip)
@@ -114,7 +115,7 @@ def login_view(request):
                     phone_value = phone
                     if settings.DEBUG:
                         debug_otp = otp.code
-                    messages.success(request, f"{phone} raqamiga tasdiqlash kodi yuborildi.")
+                    messages.success(request, _("%(phone)s raqamiga tasdiqlash kodi yuborildi.") % {"phone": phone})
                 except ValidationError as exc:
                     messages.error(request, exc.message)
 
@@ -129,7 +130,7 @@ def login_view(request):
                     phone_value = phone
                     if settings.DEBUG:
                         debug_otp = otp.code
-                    messages.success(request, f"{phone} raqamiga yangi kod yuborildi.")
+                    messages.success(request, _("%(phone)s raqamiga yangi kod yuborildi.") % {"phone": phone})
                 except ValidationError as exc:
                     step = "verify"
                     phone_value = phone
@@ -164,7 +165,7 @@ def login_view(request):
                 if existing is not None:
                     if existing.is_staff or existing.is_superuser:
                         _clear_otp_session(request.session)
-                        messages.error(request, "Bu telefon raqam bilan ushbu saytga kirish mumkin emas.")
+                        messages.error(request, _("Bu telefon raqam bilan ushbu saytga kirish mumkin emas."))
                         step = "phone"
                         phone_value = ""
                     else:
@@ -173,7 +174,7 @@ def login_view(request):
                         _clear_otp_session(request.session)
                         if existing.region_id:
                             request.session["region_id"] = existing.region_id
-                        messages.success(request, "Tizimga muvaffaqiyatli kirdingiz.")
+                        messages.success(request, _("Tizimga muvaffaqiyatli kirdingiz."))
                         return redirect(_safe_next_url(request))
                 else:
                     # Yangi foydalanuvchi: hali bazaga yozmaymiz, avval 3-bosqich (ism, familiya, GPS, rozilik)
@@ -186,7 +187,7 @@ def login_view(request):
         elif action == "complete_registration":
             verified_phone = _get_verified_phone(request.session)
             if not verified_phone:
-                messages.error(request, "Tasdiqlash muddati tugagan. Qaytadan telefon raqamingizni kiriting.")
+                messages.error(request, _("Tasdiqlash muddati tugagan. Qaytadan telefon raqamingizni kiriting."))
                 step = "phone"
                 phone_value = ""
             else:
@@ -196,7 +197,7 @@ def login_view(request):
                 region_id = request.POST.get("region_id") or request.session.get("region_id")
                 region = Region.objects.filter(pk=region_id).first() if region_id else None
                 try:
-                    user, _ = complete_registration(
+                    user, _created = complete_registration(
                         request=request,
                         phone=verified_phone,
                         first_name=first_name_val,
@@ -274,7 +275,7 @@ def privacy_view(request):
         request,
         "accounts/legal_placeholder.html",
         {
-            "doc_title": "Shaxsiy ma'lumotlarni qayta ishlash siyosati",
+            "doc_title": _("Shaxsiy ma'lumotlarni qayta ishlash siyosati"),
             "doc_code": "privacy",
         },
     )
@@ -285,7 +286,7 @@ def offer_view(request):
         request,
         "accounts/legal_placeholder.html",
         {
-            "doc_title": "Ommaviy oferta (Foydalanish shartlari)",
+            "doc_title": _("Ommaviy oferta (Foydalanish shartlari)"),
             "doc_code": "offer",
         },
     )
@@ -318,16 +319,16 @@ def cabinet_view(request):
             try:
                 validate_email(email)
             except ValidationError:
-                errors.append("Email manzil noto'g'ri kiritilgan.")
+                errors.append(_("Email manzil noto'g'ri kiritilgan."))
 
         birth_date_obj = None
         if birth_date_raw:
             try:
                 birth_date_obj = date.fromisoformat(birth_date_raw)
                 if birth_date_obj > date.today():
-                    errors.append("Tug'ilgan kun kelajakda bo'lishi mumkin emas.")
+                    errors.append(_("Tug'ilgan kun kelajakda bo'lishi mumkin emas."))
             except ValueError:
-                errors.append("Tug'ilgan kun formati noto'g'ri.")
+                errors.append(_("Tug'ilgan kun formati noto'g'ri."))
 
         allowed_genders = {
             "",
@@ -335,12 +336,12 @@ def cabinet_view(request):
             request.user.GENDER_FEMALE,
         }
         if gender not in allowed_genders:
-            errors.append("Jins qiymati noto'g'ri.")
+            errors.append(_("Jins qiymati noto'g'ri."))
 
         avatar_file = request.FILES.get("avatar")
         if avatar_file:
             if avatar_file.size > 5 * 1024 * 1024:
-                errors.append("Profil rasmi 5 MB dan katta bo'lmasligi kerak.")
+                errors.append(_("Profil rasmi 5 MB dan katta bo'lmasligi kerak."))
             else:
                 try:
                     from PIL import Image
@@ -349,7 +350,7 @@ def cabinet_view(request):
                     img.verify()
                     avatar_file.seek(0)
                 except Exception:
-                    errors.append("Faqat rasm faylini (JPG, PNG, WEBP) yuklang.")
+                    errors.append(_("Faqat rasm faylini (JPG, PNG, WEBP) yuklang."))
 
         if errors:
             for err in errors:
@@ -402,7 +403,7 @@ def cabinet_view(request):
                 update_fields.append("avatar")
 
             request.user.save(update_fields=update_fields)
-            messages.success(request, "Profil ma'lumotlari saqlandi.")
+            messages.success(request, _("Profil ma'lumotlari saqlandi."))
             return redirect("accounts:cabinet")
 
     orders_qs = Order.objects.filter(user=request.user).select_related("shop", "region")

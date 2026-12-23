@@ -5,6 +5,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.utils.translation import gettext as _
 from apps.orders.models import Order
 from apps.orders.services import mark_paid
 from .models import Payment
@@ -84,15 +85,15 @@ def process_payment_webhook(
         Payment.Provider.PAYME,
         Payment.Provider.UZUM,
     ):
-        raise ValidationError("Noto'g'ri to'lov tizimi.")
+        raise ValidationError(_("Noto'g'ri to'lov tizimi."))
 
     if not verify_provider_signature(provider, payload, headers):
-        raise PermissionDenied("Imzo (signature) noto'g'ri.")
+        raise PermissionDenied(_("Imzo (signature) noto'g'ri."))
 
     order = Order.objects.select_for_update().get(pk=order_id)
     amount_dec = Decimal(str(amount))
     if amount_dec != order.total:
-        raise ValidationError("To'lov summasi buyurtma summasiga mos kelmadi.")
+        raise ValidationError(_("To'lov summasi buyurtma summasiga mos kelmadi."))
 
     payment = Payment.objects.filter(
         provider=provider, transaction_id=transaction_id

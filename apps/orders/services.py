@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from apps.cashback import services as cashback
 from apps.delivery.services import calculate_delivery_cost
 from apps.partners import services as partners
@@ -24,20 +25,25 @@ def create_order_from_cart(
 ) -> Order:
     items = cart.items()
     if not items:
-        raise ValidationError("Savat bo'sh.")
+        raise ValidationError(_("Savat bo'sh."))
     shop = cart.shop()
     if not shop or not shop.is_active:
-        raise ValidationError("Do'kon faol emas.")
+        raise ValidationError(_("Do'kon faol emas."))
     if not region or not shop.delivers_to(region):
-        raise ValidationError(f"{shop.name} {region.name if region else 'tanlangan hudud'}ga yetkazib bermaydi.")
+        raise ValidationError(
+            _("%(shop)s %(region)sga yetkazib bermaydi.")
+            % {"shop": shop.name, "region": _(region.name) if region else _("tanlangan hudud")}
+        )
 
     for entry in items:
         if entry["product"].stock < entry["qty"]:
-            raise ValidationError(f"{entry['product'].name} omborda yetarli emas.")
+            raise ValidationError(
+                _("%(product)s omborda yetarli emas.") % {"product": entry["product"].name}
+            )
 
     items_total = sum((entry["line_total"] for entry in items), Decimal("0"))
     total_weight = sum(entry["weight_grams"] for entry in items)
-    delivery_cost, _ = calculate_delivery_cost(region, total_weight)
+    delivery_cost, _delivery_meta = calculate_delivery_cost(region, total_weight)
 
     max_cb = cashback.max_cashback_for_cart(user, items)
     if use_max_cashback:
@@ -104,7 +110,7 @@ def mark_paid(order: Order) -> Order:
 def mark_shipped(order: Order, tracking: str = "") -> Order:
     order = Order.objects.select_for_update().get(pk=order.pk)
     if order.status not in (Order.Status.PAID, Order.Status.SHIPPED):
-        raise ValidationError("Faqat to'langan buyurtmani yuborilgan deb belgilash mumkin.")
+        raise ValidationError(_("Faqat to'langan buyurtmani yuborilgan deb belgilash mumkin."))
     order.status = Order.Status.SHIPPED
     if tracking:
         order.bts_tracking = tracking.strip()
@@ -118,7 +124,7 @@ def mark_delivered(order: Order) -> Order:
     if order.status == Order.Status.DELIVERED:
         return order
     if order.status not in (Order.Status.PAID, Order.Status.SHIPPED):
-        raise ValidationError("Buyurtma avval to'langan yoki yuborilgan bo'lishi kerak.")
+        raise ValidationError(_("Buyurtma avval to'langan yoki yuborilgan bo'lishi kerak."))
     now = timezone.now()
     hold_days = getattr(settings, "CASHBACK_HOLD_DAYS", 7)
     order.status = Order.Status.DELIVERED

@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Payment(models.Model):
@@ -8,10 +9,10 @@ class Payment(models.Model):
         UZUM = "uzum", "Uzum Bank"
 
     class Status(models.TextChoices):
-        PENDING = "pending", "Kutilmoqda"
-        SUCCESS = "success", "Muvaffaqiyatli"
-        FAILED = "failed", "Xato"
-        CANCELLED = "cancelled", "Bekor qilingan"
+        PENDING = "pending", _("Kutilmoqda")
+        SUCCESS = "success", _("Muvaffaqiyatli")
+        FAILED = "failed", _("Xato")
+        CANCELLED = "cancelled", _("Bekor qilingan")
 
     order = models.ForeignKey(
         "orders.Order",

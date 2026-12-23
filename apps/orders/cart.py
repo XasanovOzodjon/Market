@@ -1,5 +1,6 @@
 from decimal import Decimal
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext as _
 from apps.catalog.models import Product
 from apps.shops.models import Shop
 
@@ -32,22 +33,26 @@ class Cart:
     def add(self, product: Product, qty: int = 1):
         qty = max(1, int(qty))
         if not product.is_active or not product.shop.is_active:
-            raise ValidationError("Tovar hozircha sotuvda emas.")
+            raise ValidationError(_("Tovar hozircha sotuvda emas."))
         if product.stock < qty:
-            raise ValidationError("Omborda yetarli tovar yo'q.")
+            raise ValidationError(_("Omborda yetarli tovar yo'q."))
 
         current_shop_id = self.cart.get("shop_id")
         if current_shop_id and current_shop_id != product.shop_id and self.cart["items"]:
             raise ValidationError(
-                "Bir buyurtmada faqat bitta do'kon tovarlari bo'lishi mumkin. "
-                "Yangi do'kondan olish uchun avval savatni tozalang."
+                _(
+                    "Bir buyurtmada faqat bitta do'kon tovarlari bo'lishi mumkin. "
+                    "Yangi do'kondan olish uchun avval savatni tozalang."
+                )
             )
 
         self.cart["shop_id"] = product.shop_id
         pid = str(product.id)
         new_qty = self.cart["items"].get(pid, 0) + qty
         if new_qty > product.stock:
-            raise ValidationError(f"Omborda faqat {product.stock} dona qolgan.")
+            raise ValidationError(
+                _("Omborda faqat %(count)s dona qolgan.") % {"count": product.stock}
+            )
         self.cart["items"][pid] = new_qty
         self.save()
 
@@ -64,7 +69,9 @@ class Cart:
             self.remove(product_id)
             return
         if qty > product.stock:
-            raise ValidationError(f"Omborda faqat {product.stock} dona qolgan.")
+            raise ValidationError(
+                _("Omborda faqat %(count)s dona qolgan.") % {"count": product.stock}
+            )
         self.cart["items"][pid] = qty
         self.save()
 

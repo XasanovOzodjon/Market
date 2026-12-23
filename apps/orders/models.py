@@ -1,15 +1,16 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Order(models.Model):
     class Status(models.TextChoices):
-        NEW = "new", "Yangi (to'lanmagan)"
-        PAID = "paid", "To'langan"
-        SHIPPED = "shipped", "Yuborilgan"
-        DELIVERED = "delivered", "Yetkazilgan"
-        RETURNED = "returned", "Qaytarilgan"
-        CANCELLED = "cancelled", "Bekor qilingan"
+        NEW = "new", _("Yangi (to'lanmagan)")
+        PAID = "paid", _("To'langan")
+        SHIPPED = "shipped", _("Yuborilgan")
+        DELIVERED = "delivered", _("Yetkazilgan")
+        RETURNED = "returned", _("Qaytarilgan")
+        CANCELLED = "cancelled", _("Bekor qilingan")
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -52,11 +53,11 @@ class Order(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
-        verbose_name = "Buyurtma"
-        verbose_name_plural = "Buyurtmalar"
+        verbose_name = _("Buyurtma")
+        verbose_name_plural = _("Buyurtmalar")
 
     def __str__(self):
-        return f"Buyurtma #{self.pk} ({self.get_status_display()})"
+        return _("Buyurtma #%(id)s (%(status)s)") % {"id": self.pk, "status": self.get_status_display()}
 
 
 class OrderItem(models.Model):
