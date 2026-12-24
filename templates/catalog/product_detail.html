@@ -82,6 +82,35 @@
       transform: translateY(0);
     }
   }
+  @keyframes pdImgEnter {
+    from {
+      opacity: 0.4;
+      transform: scale(1.045);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes pdBadgePop {
+    0% { opacity: 0; transform: scale(0.75) translateY(-4px); }
+    65% { opacity: 1; transform: scale(1.06) translateY(0); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes pdBadgeGlow {
+    0%, 100% { box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28), 0 0 0 0 rgba(16, 185, 129, 0.35); }
+    50% { box-shadow: 0 8px 22px rgba(5, 150, 105, 0.36), 0 0 0 6px rgba(16, 185, 129, 0); }
+  }
+  @keyframes pdRowSlide {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
 
   .pd-reveal {
     animation: pdReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -90,6 +119,43 @@
   .pd-delay-2 { animation-delay: 0.12s; }
   .pd-delay-3 { animation-delay: 0.18s; }
   .pd-delay-4 { animation-delay: 0.24s; }
+
+  /* Sahifa ochilganda asosiy rasm silliq joylashadi */
+  .pd-img-enter { animation: pdImgEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .pd-badge-pop { animation: pdBadgePop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+  .pd-cb-trigger { animation: pdBadgePop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both, pdBadgeGlow 2.8s ease-in-out 0.8s infinite; }
+
+  /* Qisqacha ma'lumot qatorlari navbatma-navbat chiqadi */
+  .pd-row-in { animation: pdRowSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  /* Keshbek 10% tooltip popover animatsiyasi */
+  .pd-cb-popover {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.95);
+    transform-origin: top left;
+    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+    pointer-events: none;
+  }
+  .pd-cb-badge-wrap:hover .pd-cb-popover,
+  .pd-cb-badge-wrap:focus-within .pd-cb-popover,
+  .pd-cb-badge-wrap.is-open .pd-cb-popover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  /* Skroll paytida ko'rinishga kiruvchi bo'limlar */
+  .pd-scroll-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pd-scroll-reveal.is-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
 
   .pd-slide-next { animation: pdSlideNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .pd-slide-prev { animation: pdSlidePrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -166,19 +232,25 @@
 
   /* Kartalar uchun yumshoq hover lift */
   .pd-side-card {
-    transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: border-color 0.22s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .pd-side-card:hover {
-    border-color: rgba(112, 0, 255, 0.22);
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    border-color: rgba(112, 0, 255, 0.24);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.07);
+    transform: translateY(-2px);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pd-reveal, .pd-slide-next, .pd-slide-prev, .pd-tab-panel-in, .pd-form-in, .pd-lb-zoom-in, .pd-qty-pop {
+    .pd-reveal, .pd-slide-next, .pd-slide-prev, .pd-tab-panel-in, .pd-form-in, .pd-lb-zoom-in, .pd-qty-pop,
+    .pd-img-enter, .pd-badge-pop, .pd-cb-trigger, .pd-row-in {
       animation: none !important;
     }
-    .pd-bar-fill, .pd-tab-pill, .pd-stage-img, .pd-side-card {
+    .pd-bar-fill, .pd-tab-pill, .pd-stage-img, .pd-side-card, .pd-cb-popover, .pd-scroll-reveal {
       transition: none !important;
+    }
+    .pd-scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
     }
     .pd-btn-sheen:hover::after {
       animation: none !important;
@@ -225,38 +297,39 @@
 
         <!-- Main Image Stage (Crossfade, Hover Zoom, Swipe, Lightbox) -->
         <div class="flex-1 min-w-0 space-y-2.5">
+          <!-- 1:1 studiya rasmlar kesilmasdan to'liq ko'rinishi uchun aspect-square ishlatiladi -->
           <div id="main-stage"
-            class="pd-stage relative w-full aspect-[4/5] bg-[#F2F4F7] rounded-2xl overflow-hidden group select-none border border-slate-100 shadow-inner">
+            class="pd-stage relative w-full aspect-square bg-[#f5f6fa] rounded-2xl overflow-hidden group select-none border border-slate-200/60 shadow-[0_12px_36px_rgba(15,23,42,0.06)]">
             {% if gallery_images %}
               <img id="main-product-img"
                 src="{{ gallery_images.0.image.url }}"
                 alt="{{ product.name }}"
                 onclick="openLightboxFromGallery()"
                 draggable="false"
-                class="pd-stage-img w-full h-full object-cover cursor-zoom-in" />
+                class="pd-stage-img pd-img-enter w-full h-full object-cover cursor-zoom-in" />
 
               {% if gallery_images|length > 1 %}
                 <!-- Subtle Glass Chevrons -->
                 <button type="button" onclick="event.stopPropagation(); stepGallery(-1)" aria-label="{% trans 'Oldingi' %}"
-                  class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg backdrop-blur-md flex items-center justify-center transition-all duration-200 sm:opacity-0 sm:group-hover:opacity-100 sm:-translate-x-1 sm:group-hover:translate-x-0 hover:scale-105 active:scale-95 cursor-pointer z-10">
+                  class="pd-no-zoom absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg backdrop-blur-md flex items-center justify-center transition-all duration-200 sm:opacity-0 sm:group-hover:opacity-100 sm:-translate-x-1 sm:group-hover:translate-x-0 hover:scale-105 active:scale-95 cursor-pointer z-10">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
                 <button type="button" onclick="event.stopPropagation(); stepGallery(1)" aria-label="{% trans 'Keyingi' %}"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg backdrop-blur-md flex items-center justify-center transition-all duration-200 sm:opacity-0 sm:group-hover:opacity-100 sm:translate-x-1 sm:group-hover:translate-x-0 hover:scale-105 active:scale-95 cursor-pointer z-10">
+                  class="pd-no-zoom absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg backdrop-blur-md flex items-center justify-center transition-all duration-200 sm:opacity-0 sm:group-hover:opacity-100 sm:translate-x-1 sm:group-hover:translate-x-0 hover:scale-105 active:scale-95 cursor-pointer z-10">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                 </button>
               {% endif %}
 
               <!-- Top-right glass action buttons (Share + Zoom) -->
-              <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+              <div class="pd-no-zoom absolute top-3 right-3 flex items-center gap-1.5 z-10">
                 <button type="button" onclick="event.stopPropagation(); shareProduct()"
                   title="{% trans 'Ulashish' %}" aria-label="{% trans 'Ulashish' %}"
-                  class="w-9 h-9 rounded-full bg-white/85 hover:bg-white text-slate-700 hover:text-brand-600 shadow-sm backdrop-blur-md flex items-center justify-center transition hover:scale-105 active:scale-95 cursor-pointer">
+                  class="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 hover:text-brand-600 shadow-sm backdrop-blur-md flex items-center justify-center transition hover:scale-110 active:scale-90 cursor-pointer border border-white/60">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
                 </button>
                 <button type="button" onclick="event.stopPropagation(); openLightboxFromGallery()"
                   title="{{ lbl_zoom_in }}" aria-label="{{ lbl_zoom_in }}"
-                  class="w-9 h-9 rounded-full bg-white/85 hover:bg-white text-slate-700 hover:text-slate-900 shadow-sm backdrop-blur-md flex items-center justify-center transition hover:scale-105 active:scale-95 cursor-pointer">
+                  class="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 hover:text-slate-900 shadow-sm backdrop-blur-md flex items-center justify-center transition hover:scale-110 active:scale-90 cursor-pointer border border-white/60">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/></svg>
                 </button>
               </div>
@@ -295,15 +368,39 @@
               </button>
             {% endif %}
 
-            <!-- Floating Badges Top-Left -->
-            <div class="absolute top-3 left-3 flex flex-col gap-1.5 pointer-events-none z-10">
+            <!-- Rasm tepasidagi interaktiv yorliqlar: Keshbek 10% ustiga olib borganda bonus ma'lumoti chiqadi -->
+            <div class="pd-no-zoom absolute top-3 left-3 flex flex-col items-start gap-1.5 z-20">
               {% if product.is_cashback_package %}
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-600/95 backdrop-blur-sm text-white text-xs font-bold shadow-md shadow-emerald-600/20">
-                  <span>&#9733;</span> {% trans "Keshbek" %} {{ product.cashback_percent|floatformat:0 }}%
-                </span>
+                <div class="pd-cb-badge-wrap relative z-30" id="cb-badge-wrap">
+                  <button type="button"
+                    onclick="event.stopPropagation(); this.parentElement.classList.toggle('is-open')"
+                    aria-describedby="cb-bonus-tooltip"
+                    class="pd-cb-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold cursor-pointer transition hover:scale-105 active:scale-95 backdrop-blur-sm">
+                    <span class="text-amber-200">&#9733;</span>
+                    <span>{% trans "Keshbek" %} {{ product.cashback_percent|floatformat:0 }}%</span>
+                    <svg class="w-3.5 h-3.5 opacity-85" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5m0-8h.01"/>
+                    </svg>
+                  </button>
+
+                  <!-- Hover/Focus/Click da ochiladigan yuqori kontrastli dark glass popover -->
+                  <div id="cb-bonus-tooltip" role="tooltip"
+                    class="pd-cb-popover absolute left-0 top-full mt-2.5 z-40 w-[270px] sm:w-[310px] p-4 rounded-2xl bg-slate-900/95 backdrop-blur-xl text-white shadow-[0_20px_48px_rgba(15,23,42,0.42)] border border-white/15">
+                    <span class="absolute -top-1.5 left-6 w-3 h-3 rotate-45 bg-slate-900/95 border-l border-t border-white/15"></span>
+                    <div class="relative z-10 flex items-start gap-3">
+                      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">
+                        {{ product.cashback_percent|floatformat:0 }}%
+                      </span>
+                      <div class="text-xs leading-relaxed">
+                        <div class="font-bold text-white">{% blocktrans with bonus=prices.cashback|intcomma %}Keshbek paketi — Do'stingiz uchun {{ bonus }} so'm bonus!{% endblocktrans %}</div>
+                        <div class="text-slate-300 mt-1 text-[11px]">{% trans "Taklif havolangiz orqali xarid qilinsa, balansingizga tushadi va paket xaridiga 100% ishlatiladi." %}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               {% endif %}
               {% if product.discount_percent > 0 %}
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-rose-500/95 backdrop-blur-sm text-white text-xs font-bold shadow-md shadow-rose-500/20 w-fit">
+                <span class="pd-badge-pop relative z-10 inline-flex items-center px-2.5 py-1 rounded-full bg-rose-500/95 backdrop-blur-sm text-white text-xs font-bold shadow-md shadow-rose-500/25 w-fit pointer-events-none">
                   &minus;{{ product.discount_percent }}%
                 </span>
               {% endif %}
@@ -325,28 +422,21 @@
     <!-- Center Column: Title, Badges, Rating, Variants, Highlights -->
     <div class="lg:col-span-4 space-y-5 pd-reveal pd-delay-2">
       <div class="space-y-2.5">
-        <h1 class="text-xl sm:text-[23px] font-bold text-slate-900 leading-snug tracking-tight">
+        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug tracking-tight">
           {{ product.name }}
         </h1>
 
-        {% if product.warranty_months > 0 or product.is_cashback_package %}
+        {% if product.warranty_months > 0 %}
           <div class="flex flex-wrap items-center gap-2">
-            {% if product.warranty_months > 0 %}
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wide">
-                <svg class="w-3.5 h-3.5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-                {% blocktrans with months=product.warranty_months %}Kafolat {{ months }} oy{% endblocktrans %}
-              </span>
-            {% endif %}
-            {% if product.is_cashback_package %}
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[11px] font-bold">
-                {% blocktrans with pct=product.cashback_percent|floatformat:0 %}{{ pct }}% keshbek paketi{% endblocktrans %}
-              </span>
-            {% endif %}
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">
+              <svg class="w-3.5 h-3.5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+              {% blocktrans with months=product.warranty_months %}Kafolat {{ months }} oy{% endblocktrans %}
+            </span>
           </div>
         {% endif %}
 
-        <!-- Rating & Social Proof Row -->
-        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500">
+        <!-- Reyting, buyurtma soni va nusxalanadigan Artikul bir qatorda -->
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-slate-500">
           {% if review_count > 0 %}
             <a href="#reviews" class="inline-flex items-center gap-1 text-slate-700 hover:text-brand-600 transition">
               <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -371,6 +461,13 @@
             <span class="text-slate-300">&bull;</span>
             <span>{% blocktrans with count=order_count %}{{ count }}+ buyurtma{% endblocktrans %}</span>
           {% endif %}
+          <span class="text-slate-300">&bull;</span>
+          <button type="button" id="sku-copy-btn" onclick="copySku('{{ product.display_sku|escapejs }}')"
+            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-700 font-medium cursor-pointer transition">
+            <span>{{ product.display_sku }}</span>
+            <svg id="sku-icon-copy" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <svg id="sku-icon-ok" class="w-3 h-3 hidden text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </button>
         </div>
       </div>
 
@@ -407,101 +504,72 @@
         </div>
       {% endif %}
 
-      <!-- Cashback Package Info -->
-      {% if product.is_cashback_package %}
-        <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50/80 to-emerald-50 border border-emerald-200/80 flex items-start gap-3 transition hover:shadow-md hover:shadow-emerald-600/5">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs shadow-sm shadow-emerald-600/25">
-            {{ product.cashback_percent|floatformat:0 }}%
-          </div>
-          <div class="text-xs leading-relaxed">
-            <div class="font-bold text-emerald-950">{% blocktrans with bonus=prices.cashback|intcomma %}Keshbek paketi — Do'stingiz uchun {{ bonus }} so'm bonus!{% endblocktrans %}</div>
-            <div class="text-emerald-700 mt-0.5">{% trans "Taklif havolangiz orqali xarid qilinsa, balansingizga tushadi va paket xaridiga 100% ishlatiladi." %}</div>
-          </div>
-        </div>
-      {% endif %}
-
-      <!-- Quick Highlights -->
+      <!-- Qisqacha ma'lumot (statik keshbek bloki rasm tepasidagi tooltipga ko'chirildi) -->
       <div class="pt-3 border-t border-slate-100 space-y-2.5">
-        <div class="text-sm font-semibold text-slate-900">{% trans "Qisqacha ma'lumot" %}</div>
-        <dl class="space-y-2 text-xs">
-          <div class="flex items-center justify-between gap-3">
-            <dt class="text-slate-500 shrink-0">{% trans "Artikul:" %}</dt>
-            <span class="flex-1 border-b border-dotted border-slate-200 mb-0.5"></span>
-            <dd class="font-semibold text-slate-800 shrink-0">{{ product.display_sku }}</dd>
-          </div>
-          <div class="flex items-center justify-between gap-3">
-            <dt class="text-slate-500 shrink-0">{% trans "Kategoriya:" %}</dt>
-            <span class="flex-1 border-b border-dotted border-slate-200 mb-0.5"></span>
-            <dd class="font-semibold text-slate-800 truncate shrink-0">{{ product.category.name }}</dd>
-          </div>
-          <div class="flex items-center justify-between gap-3">
-            <dt class="text-slate-500 shrink-0">{% trans "Og'irlik:" %}</dt>
-            <span class="flex-1 border-b border-dotted border-slate-200 mb-0.5"></span>
-            <dd class="font-semibold text-slate-800 shrink-0">{{ product.weight_grams }} {% trans "g" %}</dd>
-          </div>
-          {% for key, val in spec_rows|slice:":4" %}
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-slate-500 truncate shrink-0">{{ key }}:</dt>
+        <div class="text-sm font-bold text-slate-900">{% trans "Qisqacha ma'lumot" %}</div>
+        <dl class="space-y-1 text-xs">
+          {% for key, val in spec_rows|slice:":5" %}
+            <div style="animation-delay: {% widthratio forloop.counter 1 55 %}ms"
+              class="pd-row-in flex items-center justify-between gap-3 px-2 -mx-2 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">
+              <dt class="text-slate-500 truncate shrink-0">{{ key }}</dt>
               <span class="flex-1 border-b border-dotted border-slate-200 mb-0.5"></span>
               <dd class="font-semibold text-slate-800 text-right">{{ val }}</dd>
             </div>
           {% endfor %}
+          {% trans "Kategoriya:" as lbl_cat %}
+          <div style="animation-delay: 280ms"
+            class="pd-row-in flex items-center justify-between gap-3 px-2 -mx-2 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">
+            <dt class="text-slate-500 shrink-0">{{ lbl_cat|cut:":" }}</dt>
+            <span class="flex-1 border-b border-dotted border-slate-200 mb-0.5"></span>
+            <dd class="font-semibold text-slate-800 truncate shrink-0">{{ product.category.name }}</dd>
+          </div>
+          {% trans "Og'irlik:" as lbl_weight %}
+          <div style="animation-delay: 330ms"
+            class="pd-row-in flex items-center justify-between gap-3 px-2 -mx-2 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">
+            <dt class="text-slate-500 shrink-0">{{ lbl_weight|cut:":" }}</dt>
+            <span class="flex-1 border-b border-dotted border-slate-200 mb-0.5"></span>
+            <dd class="font-semibold text-slate-800 shrink-0">{{ product.weight_grams }} {% trans "g" %}</dd>
+          </div>
         </dl>
-        <a href="#product-tabs" onclick="switchProductTab('specs')" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700 hover:underline transition">
-          {% trans "Barcha xususiyatlar va tavsif" %} &rarr;
+        <a href="#product-tabs" onclick="switchProductTab('specs')" class="group inline-flex items-center gap-1 pt-1 text-xs font-semibold text-brand-600 hover:text-brand-700 transition">
+          <span>{% trans "Barcha xususiyatlar va tavsif" %}</span>
+          <span class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
         </a>
       </div>
-
-      <!-- Mini Gallery Strip inside info column when product has 2+ images on large screens -->
-      {% if gallery_images|length >= 2 %}
-        <div class="pt-3 border-t border-slate-100 hidden sm:block">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-slate-700">{% blocktrans with count=gallery_images|length %}{{ count }} ta rasm{% endblocktrans %}</span>
-          </div>
-          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-            {% for img in gallery_images|slice:":6" %}
-              <button type="button"
-                onclick="setGalleryIndex({{ forloop.counter0 }}); openLightboxFromGallery();"
-                class="w-14 h-14 rounded-xl overflow-hidden border border-slate-200 hover:border-brand-500 transition-all duration-200 hover:scale-105 shrink-0 cursor-pointer">
-                <img src="{{ img.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover" loading="lazy" />
-              </button>
-            {% endfor %}
-          </div>
-        </div>
-      {% endif %}
     </div>
 
     <!-- Right Column: Sticky Purchase, Delivery, Returns & Shop Cards -->
     <div class="lg:col-span-3 lg:sticky lg:top-24 space-y-3 pd-reveal pd-delay-3">
 
-      <!-- Card 1: Price & Purchase CTA -->
-      <div class="pd-side-card rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 space-y-3.5 shadow-[0_6px_24px_rgba(15,23,42,0.05)]">
+      <!-- Card 1: Narx va xarid (yuqorida nafis gradient chiziq va jonli tugmalar) -->
+      <div class="pd-side-card relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 space-y-3.5 shadow-[0_8px_28px_rgba(15,23,42,0.055)]">
+        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-600 via-indigo-500 to-emerald-500 pointer-events-none"></div>
         <div>
           <div class="flex items-baseline flex-wrap gap-2">
-            <span class="text-2xl sm:text-[27px] font-extrabold text-slate-900 tracking-tight leading-none">
+            <span class="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight leading-none tabular-nums">
               {{ product.sale_price|intcomma }} <span class="text-base font-bold text-slate-700">{% trans "so'm" %}</span>
             </span>
             {% if product.discount_percent > 0 %}
-              <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-600 text-[11px] font-bold">
+              <span class="pd-badge-pop inline-flex items-center px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-600 text-[11px] font-bold">
                 &darr;{{ product.discount_percent }}%
               </span>
             {% endif %}
           </div>
           {% if product.discount_percent > 0 %}
-            <div class="text-xs text-slate-400 line-through mt-1">{{ product.old_price|intcomma }} {% trans "so'm" %}</div>
+            <div class="text-xs text-slate-400 line-through mt-1 tabular-nums">{{ product.old_price|intcomma }} {% trans "so'm" %}</div>
           {% endif %}
         </div>
 
-        <!-- Highlighted Bonus Pill -->
+        <!-- Bonus yorlig'i (matn kesilmasdan to'liq ko'rinishi uchun ixchamlangan) -->
         {% if product.is_cashback_package %}
-          <a href="{% url 'cashback:wallet' %}" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/70 transition border border-slate-100 hover:border-amber-200 group">
-            <span class="flex items-center gap-2 min-w-0">
-              <span class="px-2 py-0.5 rounded-md bg-[#FFE600] text-slate-900 text-xs font-extrabold whitespace-nowrap shadow-xs">
+          <a href="{% url 'cashback:wallet' %}" class="flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-xl bg-slate-50 hover:bg-amber-50/70 transition border border-slate-100 hover:border-amber-200 group">
+            <span class="flex items-center gap-1.5 min-w-0">
+              <span class="px-2 py-0.5 rounded-md bg-[#FFE600] text-slate-900 text-[11px] font-extrabold whitespace-nowrap tabular-nums">
                 +{{ prices.cashback|intcomma }} {% trans "so'm" %}
               </span>
-              <span class="text-[11px] font-medium text-slate-600 truncate">{% trans "10% bonus" %}</span>
+              <span class="text-[11px] font-medium text-slate-600 whitespace-nowrap">{% trans "10% bonus" %}</span>
             </span>
-            <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </a>
         {% elif delivery_rate and delivers_to_current_region %}
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 text-xs">
@@ -511,21 +579,23 @@
         {% endif %}
 
         {% if product.stock > 0 and delivers_to_current_region %}
-          <!-- Quantity Stepper + Live Subtotal -->
-          <div class="space-y-1.5">
+          <!-- Aqlli miqdor stepper: bosib turganda 400ms dan keyin tezlashadi va Jami summani jonli yangilaydi -->
+          <div class="space-y-2">
             <div class="flex items-center justify-between text-xs">
               <span class="text-slate-500 font-medium">{% trans "Miqdor:" %}</span>
-              <div class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50">
-                <button type="button" onclick="adjustProductQty(-1)" class="w-8 h-8 font-bold text-slate-600 hover:text-brand-600 transition cursor-pointer">&minus;</button>
-                <input id="product-qty-input" type="number" value="1" min="1" max="{{ product.stock }}"
-                  oninput="syncProductQty(this.value)"
-                  class="w-10 bg-transparent text-center font-bold text-xs text-slate-900 focus:outline-none" />
-                <button type="button" onclick="adjustProductQty(1)" class="w-8 h-8 font-bold text-slate-600 hover:text-brand-600 transition cursor-pointer">+</button>
+              <div id="product-qty-stepper"
+                class="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-slate-200/90 shadow-[0_2px_10px_rgba(15,23,42,0.05)] select-none">
+                <button type="button" data-stepper-minus aria-label="&minus;"
+                  class="km-stepper-btn km-stepper-btn-minus w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-base leading-none flex items-center justify-center transition cursor-pointer">&minus;</button>
+                <input id="product-qty-input" data-stepper-input type="number" value="1" min="1" max="{{ product.stock }}" inputmode="numeric"
+                  class="km-stepper-input w-10 bg-transparent text-center font-extrabold text-sm text-slate-900 tabular-nums focus:outline-none" />
+                <button type="button" data-stepper-plus aria-label="+"
+                  class="km-stepper-btn km-stepper-btn-plus w-8 h-8 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-base leading-none flex items-center justify-center shadow-sm shadow-brand-600/25 transition cursor-pointer">+</button>
               </div>
             </div>
-            <div id="qty-subtotal-row" class="hidden items-center justify-between text-xs text-slate-500 bg-brand-50/70 px-2.5 py-1.5 rounded-lg">
-              <span>{% trans "Jami:" %}</span>
-              <strong id="qty-subtotal-val" class="text-brand-700 font-bold"></strong>
+            <div id="qty-subtotal-row" class="hidden items-center justify-between text-xs text-slate-600 bg-brand-50/80 border border-brand-100 px-3 py-2 rounded-xl">
+              <span class="font-medium">{% trans "Jami:" %}</span>
+              <strong id="qty-subtotal-val" class="text-brand-700 font-extrabold tabular-nums"></strong>
             </div>
           </div>
 
@@ -556,18 +626,17 @@
               </button>
             </div>
 
-            <!-- Row 2: Main Brand Purple Add to Cart with Sheen Sweep -->
+            <!-- Asosiy Savatga qo'shish tugmasi (ortiqcha yozuvlarsiz, faqat ikonka va matn) -->
             <form method="post" action="{% url 'orders:cart_add' product.id %}">
               {% csrf_token %}
               <input type="hidden" name="qty" value="1" data-qty-mirror />
               <input type="hidden" name="next" value="{% url 'orders:cart_detail' %}" />
-              <button type="submit" class="pd-btn-sheen w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 via-brand-500 to-brand-700 hover:from-brand-700 hover:to-brand-800 active:scale-[0.98] text-white transition shadow-lg shadow-brand-600/25 cursor-pointer flex flex-col items-center justify-center leading-tight">
-                <span class="text-sm font-bold">{% trans "Savatga qo'shish" %}</span>
-                {% if delivery_rate %}
-                  <span class="text-[11px] font-medium text-white/90 mt-0.5">{% blocktrans with dmin=delivery_rate.days_min dmax=delivery_rate.days_max %}{{ dmin }}–{{ dmax }} kunda yetkazamiz{% endblocktrans %}</span>
-                {% else %}
-                  <span class="text-[11px] font-medium text-white/90 mt-0.5">{% trans "BTS Pochta orqali yetkazamiz" %}</span>
-                {% endif %}
+              <button type="submit"
+                class="group/cart pd-btn-sheen w-full h-12 px-5 rounded-2xl bg-gradient-to-r from-brand-600 via-[#7B1FFF] to-indigo-600 hover:from-brand-700 hover:via-brand-600 hover:to-indigo-700 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] text-white transition-all duration-200 shadow-[0_10px_26px_rgba(112,0,255,0.32)] hover:shadow-[0_14px_34px_rgba(112,0,255,0.44)] cursor-pointer flex items-center justify-center gap-2">
+                <svg class="w-[18px] h-[18px] transition-transform duration-200 group-hover/cart:-rotate-6 group-hover/cart:scale-110 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 5h12m0 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-10 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
+                </svg>
+                <span class="text-sm font-bold tracking-wide">{% trans "Savatga qo'shish" %}</span>
               </button>
             </form>
           </div>
@@ -618,12 +687,12 @@
         </div>
       </div>
 
-      <!-- Card 2: Yetkazib berish -->
-      <div class="pd-side-card rounded-2xl border border-slate-200/90 bg-white p-4 space-y-3">
+      <!-- Card 2: Yetkazib berish va qaytarish (ikonkalar yumshoq fonli bloklarda) -->
+      <div class="pd-side-card rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm font-bold text-slate-900">{% trans "Yetkazib berish" %}</h2>
-          <button type="button" onclick="openRegionModal()" class="text-[11px] font-semibold text-brand-600 hover:underline cursor-pointer">
-            {% trans "Hududni o'zgartirish" %}
+          <h2 class="text-sm font-bold text-slate-900 whitespace-nowrap">{% trans "Yetkazib berish" %}</h2>
+          <button type="button" onclick="openRegionModal()" class="text-[11px] font-semibold text-brand-600 hover:underline whitespace-nowrap cursor-pointer">
+            {% trans "O'zgartirish" %}
           </button>
         </div>
 
@@ -631,12 +700,14 @@
           {% trans current_region.name as cur_reg_name %}
           {% if delivers_to_current_region %}
             <div class="flex items-start gap-2.5 text-xs">
-              <svg class="w-4 h-4 text-slate-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+              <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+              </span>
               <div>
                 <div class="font-semibold text-slate-900">{% blocktrans with region=cur_reg_name %}{{ region }} hududiga yetkaziladi{% endblocktrans %}</div>
                 <div class="text-slate-500 mt-0.5">
                   {% if delivery_rate %}
-                    {% trans "Muddat:" %} {{ delivery_rate.days_min }}–{{ delivery_rate.days_max }} {% trans "kun" %} &bull; {% trans "Pochta puli:" %} {{ delivery_estimate|intcomma }} {% trans "so'm" %}
+                    {{ delivery_rate.days_min }}–{{ delivery_rate.days_max }} {% trans "kun" %} &bull; {{ delivery_estimate|intcomma }} {% trans "so'm" %}
                   {% else %}
                     {% trans "BTS Pochta orqali 1–5 kunda yetkazib berish" %}
                   {% endif %}
@@ -649,78 +720,124 @@
             </div>
           {% endif %}
         {% else %}
-          <div class="text-xs text-slate-600">
+          <div class="text-xs text-slate-600 leading-relaxed">
             {% trans "Aniq pochta narxini ko'rish uchun" %} <button type="button" onclick="openRegionModal()" class="text-brand-600 font-bold underline cursor-pointer">{% trans "hududingizni tanlang" %}</button>.
           </div>
         {% endif %}
 
-        <div class="flex items-start gap-2.5 text-xs pt-2 border-t border-slate-100">
-          <svg class="w-4 h-4 text-slate-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-          <div>
-            <div class="font-semibold text-slate-900">{% trans "BTS Pochta yetkazib berishi" %}</div>
-            <div class="text-slate-500 mt-0.5">{% trans "Og'irlik:" %} {{ product.weight_grams }} {% trans "g" %} &bull; {% trans "Treking raqam bilan kuzatish" %}</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 3: Qaytarish va kafolat -->
-      <div class="pd-side-card rounded-2xl border border-slate-200/90 bg-white p-4 space-y-3">
-        <h2 class="text-sm font-bold text-slate-900">{% trans "Qaytarish va kafolat" %}</h2>
-
-        <div class="flex items-start gap-2.5 text-xs">
-          <svg class="w-4 h-4 text-slate-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
+        <div class="flex items-start gap-2.5 text-xs pt-2.5 border-t border-slate-100">
+          <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
+          </span>
           <div>
             <div class="font-semibold text-slate-900">{% blocktrans with days=return_days %}Qaytarish uchun {{ days }} kun bor{% endblocktrans %}</div>
-            <div class="text-slate-500 mt-0.5">{% trans "Tovar ko'rinishi va qadog'i saqlansa, belgilangan muddatda qaytarish mumkin." %}</div>
+            <div class="text-slate-400 mt-0.5 whitespace-nowrap">Click &bull; Payme &bull; Uzum Bank</div>
           </div>
         </div>
+      </div>
 
-        <div class="flex items-start gap-2.5 text-xs pt-2 border-t border-slate-100">
-          <svg class="w-4 h-4 text-brand-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-          <div>
-            {% if product.warranty_months > 0 %}
-              <div class="font-semibold text-slate-900">{% blocktrans with months=product.warranty_months %}{{ months }} oylik kafolat{% endblocktrans %}</div>
-            {% else %}
-              <div class="font-semibold text-slate-900">{% trans "Xavfsiz to'lov va kafolat" %}</div>
+      <!-- Card 3: Do'kon kartasi (takroriy tugmasiz ixcham havola) -->
+      <a href="{% url 'shops:shop_detail' product.shop.slug %}"
+        class="pd-side-card rounded-2xl border border-slate-200/80 bg-white p-4 flex items-center gap-3 group">
+        {% if product.shop.logo %}
+          <img src="{{ product.shop.logo.url }}" alt="{{ product.shop.name }}" class="w-11 h-11 rounded-xl object-cover border border-slate-200 shrink-0" />
+        {% else %}
+          <div class="w-11 h-11 rounded-xl bg-slate-900 text-white font-extrabold flex items-center justify-center shrink-0 text-base group-hover:bg-brand-600 transition">
+            {{ product.shop.name|slice:":1"|upper }}
+          </div>
+        {% endif %}
+        <div class="min-w-0 flex-1">
+          <div class="text-sm font-bold text-slate-900 group-hover:text-brand-600 transition truncate">{{ product.shop.name }}</div>
+          <div class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+            {% if shop_review_count > 0 %}
+              <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <span class="font-semibold text-slate-800">{{ shop_rating }}</span>
+              <span>&bull;</span>
             {% endif %}
-            <div class="text-slate-500 mt-0.5">Click &bull; Payme &bull; Uzum Bank</div>
+            <span>{% blocktrans with count=shop_product_count %}{{ count }} ta tovar{% endblocktrans %}</span>
           </div>
         </div>
-      </div>
-
-      <!-- Card 4: Seller / Shop Card -->
-      <div class="pd-side-card rounded-2xl border border-slate-200/90 bg-white p-4 space-y-3">
-        <a href="{% url 'shops:shop_detail' product.shop.slug %}" class="flex items-center gap-3 group">
-          {% if product.shop.logo %}
-            <img src="{{ product.shop.logo.url }}" alt="{{ product.shop.name }}" class="w-11 h-11 rounded-xl object-cover border border-slate-200 shrink-0" />
-          {% else %}
-            <div class="w-11 h-11 rounded-xl bg-slate-900 text-white font-extrabold flex items-center justify-center shrink-0 text-base group-hover:bg-brand-600 transition">
-              {{ product.shop.name|slice:":1"|upper }}
-            </div>
-          {% endif %}
-          <div class="min-w-0 flex-1">
-            <div class="text-sm font-bold text-slate-900 group-hover:text-brand-600 transition truncate">{{ product.shop.name }}</div>
-            <div class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
-              {% if shop_review_count > 0 %}
-                <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <span class="font-semibold text-slate-800">{{ shop_rating }}</span>
-                <span>&bull;</span>
-              {% endif %}
-              <span>{% blocktrans with count=shop_product_count %}{{ count }} ta tovar{% endblocktrans %}</span>
-            </div>
-          </div>
-          <svg class="w-4 h-4 text-slate-400 group-hover:text-brand-600 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </a>
-        <a href="{% url 'shops:shop_detail' product.shop.slug %}" class="block w-full py-2.5 text-center rounded-xl bg-[#F2F4F7] hover:bg-slate-200/80 text-xs font-semibold text-slate-800 transition">
-          {% trans "Do'konga o'tish" %}
-        </a>
-      </div>
+        <svg class="w-4 h-4 text-slate-400 group-hover:text-brand-600 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
 
     </div>
   </div>
 
-  <!-- Reviews Section with Animated Rating Breakdown -->
-  <section id="reviews" class="mt-10 pt-8 border-t border-slate-100 lg:w-9/12 pd-reveal pd-delay-3">
+  <!-- Tavsif va xususiyatlar (skroll paytida silliq ochiladi) -->
+  <section id="product-tabs" class="mt-10 pt-8 border-t border-slate-100 pd-scroll-reveal">
+    <div class="pd-tabs-wrap inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-slate-100 mb-5" id="pd-tabs-bar">
+      <span class="pd-tab-pill" id="pd-tab-indicator"></span>
+      <button type="button" data-tab-btn="desc" onclick="switchProductTab('desc')"
+        class="pd-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-white">
+        {% trans "Mahsulot tavsifi" %}
+      </button>
+      {% if product.sizes_info %}
+        <button type="button" data-tab-btn="sizes" onclick="switchProductTab('sizes')"
+          class="pd-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 hover:text-slate-900">
+          {% trans "O'lchamlar" %}
+        </button>
+      {% endif %}
+      <button type="button" data-tab-btn="specs" onclick="switchProductTab('specs')"
+        class="pd-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 hover:text-slate-900">
+        {% trans "Xususiyatlar" %}
+      </button>
+    </div>
+
+    <div data-tab-panel="desc" class="pd-tab-panel-in max-w-4xl text-sm sm:text-[15px] text-slate-700 leading-relaxed whitespace-pre-line">
+      {% if product.description %}
+        {{ product.description }}
+      {% else %}
+        <span class="text-slate-400">{% trans "Ushbu tovar uchun batafsil tavsif hali qo'shilmagan." %}</span>
+      {% endif %}
+    </div>
+
+    {% if product.sizes_info %}
+      <div data-tab-panel="sizes" class="hidden max-w-4xl text-sm sm:text-[15px] text-slate-700 leading-relaxed whitespace-pre-line">
+        {{ product.sizes_info }}
+      </div>
+    {% endif %}
+
+    <div data-tab-panel="specs" class="hidden">
+      <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-0 text-sm">
+        {% trans "Artikul:" as lbl_sp_sku %}
+        {% trans "Kategoriya:" as lbl_sp_cat %}
+        {% trans "Do'kon:" as lbl_sp_shop %}
+        {% trans "Og'irlik:" as lbl_sp_weight %}
+        {% trans "Kafolat:" as lbl_sp_war %}
+        <div class="py-2.5 border-b border-slate-100 flex items-center justify-between gap-4">
+          <dt class="text-slate-500">{{ lbl_sp_sku|cut:":" }}</dt>
+          <dd class="font-semibold text-slate-900">{{ product.display_sku }}</dd>
+        </div>
+        <div class="py-2.5 border-b border-slate-100 flex items-center justify-between gap-4">
+          <dt class="text-slate-500">{{ lbl_sp_cat|cut:":" }}</dt>
+          <dd class="font-semibold text-slate-900">{{ product.category.name }}</dd>
+        </div>
+        <div class="py-2.5 border-b border-slate-100 flex items-center justify-between gap-4">
+          <dt class="text-slate-500">{{ lbl_sp_shop|cut:":" }}</dt>
+          <dd class="font-semibold text-slate-900">{{ product.shop.name }}</dd>
+        </div>
+        <div class="py-2.5 border-b border-slate-100 flex items-center justify-between gap-4">
+          <dt class="text-slate-500">{{ lbl_sp_weight|cut:":" }}</dt>
+          <dd class="font-semibold text-slate-900">{{ product.weight_grams }} {% trans "g" %}</dd>
+        </div>
+        {% if product.warranty_months > 0 %}
+          <div class="py-2.5 border-b border-slate-100 flex items-center justify-between gap-4">
+            <dt class="text-slate-500">{{ lbl_sp_war|cut:":" }}</dt>
+            <dd class="font-semibold text-slate-900">{% blocktrans with months=product.warranty_months %}{{ months }} oy{% endblocktrans %}</dd>
+          </div>
+        {% endif %}
+        {% for key, val in spec_rows %}
+          <div class="py-2.5 border-b border-slate-100 flex items-center justify-between gap-4">
+            <dt class="text-slate-500">{{ key }}</dt>
+            <dd class="font-semibold text-slate-900 text-right">{{ val }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Sharhlar (skroll paytida silliq ochiladi) -->
+  <section id="reviews" class="mt-10 pt-8 border-t border-slate-100 pd-scroll-reveal">
     <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
       <div class="flex flex-wrap items-center gap-3">
         {% if review_count > 0 %}
@@ -834,7 +951,7 @@
     {% endif %}
 
     {% if reviews %}
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="reviews-grid">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="reviews-grid">
         {% for rev in reviews %}
           <article data-review-card class="{% if forloop.counter > 2 %}hidden extra-review{% endif %} rounded-2xl border border-slate-200/80 bg-white p-4 space-y-2.5 hover:border-slate-300 hover:shadow-sm transition">
             <div class="flex items-start justify-between gap-2">
@@ -889,92 +1006,19 @@
       </div>
     {% endif %}
   </section>
-
-  <!-- Tabs: Description / Sizes / Specifications with Sliding Dark Pill -->
-  <section id="product-tabs" class="mt-10 pt-8 border-t border-slate-100 lg:w-9/12 pd-reveal pd-delay-4">
-    <div class="pd-tabs-wrap inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-slate-100 mb-5" id="pd-tabs-bar">
-      <span class="pd-tab-pill" id="pd-tab-indicator"></span>
-      <button type="button" data-tab-btn="desc" onclick="switchProductTab('desc')"
-        class="pd-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-white">
-        {% trans "Mahsulot tavsifi" %}
-      </button>
-      {% if product.sizes_info %}
-        <button type="button" data-tab-btn="sizes" onclick="switchProductTab('sizes')"
-          class="pd-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 hover:text-slate-900">
-          {% trans "O'lchamlar" %}
-        </button>
-      {% endif %}
-      <button type="button" data-tab-btn="specs" onclick="switchProductTab('specs')"
-        class="pd-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 hover:text-slate-900">
-        {% trans "Xususiyatlar" %}
-      </button>
-    </div>
-
-    <div data-tab-panel="desc" class="pd-tab-panel-in text-sm text-slate-700 leading-relaxed whitespace-pre-line">
-      {% if product.description %}
-        {{ product.description }}
-      {% else %}
-        <span class="text-slate-400">{% trans "Ushbu tovar uchun batafsil tavsif hali qo'shilmagan." %}</span>
-      {% endif %}
-    </div>
-
-    {% if product.sizes_info %}
-      <div data-tab-panel="sizes" class="hidden text-sm text-slate-700 leading-relaxed whitespace-pre-line">
-        {{ product.sizes_info }}
-      </div>
-    {% endif %}
-
-    <div data-tab-panel="specs" class="hidden">
-      <dl class="divide-y divide-slate-100 text-sm">
-        <div class="py-2.5 flex justify-between gap-4">
-          <dt class="text-slate-500">{% trans "Artikul:" %}</dt>
-          <dd class="font-medium text-slate-900">{{ product.display_sku }}</dd>
-        </div>
-        <div class="py-2.5 flex justify-between gap-4">
-          <dt class="text-slate-500">{% trans "Kategoriya:" %}</dt>
-          <dd class="font-medium text-slate-900">{{ product.category.name }}</dd>
-        </div>
-        <div class="py-2.5 flex justify-between gap-4">
-          <dt class="text-slate-500">{% trans "Do'kon:" %}</dt>
-          <dd class="font-medium text-slate-900">{{ product.shop.name }}</dd>
-        </div>
-        <div class="py-2.5 flex justify-between gap-4">
-          <dt class="text-slate-500">{% trans "Og'irlik:" %}</dt>
-          <dd class="font-medium text-slate-900">{{ product.weight_grams }} {% trans "g" %}</dd>
-        </div>
-        {% if product.warranty_months > 0 %}
-          <div class="py-2.5 flex justify-between gap-4">
-            <dt class="text-slate-500">{% trans "Kafolat:" %}</dt>
-            <dd class="font-medium text-slate-900">{% blocktrans with months=product.warranty_months %}{{ months }} oy{% endblocktrans %}</dd>
-          </div>
-        {% endif %}
-        {% for key, val in spec_rows %}
-          <div class="py-2.5 flex justify-between gap-4">
-            <dt class="text-slate-500">{{ key }}:</dt>
-            <dd class="font-medium text-slate-900 text-right">{{ val }}</dd>
-          </div>
-        {% endfor %}
-      </dl>
-    </div>
-
-    <!-- Artikul copy row with animated checkmark morph -->
-    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-      <span>{% trans "Artikul:" %}</span>
-      <button type="button" id="sku-copy-btn" onclick="copySku('{{ product.display_sku|escapejs }}')"
-        class="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700 cursor-pointer transition">
-        <span>{{ product.display_sku }}</span>
-        <svg id="sku-icon-copy" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-        <svg id="sku-icon-ok" class="w-3.5 h-3.5 hidden text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-      </button>
-    </div>
-  </section>
 </div>
 
-<!-- Related Products -->
+<!-- O'xshash tovarlar -->
 {% if related_products %}
   <section class="mt-10">
-    <h2 class="text-xl font-extrabold text-slate-900 mb-4">{% trans "O'xshash tovarlar" %}</h2>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+    <div class="flex items-center justify-between gap-3 mb-4">
+      <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">{% trans "O'xshash tovarlar" %}</h2>
+      <a href="{% url 'catalog:category_detail' product.category.slug %}" class="text-xs sm:text-sm font-bold text-brand-600 hover:underline">
+        {% trans "Barchasini ko'rish" %} &rarr;
+      </a>
+    </div>
+    <!-- Keng ekranlarda 5 ustunli o'xshash tovarlar -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
       {% for product in related_products %}
         {% include "catalog/_product_card.html" %}
       {% endfor %}
@@ -985,7 +1029,7 @@
 <!-- Mobile Sticky Bottom Purchase Bar (global 5-tab bar o'rnini bosadi) -->
 {% if product.stock > 0 and delivers_to_current_region %}
   <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] km-safe-bottom">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+    <div class="max-w-[1680px] mx-auto flex items-center justify-between gap-3">
       <div>
         <div class="text-base font-extrabold text-slate-900 leading-tight">{{ product.sale_price|intcomma }} {% trans "so'm" %}</div>
         {% if delivery_rate %}
@@ -996,8 +1040,12 @@
         {% csrf_token %}
         <input type="hidden" name="qty" value="1" data-qty-mirror />
         <input type="hidden" name="next" value="{% url 'orders:cart_detail' %}" />
-        <button type="submit" class="pd-btn-sheen px-5 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-md shadow-brand-600/25">
-          {% trans "Savatga qo'shish" %}
+        <button type="submit"
+          class="pd-btn-sheen inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-gradient-to-r from-brand-600 via-[#7B1FFF] to-indigo-600 active:scale-[0.97] text-white text-xs font-bold shadow-[0_8px_20px_rgba(112,0,255,0.3)] cursor-pointer transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 5h12m0 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-10 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
+          </svg>
+          <span>{% trans "Savatga qo'shish" %}</span>
         </button>
       </form>
     </div>
@@ -1005,7 +1053,7 @@
 {% endif %}
 
 <!-- Fullscreen Lightbox Modal with Thumb Filmstrip & 2x Zoom -->
-<div id="photo-lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-slate-950/92 backdrop-blur-md p-4">
+<div id="photo-lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-slate-950/95 backdrop-blur-md p-4">
   <div class="absolute top-4 right-4 flex items-center gap-2 z-20">
     <button type="button" id="lb-zoom-btn" onclick="toggleLightboxZoom()" title="{{ lbl_zoom_in }}"
       class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition">
@@ -1089,11 +1137,16 @@
     setGalleryIndex(galleryIdx + delta);
   }
 
-  // Desktop hover-zoom (faqat sichqonchali qurilmalarda)
+  // Desktop hover-zoom (yorliqlar va tugmalar ustida zoom ishlamaydi)
   const mainStage = document.getElementById('main-stage');
   const mainImgEl = document.getElementById('main-product-img');
   if (mainStage && mainImgEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     mainStage.addEventListener('mousemove', (e) => {
+      if (e.target.closest('.pd-no-zoom')) {
+        mainStage.classList.remove('is-zooming');
+        mainImgEl.style.transformOrigin = 'center center';
+        return;
+      }
       const rect = mainStage.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
       const y = ((e.clientY - rect.top) / rect.height) * 100;
@@ -1104,6 +1157,28 @@
       mainStage.classList.remove('is-zooming');
       mainImgEl.style.transformOrigin = 'center center';
     });
+  }
+
+  // Keshbek popover tashqarisiga bosilganda yopish (mobil/sensor uchun)
+  document.addEventListener('click', (e) => {
+    const wrap = document.getElementById('cb-badge-wrap');
+    if (wrap && !wrap.contains(e.target)) wrap.classList.remove('is-open');
+  });
+
+  // Skroll paytida bo'limlarni silliq ko'rsatish
+  const revealEls = document.querySelectorAll('.pd-scroll-reveal');
+  if (revealEls.length && 'IntersectionObserver' in window) {
+    const secObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          secObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach((el) => secObs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-in'));
   }
 
   // Swipe (mobil va sensor ekranlarda chap/o'ng surib rasm almashtirish)
@@ -1219,7 +1294,7 @@
     if (e.key === 'ArrowLeft') stepLightbox(-1);
   });
 
-  // Miqdor stepper + jonli summa
+  // Miqdor stepper + jonli summa (ushlab turishda har bir qadamda yangilanadi)
   function formatSum(val) {
     return String(val).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' {{ lbl_som|escapejs }}';
   }
@@ -1228,13 +1303,6 @@
     let n = parseInt(val, 10);
     if (isNaN(n) || n < 1) n = 1;
     if (n > MAX_STOCK) n = MAX_STOCK;
-    const input = document.getElementById('product-qty-input');
-    if (input) {
-      input.value = n;
-      input.classList.remove('pd-qty-pop');
-      void input.offsetWidth;
-      input.classList.add('pd-qty-pop');
-    }
     document.querySelectorAll('[data-qty-mirror]').forEach((el) => { el.value = n; });
     const row = document.getElementById('qty-subtotal-row');
     const out = document.getElementById('qty-subtotal-val');
@@ -1250,11 +1318,14 @@
     }
   }
 
-  function adjustProductQty(delta) {
-    const input = document.getElementById('product-qty-input');
-    if (!input) return;
-    syncProductQty(parseInt(input.value || '1', 10) + delta);
-  }
+  // base.html skripti yuklangandan keyin aqlli stepperni ishga tushiramiz
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof bindSmartStepper === 'function') {
+      bindSmartStepper(document.getElementById('product-qty-stepper'), {
+        onChange: (n) => syncProductQty(n),
+      });
+    }
+  });
 
   // Sirpanuvchi qora pill indikatorli tablar
   function positionTabIndicator(btn) {
@@ -1283,6 +1354,8 @@
       const active = btn.dataset.tabBtn === name;
       btn.classList.toggle('text-white', active);
       btn.classList.toggle('text-slate-700', !active);
+      // Faol tugma ustida kursor qolganda matn qorayib ketmasligi uchun hover klassi olinadi
+      btn.classList.toggle('hover:text-slate-900', !active);
       if (active) positionTabIndicator(btn);
     });
   }

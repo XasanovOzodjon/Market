@@ -3616,3 +3616,42 @@ msgstr "Поделиться"
 #: templates/base.html
 msgid "Bosh"
 msgstr "Главная"
+
+msgid "Avval tug'ilgan sanangizni kiriting."
+msgstr "Сначала укажите дату рождения."
+
+msgid "Iltimos, haqiqiy tug'ilgan sanangizni kiriting."
+msgstr "Пожалуйста, введите корректную дату рождения."
+
+msgid "Iltimos, tug'ilgan sanangizni kiriting."
+msgstr "Пожалуйста, введите дату рождения."
+
+msgid "O'zbekiston qonunchiligiga ko'ra ro'yxatdan o'tish %(age)s+ yoshdan"
+msgstr "По законодательству Узбекистана регистрация доступна с %(age)s+ лет"
+
+msgid "O'zbekiston qonunchiligiga ko'ra, ro'yxatdan o'tish uchun kamida %(age)s yoshda bo'lishingiz kerak."
+msgstr "По законодательству Узбекистана для регистрации вам должно быть не менее %(age)s лет."
+
+msgid "Tug'ilgan sana"
+msgstr "Дата рождения"
+
+msgid "Tug'ilgan sana formati noto'g'ri."
+msgstr "Неверный формат даты рождения."
+
+msgid "Tug'ilgan sana kelajakda bo'lishi mumkin emas."
+msgstr "Дата рождения не может быть в будущем."
+
+msgid "Tug'ilgan sanangiz"
+msgstr "Ваша дата рождения"
+
+msgid "Ushbu bosqich faqat birinchi marta ro'yxatdan o'tishda so'raladi. Kamida %(age)s yoshda bo'lishingiz kerak."
+msgstr "Этот шаг требуется только при первой регистрации. Вам должно быть не менее %(age)s лет."
+
+msgid "Yosh"
+msgstr "Возраст"
+
+msgid "Yoshingiz nechida?"
+msgstr "Сколько вам лет?"
+
+msgid "yosh"
+msgstr "лет"

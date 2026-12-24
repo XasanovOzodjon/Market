@@ -26,8 +26,9 @@ def home(request):
         .select_related("shop", "category")
         .prefetch_related("images")
     )
-    cashback_packages = base_qs.filter(is_cashback_package=True)[:4]
-    products = base_qs[:12]
+    # Keng ekranlardagi 5 ustunli setka to'liq chiqishi uchun 5 ta paket va 10 ta tovar olinadi
+    cashback_packages = base_qs.filter(is_cashback_package=True)[:5]
+    products = base_qs[:10]
     categories = Category.objects.filter(parent__isnull=True)
     shops = Shop.objects.filter(is_active=True)
     if current_region is not None:

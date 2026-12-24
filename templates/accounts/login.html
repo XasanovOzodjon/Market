@@ -82,6 +82,47 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .step-animate { animation: stepFadeIn 0.35s ease-out both; }
+
+    /* Videodagi interaktiv yosh shkalasi (odometer + motion blur + magnitli chizg'ich) */
+    .age-ruler-mask {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    }
+    .age-digit-window {
+      display: inline-block;
+      height: 1.15em;
+      overflow: hidden;
+      line-height: 1.15em;
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+      min-width: 0.62em;
+      text-align: center;
+    }
+    .age-digit-reel {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease;
+      will-change: transform, filter;
+    }
+    .age-digit-reel span {
+      display: block;
+      height: 1.15em;
+      line-height: 1.15em;
+    }
+    .age-needle {
+      box-shadow: 0 4px 14px rgba(112, 0, 255, 0.35);
+    }
+    .age-ruler-grab {
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .age-ruler-grab.is-dragging {
+      cursor: grabbing;
+    }
+    /* Chromium select uchun qo'shimcha chevron bo'lmasligi sababli yagona standart strelka saqlanadi */
+    @media (prefers-reduced-motion: reduce) {
+      .age-digit-reel { transition: none !important; filter: none !important; }
+    }
   </style>
 </head>
 <body class="bg-[#F4F5FA] text-slate-900 min-h-screen antialiased">
@@ -342,32 +383,41 @@
       <div class="w-full max-w-md mx-auto my-auto">
         <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-900/[0.04] step-animate">
 
-          <!-- Step indicator -->
-          <div class="flex items-center justify-between gap-2 mb-7">
-            <div class="flex items-center gap-2 flex-1">
-              <span class="w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0
+          <!-- 4 bosqichli indikator: Telefon -> SMS -> Yosh (14+) -> Profil -->
+          <div class="flex items-center justify-between gap-1.5 mb-7">
+            <div class="flex items-center gap-1.5 flex-1 min-w-0">
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0
                 {% if step == 'phone' %}bg-brand-600 text-white shadow-sm shadow-brand-600/30{% else %}bg-emerald-500 text-white{% endif %}">
                 {% if step == 'phone' %}1{% else %}&#10003;{% endif %}
               </span>
-              <span class="text-[11px] font-bold {% if step == 'phone' %}text-slate-900{% else %}text-emerald-700{% endif %}">{% trans "Telefon" %}</span>
+              <span class="hidden sm:inline text-[10px] font-bold truncate {% if step == 'phone' %}text-slate-900{% else %}text-emerald-700{% endif %}">{% trans "Telefon" %}</span>
               <span class="flex-1 h-0.5 rounded-full {% if step != 'phone' %}bg-emerald-400{% else %}bg-slate-200{% endif %}"></span>
             </div>
 
-            <div class="flex items-center gap-2 flex-1">
-              <span class="w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0
-                {% if step == 'verify' %}bg-brand-600 text-white shadow-sm shadow-brand-600/30{% elif step == 'complete_profile' %}bg-emerald-500 text-white{% else %}bg-slate-100 text-slate-400{% endif %}">
-                {% if step == 'complete_profile' %}&#10003;{% else %}2{% endif %}
+            <div class="flex items-center gap-1.5 flex-1 min-w-0">
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0
+                {% if step == 'verify' %}bg-brand-600 text-white shadow-sm shadow-brand-600/30{% elif step == 'age_check' or step == 'complete_profile' %}bg-emerald-500 text-white{% else %}bg-slate-100 text-slate-400{% endif %}">
+                {% if step == 'age_check' or step == 'complete_profile' %}&#10003;{% else %}2{% endif %}
               </span>
-              <span class="text-[11px] font-bold {% if step == 'verify' %}text-slate-900{% elif step == 'complete_profile' %}text-emerald-700{% else %}text-slate-400{% endif %}">SMS</span>
+              <span class="hidden sm:inline text-[10px] font-bold truncate {% if step == 'verify' %}text-slate-900{% elif step == 'age_check' or step == 'complete_profile' %}text-emerald-700{% else %}text-slate-400{% endif %}">SMS</span>
+              <span class="flex-1 h-0.5 rounded-full {% if step == 'age_check' or step == 'complete_profile' %}bg-emerald-400{% else %}bg-slate-200{% endif %}"></span>
+            </div>
+
+            <div class="flex items-center gap-1.5 flex-1 min-w-0">
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0
+                {% if step == 'age_check' %}bg-brand-600 text-white shadow-sm shadow-brand-600/30{% elif step == 'complete_profile' %}bg-emerald-500 text-white{% else %}bg-slate-100 text-slate-400{% endif %}">
+                {% if step == 'complete_profile' %}&#10003;{% else %}3{% endif %}
+              </span>
+              <span class="hidden sm:inline text-[10px] font-bold truncate {% if step == 'age_check' %}text-slate-900{% elif step == 'complete_profile' %}text-emerald-700{% else %}text-slate-400{% endif %}">{% trans "Yosh" %}</span>
               <span class="flex-1 h-0.5 rounded-full {% if step == 'complete_profile' %}bg-emerald-400{% else %}bg-slate-200{% endif %}"></span>
             </div>
 
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold flex items-center justify-center shrink-0
                 {% if step == 'complete_profile' %}bg-brand-600 text-white shadow-sm shadow-brand-600/30{% else %}bg-slate-100 text-slate-400{% endif %}">
-                3
+                4
               </span>
-              <span class="text-[11px] font-bold {% if step == 'complete_profile' %}text-slate-900{% else %}text-slate-400{% endif %}">{% trans "Profil" %}</span>
+              <span class="hidden sm:inline text-[10px] font-bold {% if step == 'complete_profile' %}text-slate-900{% else %}text-slate-400{% endif %}">{% trans "Profil" %}</span>
             </div>
           </div>
 
@@ -380,6 +430,11 @@
               <h1 class="text-2xl font-extrabold text-slate-900">{% trans "SMS kodni kiriting" %}</h1>
               <p class="text-sm text-slate-500 mt-1">
                 {% blocktrans with phone=phone %}<strong class="text-slate-800">{{ phone }}</strong> raqamiga 6 xonali kod yuborildi{% endblocktrans %}
+              </p>
+            {% elif step == "age_check" %}
+              <h1 class="text-2xl font-extrabold text-slate-900">{% trans "Yoshingiz nechida?" %}</h1>
+              <p class="text-sm text-slate-500 mt-1">
+                {% blocktrans with age=min_age %}O'zbekiston qonunchiligiga ko'ra ro'yxatdan o'tish {{ age }}+ yoshdan{% endblocktrans %}
               </p>
             {% elif step == "complete_profile" %}
               <h1 class="text-2xl font-extrabold text-slate-900">{% trans "Ma'lumotlaringiz" %}</h1>
@@ -465,8 +520,455 @@
               </form>
             </div>
 
+          {% elif step == "age_check" %}
+            <!-- 3-bosqich: videodagi (web.balash) magnitli va inersiyali yosh shkalasi -->
+            <form method="post" class="space-y-5" id="age-check-form">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="verify_age" />
+              <input type="hidden" name="birth_date" id="birth-date-input" value="{{ birth_date }}" />
+              {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}" />{% endif %}
+
+              <!-- Ramkasiz, yengil va toza yosh shkalasi (to'g'ridan-to'g'ri oq karta ustida) -->
+              <div class="relative pt-1 pb-2">
+                <!-- Minimal 14+ holati (tovush doim yoqilgan, o'chirish tugmasisiz) -->
+                <div class="flex justify-center mb-3">
+                  <span id="age-status-pill"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span>{{ min_age }}+</span>
+                  </span>
+                </div>
+
+                <!-- Katta odometer raqam va birlik -->
+                <div class="text-center pb-4 select-none">
+                  <div id="age-odometer" class="text-[64px] sm:text-[72px] font-extrabold tracking-tight leading-none text-slate-900 flex items-center justify-center">
+                    <span class="age-digit-window"><span class="age-digit-reel" data-reel="0"></span></span>
+                    <span class="age-digit-window"><span class="age-digit-reel" data-reel="1"></span></span>
+                  </div>
+                  <div id="age-unit-label" class="mt-1.5 text-sm font-bold text-brand-600 tracking-wide">
+                    {% trans "yosh" %}
+                  </div>
+                </div>
+
+                <!-- Suriladigan chizg'ich shkala -->
+                <div id="age-ruler-viewport"
+                  tabindex="0"
+                  role="slider"
+                  aria-valuemin="10"
+                  aria-valuemax="90"
+                  aria-valuenow="24"
+                  aria-label="{% trans 'Yosh' %}"
+                  class="age-ruler-mask age-ruler-grab relative h-20 w-full overflow-hidden select-none focus:outline-none">
+                  <!-- Markaziy ko'rsatkich igna -->
+                  <div class="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 z-20 flex flex-col items-center">
+                    <span class="age-needle w-3 h-3 rounded-full bg-brand-600 ring-4 ring-brand-600/15"></span>
+                    <span class="age-needle w-0.5 h-11 rounded-full bg-gradient-to-b from-brand-600 to-indigo-500"></span>
+                  </div>
+
+                  <!-- Bo'linmalar lentasi JS orqali chiziladi -->
+                  <div id="age-ruler-track" class="absolute top-2.5 left-0 flex items-start will-change-transform"></div>
+                </div>
+              </div>
+
+              <!-- Chiroyli 3 bo'limli Tug'ilgan sana tanlovchi (kun / oy / yil — shkala bilan sinxron) -->
+              <div class="pt-4 border-t border-slate-100 space-y-2">
+                <label class="block text-xs font-semibold text-slate-500">{% trans "Tug'ilgan sana" %}</label>
+                <div class="grid grid-cols-12 gap-2">
+                  <div class="col-span-3">
+                    <select id="dob-day" aria-label="Day"
+                      class="w-full rounded-xl bg-[#F2F4F7] hover:bg-slate-200/70 focus:bg-white border border-transparent focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 px-3 py-2.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none transition cursor-pointer"></select>
+                  </div>
+                  <div class="col-span-5">
+                    <select id="dob-month" aria-label="Month"
+                      class="w-full rounded-xl bg-[#F2F4F7] hover:bg-slate-200/70 focus:bg-white border border-transparent focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none transition cursor-pointer"></select>
+                  </div>
+                  <div class="col-span-4">
+                    <select id="dob-year" aria-label="Year"
+                      class="w-full rounded-xl bg-[#F2F4F7] hover:bg-slate-200/70 focus:bg-white border border-transparent focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 px-3 py-2.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none transition cursor-pointer"></select>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" id="age-submit-btn"
+                class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 via-[#7B1FFF] to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-bold text-sm shadow-lg shadow-brand-600/25 active:scale-[0.98] transition cursor-pointer">
+                {% trans "Davom etish" %}
+              </button>
+            </form>
+
+            <form method="post" class="mt-4 text-center">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="reset_phone" />
+              <button type="submit" class="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer">{% trans "Boshqa raqam kiritish" %}</button>
+            </form>
+
+            <script>
+              (function initAgeRuler() {
+                const viewport = document.getElementById('age-ruler-viewport');
+                const track = document.getElementById('age-ruler-track');
+                const hiddenInput = document.getElementById('birth-date-input');
+                const dobDay = document.getElementById('dob-day');
+                const dobMonth = document.getElementById('dob-month');
+                const dobYear = document.getElementById('dob-year');
+                const unitLabel = document.getElementById('age-unit-label');
+                const statusPill = document.getElementById('age-status-pill');
+                const reels = [
+                  document.querySelector('[data-reel="0"]'),
+                  document.querySelector('[data-reel="1"]'),
+                ];
+                if (!viewport || !track || !hiddenInput) return;
+
+                const MIN_AGE_VAL = 10;
+                const MAX_AGE_VAL = 90;
+                const REQUIRED_AGE = {{ min_age|default:14 }};
+                const TICK_GAP = 18;
+                const LANG = "{{ CURRENT_LANG|default:'uz' }}";
+                const UNIT_FALLBACK = "{% trans 'yosh' %}";
+                const todayParts = "{{ today_iso }}".split('-').map(Number);
+                const todayYear = todayParts[0];
+                const todayMonth = todayParts[1];
+                const todayDay = todayParts[2];
+
+                // Har bir barabanga 0..9 raqamlarni joylashtiramiz
+                reels.forEach((reel) => {
+                  reel.innerHTML = Array.from({ length: 10 }, (_, d) => `<span>${d}</span>`).join('');
+                });
+
+                // Shkala bo'linmalarini chizamiz (har 10 yilda raqam, har 5 yilda o'rta chiziq)
+                const frag = document.createDocumentFragment();
+                for (let a = MIN_AGE_VAL; a <= MAX_AGE_VAL; a++) {
+                  const tick = document.createElement('div');
+                  tick.style.width = `${TICK_GAP}px`;
+                  tick.className = 'shrink-0 flex flex-col items-center';
+                  const isMajor = a % 10 === 0;
+                  const isMid = a % 5 === 0 && !isMajor;
+                  const line = document.createElement('div');
+                  line.className = isMajor
+                    ? 'w-0.5 h-8 rounded-full bg-brand-600/75'
+                    : isMid
+                      ? 'w-0.5 h-5 rounded-full bg-slate-400/80 mt-1.5'
+                      : 'w-px h-3.5 rounded-full bg-slate-300/90 mt-2';
+                  tick.appendChild(line);
+                  if (isMajor) {
+                    const lbl = document.createElement('span');
+                    lbl.textContent = String(a);
+                    lbl.className = 'mt-2 text-[11px] font-bold text-slate-600 tabular-nums';
+                    tick.appendChild(lbl);
+                  }
+                  frag.appendChild(tick);
+                }
+                track.appendChild(frag);
+
+                // Aniq mexanik klik tovushi (Web Audio API — doim yoqilgan, o'chirish tugmasisiz)
+                let audioCtx = null;
+                function ensureAudio() {
+                  try {
+                    if (!audioCtx) {
+                      const Ctx = window.AudioContext || window.webkitAudioContext;
+                      if (!Ctx) return null;
+                      audioCtx = new Ctx();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                      audioCtx.resume().catch(() => {});
+                    }
+                    return audioCtx;
+                  } catch (_) {
+                    return null;
+                  }
+                }
+                ['pointerdown', 'touchstart', 'wheel', 'keydown', 'change'].forEach((evt) => {
+                  document.addEventListener(evt, ensureAudio, { passive: true, once: true });
+                });
+
+                function playTick(speedAbs) {
+                  const ctx = ensureAudio();
+                  if (!ctx) return;
+                  try {
+                    const t = ctx.currentTime;
+                    const osc = ctx.createOscillator();
+                    const snap = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    const snapGain = ctx.createGain();
+
+                    // Asosiy mexanik chertish tovushi
+                    const baseFreq = Math.min(1350, 760 + speedAbs * 260);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(baseFreq, t);
+                    osc.frequency.exponentialRampToValueAtTime(240, t + 0.026);
+                    gain.gain.setValueAtTime(0.18, t);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    // Qisqa yuqori chastotali "klik" zarbasi (tiniq eshitilishi uchun)
+                    snap.type = 'sine';
+                    snap.frequency.setValueAtTime(2100, t);
+                    snap.frequency.exponentialRampToValueAtTime(650, t + 0.01);
+                    snapGain.gain.setValueAtTime(0.09, t);
+                    snapGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.012);
+                    snap.connect(snapGain);
+                    snapGain.connect(ctx.destination);
+
+                    osc.start(t);
+                    osc.stop(t + 0.032);
+                    snap.start(t);
+                    snap.stop(t + 0.014);
+                  } catch (_) {}
+                }
+
+                // Rus tilida год / года / лет moslashuvi
+                function getUnitLabel(age) {
+                  if (LANG === 'ru') {
+                    const mod100 = age % 100;
+                    const mod10 = age % 10;
+                    if (mod100 >= 11 && mod100 <= 14) return 'лет';
+                    if (mod10 === 1) return 'год';
+                    if (mod10 >= 2 && mod10 <= 4) return 'года';
+                    return 'лет';
+                  }
+                  return UNIT_FALLBACK;
+                }
+
+                function isoFromAge(age) {
+                  const y = todayYear - age;
+                  const lastDay = new Date(y, todayMonth, 0).getDate();
+                  const d = Math.min(todayDay, lastDay);
+                  return `${y}-${String(todayMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                }
+
+                function ageFromIso(iso) {
+                  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+                  if (!m) return null;
+                  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+                  let a = todayYear - y;
+                  if (todayMonth < mo || (todayMonth === mo && todayDay < d)) a -= 1;
+                  return Math.min(MAX_AGE_VAL, Math.max(MIN_AGE_VAL, a));
+                }
+
+                // Kun / Oy / Yil selectlarini to'ldirish (uz/ru/en oy nomlari bilan)
+                const MONTHS = {
+                  uz: ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'],
+                  ru: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+                  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+                };
+                const monthNames = MONTHS[LANG] || MONTHS.uz;
+                if (dobMonth) {
+                  dobMonth.innerHTML = monthNames.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+                }
+                if (dobYear) {
+                  const years = [];
+                  for (let y = todayYear - MIN_AGE_VAL; y >= todayYear - MAX_AGE_VAL; y--) {
+                    years.push(`<option value="${y}">${y}</option>`);
+                  }
+                  dobYear.innerHTML = years.join('');
+                }
+                function fillDays(year, month, selectedDay) {
+                  if (!dobDay) return;
+                  const maxD = new Date(year, month, 0).getDate();
+                  const clamped = Math.min(selectedDay, maxD);
+                  dobDay.innerHTML = Array.from({ length: maxD }, (_, i) => {
+                    const d = i + 1;
+                    return `<option value="${d}">${String(d).padStart(2, '0')}</option>`;
+                  }).join('');
+                  dobDay.value = String(clamped);
+                }
+                function setSelectsFromIso(iso) {
+                  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+                  if (!m || !dobYear || !dobMonth || !dobDay) return;
+                  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+                  dobYear.value = String(y);
+                  dobMonth.value = String(mo);
+                  fillDays(y, mo, d);
+                }
+
+                const initialFromValue = ageFromIso(hiddenInput.value);
+                let floatAge = initialFromValue !== null ? initialFromValue : 24;
+                let displayedAge = Math.round(floatAge);
+                let velocity = 0; // yosh/kadr
+                let dragging = false;
+                let lastX = 0;
+                let lastTime = 0;
+                let rafId = null;
+                let usingExactDate = Boolean(initialFromValue !== null && hiddenInput.value);
+                setSelectsFromIso(hiddenInput.value || isoFromAge(displayedAge));
+
+                function updateOdometer(age, blurPx) {
+                  const str = String(age).padStart(2, '0');
+                  reels.forEach((reel, idx) => {
+                    const d = Number(str[idx]);
+                    reel.style.transform = `translateY(${-d * 1.15}em)`;
+                    reel.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
+                  });
+                  unitLabel.textContent = getUnitLabel(age);
+                  viewport.setAttribute('aria-valuenow', String(age));
+
+                  const allowed = age >= REQUIRED_AGE;
+                  statusPill.className = allowed
+                    ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 transition-colors'
+                    : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/80 transition-colors';
+                  const dot = statusPill.querySelector('span');
+                  if (dot) dot.className = allowed ? 'w-1.5 h-1.5 rounded-full bg-emerald-500' : 'w-1.5 h-1.5 rounded-full bg-rose-500';
+
+                  if (!usingExactDate) {
+                    const iso = isoFromAge(age);
+                    hiddenInput.value = iso;
+                    setSelectsFromIso(iso);
+                  }
+                }
+
+                function renderTrack() {
+                  const vpWidth = viewport.clientWidth || 320;
+                  const offset = (vpWidth / 2) - ((floatAge - MIN_AGE_VAL) * TICK_GAP + TICK_GAP / 2);
+                  track.style.transform = `translateX(${offset}px)`;
+                }
+
+                function clampAge(v) {
+                  return Math.min(MAX_AGE_VAL, Math.max(MIN_AGE_VAL, v));
+                }
+
+                function stepPhysics() {
+                  if (dragging) return;
+                  if (Math.abs(velocity) > 0.008) {
+                    floatAge = clampAge(floatAge + velocity);
+                    velocity *= 0.89;
+                    const rounded = Math.round(floatAge);
+                    const blurPx = Math.min(3.2, Math.abs(velocity) * 2.1);
+                    if (rounded !== displayedAge) {
+                      displayedAge = rounded;
+                      usingExactDate = false;
+                      playTick(Math.abs(velocity));
+                    }
+                    updateOdometer(displayedAge, blurPx);
+                    renderTrack();
+                    rafId = requestAnimationFrame(stepPhysics);
+                    return;
+                  }
+                  // Eng yaqin bo'linmaga magnitli yopishish (snap)
+                  const target = Math.round(floatAge);
+                  const diff = target - floatAge;
+                  if (Math.abs(diff) > 0.004) {
+                    floatAge += diff * 0.24;
+                    renderTrack();
+                    updateOdometer(displayedAge, 0);
+                    rafId = requestAnimationFrame(stepPhysics);
+                  } else {
+                    floatAge = target;
+                    velocity = 0;
+                    renderTrack();
+                    updateOdometer(target, 0);
+                    rafId = null;
+                  }
+                }
+
+                function startLoop() {
+                  if (!rafId) rafId = requestAnimationFrame(stepPhysics);
+                }
+
+                viewport.addEventListener('pointerdown', (e) => {
+                  if (e.pointerType === 'mouse' && e.button !== 0) return;
+                  dragging = true;
+                  velocity = 0;
+                  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+                  lastX = e.clientX;
+                  lastTime = performance.now();
+                  viewport.classList.add('is-dragging');
+                  if (viewport.setPointerCapture) {
+                    try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
+                  }
+                });
+
+                viewport.addEventListener('pointermove', (e) => {
+                  if (!dragging) return;
+                  const now = performance.now();
+                  const dt = Math.max(8, now - lastTime);
+                  const dx = e.clientX - lastX;
+                  const deltaAge = -dx / TICK_GAP;
+                  floatAge = clampAge(floatAge + deltaAge);
+                  velocity = deltaAge * (16 / dt) * 0.85;
+                  lastX = e.clientX;
+                  lastTime = now;
+
+                  const rounded = Math.round(floatAge);
+                  const blurPx = Math.min(3.5, Math.abs(deltaAge) * 2.2);
+                  if (rounded !== displayedAge) {
+                    displayedAge = rounded;
+                    usingExactDate = false;
+                    playTick(Math.abs(velocity));
+                  }
+                  updateOdometer(displayedAge, blurPx);
+                  renderTrack();
+                });
+
+                function endDrag() {
+                  if (!dragging) return;
+                  dragging = false;
+                  viewport.classList.remove('is-dragging');
+                  startLoop();
+                }
+                viewport.addEventListener('pointerup', endDrag);
+                viewport.addEventListener('pointercancel', endDrag);
+                viewport.addEventListener('lostpointercapture', endDrag);
+
+                // Sichqoncha g'ildiragi / trekpad bilan aylantirish
+                viewport.addEventListener('wheel', (e) => {
+                  e.preventDefault();
+                  const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+                  velocity += (delta > 0 ? 1 : -1) * Math.min(0.9, Math.abs(delta) / 140);
+                  startLoop();
+                }, { passive: false });
+
+                // Klaviatura bilan boshqarish (strelka tugmalari)
+                viewport.addEventListener('keydown', (e) => {
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    floatAge = clampAge(Math.round(floatAge) + (e.shiftKey ? 5 : 1));
+                    displayedAge = Math.round(floatAge);
+                    usingExactDate = false;
+                    playTick(0.4);
+                    updateOdometer(displayedAge, 0);
+                    renderTrack();
+                  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    floatAge = clampAge(Math.round(floatAge) - (e.shiftKey ? 5 : 1));
+                    displayedAge = Math.round(floatAge);
+                    usingExactDate = false;
+                    playTick(0.4);
+                    updateOdometer(displayedAge, 0);
+                    renderTrack();
+                  }
+                });
+
+                // Kun / Oy / Yil selectlaridan sana o'zgarsa shkalani sinxronlaymiz
+                function syncFromSelects() {
+                  if (!dobYear || !dobMonth || !dobDay) return;
+                  const y = Number(dobYear.value);
+                  const mo = Number(dobMonth.value);
+                  const maxD = new Date(y, mo, 0).getDate();
+                  const d = Math.min(Number(dobDay.value) || 1, maxD);
+                  fillDays(y, mo, d);
+                  const iso = `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                  hiddenInput.value = iso;
+                  usingExactDate = true;
+                  const parsedAge = ageFromIso(iso);
+                  if (parsedAge !== null) {
+                    floatAge = parsedAge;
+                    displayedAge = parsedAge;
+                    playTick(0.35);
+                    renderTrack();
+                    updateOdometer(parsedAge, 0);
+                  }
+                }
+                [dobDay, dobMonth, dobYear].forEach((sel) => {
+                  if (sel) sel.addEventListener('change', syncFromSelects);
+                });
+
+                window.addEventListener('resize', renderTrack);
+                renderTrack();
+                updateOdometer(displayedAge, 0);
+              })();
+            </script>
+
           {% elif step == "complete_profile" %}
-            <!-- STEP 3: New users ONLY — First Name, Last Name, GPS auto region, Consent -->
+            <!-- 4-bosqich: yangi foydalanuvchilar uchun ism, familiya, GPS hudud va rozilik -->
             <form method="post" class="space-y-4" id="complete-reg-form">
               {% csrf_token %}
               <input type="hidden" name="action" value="complete_registration" />

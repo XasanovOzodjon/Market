@@ -49,9 +49,9 @@
       </form>
     </div>
 
-    <!-- Favorites Grid -->
+    <!-- Favorites Grid (keng ekranlarga mos ustunlar) -->
     <div id="favorites-grid"
-      class="{% if not products %}hidden {% endif %}grid grid-cols-2 md:grid-cols-3 {% if user.is_authenticated %}xl:grid-cols-3{% else %}xl:grid-cols-4{% endif %} gap-2.5 sm:gap-4">
+      class="{% if not products %}hidden {% endif %}grid grid-cols-2 md:grid-cols-3 {% if user.is_authenticated %}xl:grid-cols-4{% else %}xl:grid-cols-5{% endif %} gap-2.5 sm:gap-4">
       {% for product in products %}
         <div style="animation-delay: {% widthratio forloop.counter0 1 50 %}ms" class="km-animate-in">
           {% include "catalog/_product_card.html" %}

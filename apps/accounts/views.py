@@ -14,10 +14,13 @@ from apps.shops.context_processors import get_current_region
 from apps.shops.models import Region
 from .models import normalize_phone
 from .services import (
+    calculate_age,
     complete_registration,
     get_active_ip_block,
+    get_min_registration_age,
     get_resend_wait_seconds,
     send_otp,
+    validate_registration_birth_date,
     verify_otp_code,
 )
 
@@ -37,7 +40,7 @@ def _safe_next_url(request, fallback="catalog:home"):
 
 
 def _clear_otp_session(session):
-    for key in ("otp_step", "otp_phone", "otp_verified_phone", "otp_verified_at"):
+    for key in ("otp_step", "otp_phone", "otp_verified_phone", "otp_verified_at", "otp_birth_date"):
         session.pop(key, None)
 
 
@@ -76,6 +79,8 @@ def login_view(request):
     debug_otp = None
     first_name_val = ""
     last_name_val = ""
+    birth_date_val = request.session.get("otp_birth_date", "")
+    min_age = get_min_registration_age()
     next_url = request.GET.get("next") or request.POST.get("next") or ""
 
     # Sahifa yangilanganda (GET) kirish jarayoni bekor bo'lib, telefon kiritish bosqichiga qaytadi
@@ -83,16 +88,18 @@ def login_view(request):
         _clear_otp_session(request.session)
         step = "phone"
         phone_value = ""
+        birth_date_val = ""
     else:
         step = request.session.get("otp_step", "phone")
         phone_value = request.session.get("otp_phone", "")
 
-    # 3-bosqich muddatini tekshirish
-    if step == "complete_profile":
+    # 3-bosqich (yosh tekshiruvi) va 4-bosqich (profil) muddatini tekshirish
+    if step in ("age_check", "complete_profile"):
         verified_phone = _get_verified_phone(request.session)
         if not verified_phone:
             step = "phone"
             phone_value = ""
+            birth_date_val = ""
         else:
             phone_value = verified_phone
 
@@ -111,6 +118,7 @@ def login_view(request):
                     request.session["otp_step"] = "verify"
                     request.session.pop("otp_verified_phone", None)
                     request.session.pop("otp_verified_at", None)
+                    request.session.pop("otp_birth_date", None)
                     step = "verify"
                     phone_value = phone
                     if settings.DEBUG:
@@ -177,19 +185,69 @@ def login_view(request):
                         messages.success(request, _("Tizimga muvaffaqiyatli kirdingiz."))
                         return redirect(_safe_next_url(request))
                 else:
-                    # Yangi foydalanuvchi: hali bazaga yozmaymiz, avval 3-bosqich (ism, familiya, GPS, rozilik)
+                    # Yangi foydalanuvchi: avval 3-bosqich (yosh chegarasi tekshiruvi, faqat birinchi marta)
                     request.session["otp_verified_phone"] = phone
                     request.session["otp_verified_at"] = time.time()
-                    request.session["otp_step"] = "complete_profile"
-                    step = "complete_profile"
+                    request.session.pop("otp_birth_date", None)
+                    request.session["otp_step"] = "age_check"
+                    step = "age_check"
                     phone_value = phone
 
-        elif action == "complete_registration":
+        elif action == "verify_age":
             verified_phone = _get_verified_phone(request.session)
             if not verified_phone:
                 messages.error(request, _("Tasdiqlash muddati tugagan. Qaytadan telefon raqamingizni kiriting."))
                 step = "phone"
                 phone_value = ""
+            else:
+                birth_date_val = request.POST.get("birth_date", "").strip()
+                try:
+                    birth_date_obj = validate_registration_birth_date(birth_date_val)
+                except ValidationError as exc:
+                    messages.error(request, exc.message)
+                    # Yosh chegarasidan kichik bo'lsa ro'yxatdan o'tish bloklanadi va 1-bosqichga qaytariladi
+                    from datetime import date as _date
+                    from django.utils import timezone as _tz
+
+                    is_underage = False
+                    try:
+                        parsed = _date.fromisoformat(birth_date_val)
+                        is_underage = (
+                            parsed <= _tz.localdate()
+                            and parsed.year >= _tz.localdate().year - 120
+                            and calculate_age(parsed, today=_tz.localdate()) < min_age
+                        )
+                    except ValueError:
+                        is_underage = False
+
+                    if is_underage:
+                        _clear_otp_session(request.session)
+                        step = "phone"
+                        phone_value = ""
+                        birth_date_val = ""
+                    else:
+                        step = "age_check"
+                        phone_value = verified_phone
+                else:
+                    request.session["otp_birth_date"] = birth_date_obj.isoformat()
+                    request.session["otp_step"] = "complete_profile"
+                    step = "complete_profile"
+                    phone_value = verified_phone
+                    birth_date_val = birth_date_obj.isoformat()
+
+        elif action == "complete_registration":
+            verified_phone = _get_verified_phone(request.session)
+            saved_birth_date = request.session.get("otp_birth_date") or ""
+            if not verified_phone:
+                messages.error(request, _("Tasdiqlash muddati tugagan. Qaytadan telefon raqamingizni kiriting."))
+                step = "phone"
+                phone_value = ""
+            elif not saved_birth_date:
+                # 3-bosqich (yosh tekshiruvi) bajarilmasdan 4-bosqichga to'g'ridan-to'g'ri o'tishga ruxsat yo'q
+                messages.error(request, _("Avval tug'ilgan sanangizni kiriting."))
+                request.session["otp_step"] = "age_check"
+                step = "age_check"
+                phone_value = verified_phone
             else:
                 first_name_val = request.POST.get("first_name", "").strip()
                 last_name_val = request.POST.get("last_name", "").strip()
@@ -202,6 +260,7 @@ def login_view(request):
                         phone=verified_phone,
                         first_name=first_name_val,
                         last_name=last_name_val,
+                        birth_date=saved_birth_date,
                         region=region,
                         accept_terms=accept_terms,
                     )
@@ -241,6 +300,8 @@ def login_view(request):
 
     detected_region = get_current_region(request)
 
+    from django.utils import timezone as _tz
+
     return render(
         request,
         "accounts/login.html",
@@ -249,6 +310,9 @@ def login_view(request):
             "phone": phone_value,
             "first_name": first_name_val,
             "last_name": last_name_val,
+            "birth_date": birth_date_val,
+            "min_age": min_age,
+            "today_iso": _tz.localdate().isoformat(),
             "next_url": next_url,
             "debug_otp": debug_otp,
             "detected_region": detected_region,

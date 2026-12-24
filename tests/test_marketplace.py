@@ -511,7 +511,18 @@ def test_otp_login_with_referral_and_partner_links(client, setup_data):
     assert resp_verify.status_code == 200
     assert not User.objects.filter(phone="+998907778899").exists()
 
-    # 3-bosqich: ism, familiya, GPS viloyat va rozilik bilan ro'yxatdan o'tish
+    # 3-bosqich: yosh chegarasi tekshiruvi (18+)
+    resp_age = client.post(
+        reverse("accounts:login"),
+        {
+            "action": "verify_age",
+            "birth_date": "1998-05-15",
+        },
+    )
+    assert resp_age.status_code == 200
+    assert not User.objects.filter(phone="+998907778899").exists()
+
+    # 4-bosqich: ism, familiya, GPS viloyat va rozilik bilan ro'yxatdan o'tish
     resp = client.post(
         reverse("accounts:login"),
         {
@@ -526,6 +537,7 @@ def test_otp_login_with_referral_and_partner_links(client, setup_data):
     new_user = User.objects.get(phone="+998907778899")
     assert new_user.first_name == "Yangi"
     assert new_user.last_name == "Mijoz"
+    assert str(new_user.birth_date) == "1998-05-15"
     assert new_user.region == d["samarqand"]
     assert new_user.referred_by == d["referrer"]
     assert new_user.partner == d["approved_partner"]

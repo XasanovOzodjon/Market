@@ -1,6 +1,6 @@
 import logging
 import secrets
-from datetime import timedelta
+from datetime import date, timedelta
 from django.conf import settings
 from django.contrib.auth import get_user_model, login
 from django.core.exceptions import ValidationError
@@ -12,6 +12,50 @@ from .models import OTPBlockedIP, PhoneOTP, normalize_phone
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
+# Ro'yxatdan o'tish uchun minimal yosh chegarasi (14+)
+MIN_REGISTRATION_AGE = 14
+
+
+def calculate_age(birth_date: date, today: date | None = None) -> int:
+    """Tug'ilgan sanaga ko'ra to'liq yoshni (kabisa yillarini hisobga olib) qaytaradi."""
+    ref = today or timezone.localdate()
+    return ref.year - birth_date.year - ((ref.month, ref.day) < (birth_date.month, birth_date.day))
+
+
+def get_min_registration_age() -> int:
+    """Ro'yxatdan o'tish uchun minimal yosh chegarasini qaytaradi (standart: 14)."""
+    return int(getattr(settings, "MIN_REGISTRATION_AGE", MIN_REGISTRATION_AGE))
+
+
+def validate_registration_birth_date(raw_value: str | date | None) -> date:
+    """Tug'ilgan sanani tekshiradi; minimal yoshdan (14+) kichik bo'lsa ValidationError ko'taradi."""
+    min_age = get_min_registration_age()
+    if isinstance(raw_value, date):
+        birth_date = raw_value
+    else:
+        text = (raw_value or "").strip()
+        if not text:
+            raise ValidationError(_("Iltimos, tug'ilgan sanangizni kiriting."))
+        try:
+            birth_date = date.fromisoformat(text)
+        except ValueError as exc:
+            raise ValidationError(_("Tug'ilgan sana formati noto'g'ri.")) from exc
+
+    today = timezone.localdate()
+    if birth_date > today:
+        raise ValidationError(_("Tug'ilgan sana kelajakda bo'lishi mumkin emas."))
+    if birth_date.year < today.year - 120:
+        raise ValidationError(_("Iltimos, haqiqiy tug'ilgan sanangizni kiriting."))
+
+    if calculate_age(birth_date, today=today) < min_age:
+        raise ValidationError(
+            _(
+                "O'zbekiston qonunchiligiga ko'ra, ro'yxatdan o'tish uchun kamida %(age)s yoshda "
+                "bo'lishingiz kerak."
+            )
+            % {"age": min_age}
+        )
+    return birth_date
 
 
 def generate_otp_code() -> str:
@@ -148,6 +192,7 @@ def register_or_get_user(
     full_name: str = "",
     first_name: str = "",
     last_name: str = "",
+    birth_date: date | None = None,
     region=None,
     session=None,
     password: str = None,
@@ -176,6 +221,7 @@ def register_or_get_user(
             password=password,
             first_name=(first_name or "").strip(),
             last_name=(last_name or "").strip(),
+            birth_date=birth_date,
             region=region,
             referred_by=referred_by,
             partner=partner,
@@ -241,13 +287,17 @@ def complete_registration(
     phone: str,
     first_name: str,
     last_name: str,
+    birth_date: date | str | None = None,
     region=None,
     accept_terms: bool = False,
 ):
-    """OTP tasdiqlangandan keyingi 3-bosqich: ism, familiya, GPS viloyat va rozilik bilan akkaunt yaratadi."""
+    """OTP va yosh chegarasi tasdiqlangandan keyin ism, familiya, tug'ilgan sana va rozilik bilan akkaunt yaratadi."""
     phone = normalize_phone(phone)
     first_name = (first_name or "").strip()
     last_name = (last_name or "").strip()
+
+    # Yosh chegarasi server tomonida qayta tekshiriladi (bosqichni chetlab o'tishning oldini olish uchun)
+    validated_birth_date = validate_registration_birth_date(birth_date)
 
     if not first_name or not last_name:
         raise ValidationError(_("Iltimos, ism va familiyangizni to'liq kiriting."))
@@ -264,6 +314,7 @@ def complete_registration(
         phone=phone,
         first_name=first_name,
         last_name=last_name,
+        birth_date=validated_birth_date,
         region=region,
         session=request.session,
         terms_accepted_at=timezone.now(),

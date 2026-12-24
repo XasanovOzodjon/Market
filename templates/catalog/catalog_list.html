@@ -3,54 +3,73 @@
 {% block title %}{% if category %}{{ category.name }}{% else %}{% trans "Katalog" %}{% endif %} — KeshbekMarket{% endblock %}
 {% block content %}
 
-<div class="flex flex-col lg:flex-row gap-6">
-  <!-- Filter Sidebar -->
-  <aside class="w-full lg:w-64 shrink-0 space-y-4">
-    <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">{% trans "Hudud" %}</span>
-        <button type="button" onclick="openRegionModal()" class="text-xs font-bold text-brand-600 hover:underline">{% trans "O'zgartirish" %}</button>
-      </div>
-      <div class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        {% if current_region %}{% trans current_region.name %}{% else %}{% trans "Butun O'zbekiston" %}{% endif %}
-      </div>
-    </div>
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-1.5 text-xs text-slate-500 mb-4">
+  <a href="{% url 'catalog:home' %}" class="hover:text-slate-900 transition">{% trans "Bosh sahifa" %}</a>
+  <span class="text-slate-300">/</span>
+  {% if category %}
+    <a href="{% url 'catalog:catalog_list' %}" class="hover:text-slate-900 transition">{% trans "Katalog" %}</a>
+    <span class="text-slate-300">/</span>
+    <span class="text-slate-800 font-semibold">{{ category.name }}</span>
+  {% else %}
+    <span class="text-slate-800 font-semibold">{% trans "Katalog" %}</span>
+  {% endif %}
+</nav>
 
-    <div class="bg-white border border-slate-200/80 rounded-2xl p-3 sm:p-4 shadow-sm">
-      <h3 class="hidden lg:block font-bold text-sm text-slate-900 mb-3">{% trans "Kategoriyalar" %}</h3>
-      <ul class="flex lg:flex-col gap-1.5 lg:gap-1 overflow-x-auto lg:overflow-visible no-scrollbar text-xs sm:text-sm">
-        <li class="shrink-0">
-          <a href="{% url 'catalog:catalog_list' %}" class="block whitespace-nowrap px-3.5 py-2 rounded-xl font-medium transition {% if not category %}bg-brand-600 text-white font-semibold{% else %}bg-slate-100 lg:bg-transparent text-slate-700 hover:bg-slate-200 lg:hover:bg-slate-100{% endif %}">
-            {% trans "Barcha tovarlar" %}
-          </a>
-        </li>
-        {% for c in categories %}
+<div class="flex flex-col lg:flex-row gap-5 lg:gap-6 items-start">
+  <!-- Yopishqoq filtr yon paneli (hudud va kategoriyalar bitta ixcham kartada) -->
+  <aside class="w-full lg:w-64 xl:w-72 shrink-0 lg:sticky lg:top-28">
+    <div class="bg-white border border-slate-200/70 rounded-2xl p-3.5 sm:p-4 shadow-[0_4px_20px_rgba(15,23,42,0.03)] space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span class="text-xs font-bold text-slate-900 truncate">
+            {% if current_region %}{% trans current_region.name %}{% else %}{% trans "Butun O'zbekiston" %}{% endif %}
+          </span>
+        </div>
+        <button type="button" onclick="openRegionModal()" class="text-[11px] font-bold text-brand-600 hover:underline shrink-0 cursor-pointer">
+          {% trans "O'zgartirish" %}
+        </button>
+      </div>
+
+      <div>
+        <h3 class="hidden lg:block text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2.5 mb-2">{% trans "Kategoriyalar" %}</h3>
+        <ul class="flex lg:flex-col gap-1.5 lg:gap-1 overflow-x-auto lg:overflow-visible no-scrollbar text-xs sm:text-sm">
           <li class="shrink-0">
-            <a href="{% url 'catalog:category_detail' c.slug %}" class="block whitespace-nowrap px-3.5 py-2 rounded-xl font-medium transition {% if category and category.id == c.id %}bg-brand-600 text-white font-semibold{% else %}bg-slate-100 lg:bg-transparent text-slate-700 hover:bg-slate-200 lg:hover:bg-slate-100{% endif %}">
-              {{ c.name }}
+            <a href="{% url 'catalog:catalog_list' %}" class="block whitespace-nowrap px-3.5 py-2 rounded-xl font-medium transition {% if not category %}bg-slate-900 text-white font-semibold shadow-sm{% else %}bg-slate-100 lg:bg-transparent text-slate-700 hover:bg-slate-100{% endif %}">
+              {% trans "Barcha tovarlar" %}
             </a>
           </li>
-        {% endfor %}
-      </ul>
+          {% for c in categories %}
+            <li class="shrink-0">
+              <a href="{% url 'catalog:category_detail' c.slug %}" class="block whitespace-nowrap px-3.5 py-2 rounded-xl font-medium transition {% if category and category.id == c.id %}bg-brand-600 text-white font-semibold shadow-sm{% else %}bg-slate-100 lg:bg-transparent text-slate-700 hover:bg-slate-100{% endif %}">
+                {{ c.name }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
     </div>
   </aside>
 
-  <!-- Main Grid -->
-  <div class="flex-1">
-    <div class="bg-white border border-slate-200/80 rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-      <div>
-        <h1 class="text-xl font-extrabold text-slate-900">{% if category %}{{ category.name }}{% else %}{% trans "Katalog" %}{% endif %}</h1>
-        {% if q %}<p class="text-xs text-slate-500 mt-0.5">{% trans "Qidiruv:" %} &laquo;{{ q }}&raquo;</p>{% endif %}
+  <!-- Asosiy katalog qismi -->
+  <div class="flex-1 w-full min-w-0">
+    <div class="bg-white border border-slate-200/70 rounded-2xl px-4 py-3.5 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-[0_4px_20px_rgba(15,23,42,0.03)]">
+      <div class="flex items-center flex-wrap gap-2.5">
+        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+          {% if category %}{{ category.name }}{% else %}{% trans "Katalog" %}{% endif %}
+        </h1>
+        <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold tabular-nums">{{ products|length }}</span>
+        {% if q %}<span class="text-xs text-slate-500">&laquo;{{ q }}&raquo;</span>{% endif %}
       </div>
 
       <form method="get" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
         {% if q %}<input type="hidden" name="q" value="{{ q }}" />{% endif %}
-        <label class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl px-3.5 py-2 cursor-pointer font-semibold">
+        <label class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200/80 rounded-xl px-3 py-1.5 cursor-pointer font-semibold hover:bg-emerald-100 transition">
           <input type="checkbox" name="packages" value="1" {% if packages_only %}checked{% endif %} onchange="this.form.submit()" class="accent-emerald-600" />
           <span>{% trans "Keshbek paketlari" %}</span>
         </label>
-        <select name="sort" onchange="this.form.submit()" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 font-medium text-slate-800 focus:outline-none">
+        <select name="sort" onchange="this.form.submit()" class="bg-[#F2F4F7] border border-transparent rounded-xl px-3 py-1.5 font-medium text-slate-800 focus:bg-white focus:border-brand-600 focus:outline-none cursor-pointer">
           <option value="newest" {% if sort == 'newest' %}selected{% endif %}>{% trans "Yangi qo'shilgan" %}</option>
           <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>{% trans "Avval arzonlari" %}</option>
           <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>{% trans "Avval qimmatlari" %}</option>
@@ -59,15 +78,16 @@
     </div>
 
     {% if products %}
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
+      <!-- Keng ekranlarda 4–5 ustunli katalog setkasi -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2.5 sm:gap-4">
         {% for product in products %}
           {% include "catalog/_product_card.html" %}
         {% endfor %}
       </div>
     {% else %}
-      <div class="bg-white border border-slate-200 rounded-3xl p-12 text-center space-y-3">
-        <div class="text-slate-500 font-medium">{% trans "Tanlangan hudud va filtrlar bo'yicha tovar topilmadi." %}</div>
-        <a href="{% url 'catalog:catalog_list' %}" class="inline-block px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">{% trans "Filtrlarni tozalash" %}</a>
+      <div class="bg-white border border-slate-200/70 rounded-3xl p-12 text-center space-y-3">
+        <div class="text-slate-600 font-semibold">{% trans "Tanlangan hudud va filtrlar bo'yicha tovar topilmadi." %}</div>
+        <a href="{% url 'catalog:catalog_list' %}" class="inline-block px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition">{% trans "Filtrlarni tozalash" %}</a>
       </div>
     {% endif %}
   </div>

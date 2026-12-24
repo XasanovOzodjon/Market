@@ -3616,3 +3616,42 @@ msgstr "Ulashish"
 #: templates/base.html
 msgid "Bosh"
 msgstr "Bosh"
+
+msgid "Avval tug'ilgan sanangizni kiriting."
+msgstr "Avval tug'ilgan sanangizni kiriting."
+
+msgid "Iltimos, haqiqiy tug'ilgan sanangizni kiriting."
+msgstr "Iltimos, haqiqiy tug'ilgan sanangizni kiriting."
+
+msgid "Iltimos, tug'ilgan sanangizni kiriting."
+msgstr "Iltimos, tug'ilgan sanangizni kiriting."
+
+msgid "O'zbekiston qonunchiligiga ko'ra ro'yxatdan o'tish %(age)s+ yoshdan"
+msgstr "O'zbekiston qonunchiligiga ko'ra ro'yxatdan o'tish %(age)s+ yoshdan"
+
+msgid "O'zbekiston qonunchiligiga ko'ra, ro'yxatdan o'tish uchun kamida %(age)s yoshda bo'lishingiz kerak."
+msgstr "O'zbekiston qonunchiligiga ko'ra, ro'yxatdan o'tish uchun kamida %(age)s yoshda bo'lishingiz kerak."
+
+msgid "Tug'ilgan sana"
+msgstr "Tug'ilgan sana"
+
+msgid "Tug'ilgan sana formati noto'g'ri."
+msgstr "Tug'ilgan sana formati noto'g'ri."
+
+msgid "Tug'ilgan sana kelajakda bo'lishi mumkin emas."
+msgstr "Tug'ilgan sana kelajakda bo'lishi mumkin emas."
+
+msgid "Tug'ilgan sanangiz"
+msgstr "Tug'ilgan sanangiz"
+
+msgid "Ushbu bosqich faqat birinchi marta ro'yxatdan o'tishda so'raladi. Kamida %(age)s yoshda bo'lishingiz kerak."
+msgstr "Ushbu bosqich faqat birinchi marta ro'yxatdan o'tishda so'raladi. Kamida %(age)s yoshda bo'lishingiz kerak."
+
+msgid "Yosh"
+msgstr "Yosh"
+
+msgid "Yoshingiz nechida?"
+msgstr "Yoshingiz nechida?"
+
+msgid "yosh"
+msgstr "yosh"

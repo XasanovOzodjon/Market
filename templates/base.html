@@ -103,13 +103,33 @@
     .km-mobile-nav-item {
       -webkit-tap-highlight-color: transparent;
     }
+    /* Raqam maydonidagi standart kichik strelkalarni yashirish (aqlli stepper uchun) */
+    .km-stepper-input::-webkit-outer-spin-button,
+    .km-stepper-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .km-stepper-input {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    .km-stepper-btn.is-holding {
+      transform: scale(0.92);
+    }
+    .km-stepper-btn-plus.is-holding {
+      box-shadow: 0 0 0 5px rgba(112, 0, 255, 0.2);
+    }
+    .km-stepper-btn-minus.is-holding {
+      box-shadow: 0 0 0 5px rgba(100, 116, 139, 0.18);
+    }
   </style>
 </head>
 <body class="bg-[#F2F4F7] text-slate-900 min-h-screen flex flex-col antialiased">
 
   <!-- Top Utility Bar -->
   <div class="bg-white border-b border-slate-100 text-xs text-slate-600">
-    <div class="max-w-7xl mx-auto px-3 sm:px-4 h-10 sm:h-9 flex items-center justify-between gap-2 sm:gap-3">
+    <!-- Keng desktop ekranlar uchun konteyner 1680px gacha kengaytirildi -->
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-5 lg:px-8 xl:px-10 h-10 sm:h-9 flex items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <button type="button" onclick="openRegionModal()" id="region-pill-btn"
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-800 font-semibold transition cursor-pointer truncate">
@@ -131,9 +151,6 @@
       </div>
 
       <div class="flex items-center gap-3 shrink-0">
-        <span class="hidden sm:inline-flex items-center gap-1.5 text-slate-600 font-medium">
-          {% trans "Butun O'zbekiston bo'ylab xizmatlar" %}
-        </span>
         {% include "_lang_switcher.html" with variant="pill" %}
       </div>
     </div>
@@ -141,7 +158,7 @@
 
   <!-- Main Sticky Header -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-5 lg:px-8 xl:px-10 py-3 flex flex-wrap items-center justify-between gap-3 lg:gap-5">
       <!-- Logo & Catalog -->
       <div class="flex items-center gap-3 sm:gap-4">
         <a href="{% url 'catalog:home' %}" class="flex items-center gap-2.5 group">
@@ -158,7 +175,7 @@
           </div>
         </a>
 
-        <a href="{% url 'catalog:catalog_list' %}" class="hidden lg:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-50 text-brand-700 font-semibold text-sm hover:bg-brand-100 transition">
+        <a href="{% url 'catalog:catalog_list' %}" class="hidden lg:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-50 text-brand-700 font-semibold text-sm hover:bg-brand-100 active:scale-[0.98] transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
           </svg>
@@ -166,15 +183,15 @@
         </a>
       </div>
 
-      <!-- Search Bar -->
-      <form action="{% url 'catalog:catalog_list' %}" method="get" class="flex-1 max-w-xl order-3 md:order-2 w-full md:w-auto">
-        <div class="relative flex items-center bg-slate-100 rounded-xl border border-transparent focus-within:bg-white focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-600/10 transition">
+      <!-- Search Bar (keng ekranlarda bo'sh joyni to'ldiradi) -->
+      <form action="{% url 'catalog:catalog_list' %}" method="get" class="flex-1 max-w-2xl xl:max-w-4xl order-3 md:order-2 w-full md:w-auto">
+        <div class="relative flex items-center bg-[#F2F4F7] rounded-xl border border-transparent focus-within:bg-white focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-600/10 transition">
           <svg class="w-4 h-4 text-slate-400 ml-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
           </svg>
           <input type="text" name="q" value="{{ request.GET.q|default:'' }}" placeholder="{% trans 'Mahsulotlar va keshbek paketlarini qidirish...' %}"
             class="w-full bg-transparent px-3 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none" />
-          <button type="submit" class="mr-1.5 px-4 py-1.5 bg-brand-600 text-white text-xs font-semibold rounded-lg hover:bg-brand-700 transition">
+          <button type="submit" class="mr-1.5 px-4 py-1.5 bg-brand-600 text-white text-xs font-bold rounded-lg hover:bg-brand-700 active:scale-[0.97] transition cursor-pointer">
             {% trans "Topish" %}
           </button>
         </div>
@@ -340,17 +357,17 @@
       </nav>
     </div>
 
-    <!-- Category Sub-navigation -->
+    <!-- Category Sub-navigation (faol kategoriya aniq ajratilgan) -->
     <div class="border-t border-slate-100 bg-white">
-      <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-semibold">
-        <a href="{% url 'catalog:catalog_list' %}?packages=1" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
+      <div class="max-w-[1680px] mx-auto px-3 sm:px-5 lg:px-8 xl:px-10 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-semibold">
+        <a href="{% url 'catalog:catalog_list' %}?packages=1" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full transition {% if request.GET.packages == '1' %}bg-emerald-600 text-white shadow-sm{% else %}bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100{% endif %}">
           <span>&#128293; {% trans "Keshbek paketlar (10%)" %}</span>
         </a>
-        <a href="{% url 'catalog:catalog_list' %}" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
+        <a href="{% url 'catalog:catalog_list' %}" class="shrink-0 px-3 py-1.5 rounded-full transition {% if request.resolver_match.url_name == 'catalog_list' and request.GET.packages != '1' %}bg-slate-900 text-white{% else %}bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700{% endif %}">
           {% trans "Barcha tovarlar" %}
         </a>
         {% for cat in header_categories %}
-          <a href="{% url 'catalog:category_detail' cat.slug %}" class="shrink-0 px-3 py-1.5 rounded-full text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <a href="{% url 'catalog:category_detail' cat.slug %}" class="shrink-0 px-3 py-1.5 rounded-full transition {% if request.resolver_match.url_name == 'category_detail' and request.resolver_match.kwargs.slug == cat.slug %}bg-brand-600 text-white shadow-sm{% else %}text-slate-600 hover:bg-slate-100 hover:text-slate-900{% endif %}">
             {{ cat.name }}
           </a>
         {% endfor %}
@@ -360,7 +377,7 @@
 
   <!-- Flash Messages (errors/warnings/login notices) -->
   {% if messages %}
-    <div class="max-w-7xl mx-auto px-4 mt-4 w-full space-y-2">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-5 lg:px-8 xl:px-10 mt-4 w-full space-y-2">
       {% for msg in messages %}
         <div class="px-4 py-3 rounded-xl text-sm font-medium border flex items-center justify-between shadow-sm
           {% if msg.tags == 'error' %}bg-red-50 text-red-800 border-red-200
@@ -375,34 +392,39 @@
   {% endif %}
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 w-full pb-24 lg:pb-6">
+  <main class="flex-1 max-w-[1680px] mx-auto px-3 sm:px-5 lg:px-8 xl:px-10 py-4 sm:py-6 lg:py-8 w-full pb-24 lg:pb-8">
     {% block content %}{% endblock %}
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-10 sm:mt-14 pb-20 lg:pb-0">
-    <div class="max-w-7xl mx-auto px-4 py-7 sm:py-8 grid grid-cols-2 md:grid-cols-3 gap-6 text-sm">
-      <div class="col-span-2 md:col-span-1">
-        <div class="flex items-center gap-2 mb-2">
-          <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-bold flex items-center justify-center text-sm">K</span>
-          <span class="font-extrabold text-slate-900">KeshbekMarket</span>
+  <!-- Footer (ixcham va tartibli ustunlar) -->
+  <footer class="bg-white border-t border-slate-200/80 mt-10 sm:mt-16 pb-20 lg:pb-0">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-5 lg:px-8 xl:px-10 py-8 sm:py-10 grid grid-cols-2 md:grid-cols-3 gap-6 lg:gap-12 text-sm">
+      <div class="col-span-2 md:col-span-1 space-y-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">K</span>
+          <span class="font-extrabold text-base tracking-tight text-slate-900">Keshbek<span class="text-brand-600">Market</span></span>
         </div>
-        <p class="text-slate-500 text-xs leading-relaxed">
-          {% if site_settings.site_tagline %}{% trans site_settings.site_tagline %}{% else %}{% trans "Sifatli tovarlar va 100% keshbek" %}{% endif %}. {% trans "Butun O'zbekiston bo'ylab tez va ishonchli yetkazib berish." %}
+        <p class="text-slate-500 text-xs leading-relaxed max-w-xs">
+          {% if site_settings.site_tagline %}{% trans site_settings.site_tagline %}{% else %}{% trans "Sifatli tovarlar va 100% keshbek" %}{% endif %}
         </p>
       </div>
-      <div class="space-y-1.5 text-xs text-slate-600">
-        <div class="font-bold text-slate-900 mb-2">{% trans "Xaridorlar uchun" %}</div>
-        <div><a href="{% url 'catalog:catalog_list' %}" class="hover:text-brand-600">{% trans "Katalog" %}</a></div>
-        <div><a href="{% url 'catalog:catalog_list' %}?packages=1" class="hover:text-brand-600">{% trans "Keshbek paketlari (10%)" %}</a></div>
-        <div><a href="{% url 'orders:order_list' %}" class="hover:text-brand-600">{% trans "Buyurtmalarim" %}</a></div>
+      <div class="space-y-2 text-xs text-slate-600">
+        <div class="font-bold text-slate-900 mb-2.5">{% trans "Xaridorlar uchun" %}</div>
+        <div><a href="{% url 'catalog:catalog_list' %}" class="hover:text-brand-600 transition">{% trans "Katalog" %}</a></div>
+        <div><a href="{% url 'catalog:catalog_list' %}?packages=1" class="hover:text-brand-600 transition">{% trans "Keshbek paketlari (10%)" %}</a></div>
+        <div><a href="{% url 'orders:order_list' %}" class="hover:text-brand-600 transition">{% trans "Buyurtmalarim" %}</a></div>
       </div>
-      <div class="space-y-1.5 text-xs text-slate-600">
-        <div class="font-bold text-slate-900 mb-2">{% trans "Ma'lumotlar" %}</div>
-        <div><a href="{% url 'faq:index' %}" class="hover:text-brand-600">{% trans "Yordam markazi (FAQ)" %}</a></div>
-        <div><a href="{% url 'accounts:offer' %}" class="hover:text-brand-600">{% trans "Ommaviy oferta" %}</a></div>
-        <div><a href="{% url 'accounts:privacy' %}" class="hover:text-brand-600">{% trans "Maxfiylik siyosati" %}</a></div>
-        <div class="text-slate-500">{{ site_settings.auth_trust_items|default:"Click • Payme • Uzum Bank • BTS Pochta" }}</div>
+      <div class="space-y-2 text-xs text-slate-600">
+        <div class="font-bold text-slate-900 mb-2.5">{% trans "Ma'lumotlar" %}</div>
+        <div><a href="{% url 'faq:index' %}" class="hover:text-brand-600 transition">{% trans "Yordam markazi (FAQ)" %}</a></div>
+        <div><a href="{% url 'accounts:offer' %}" class="hover:text-brand-600 transition">{% trans "Ommaviy oferta" %}</a></div>
+        <div><a href="{% url 'accounts:privacy' %}" class="hover:text-brand-600 transition">{% trans "Maxfiylik siyosati" %}</a></div>
+      </div>
+    </div>
+    <div class="border-t border-slate-100">
+      <div class="max-w-[1680px] mx-auto px-3 sm:px-5 lg:px-8 xl:px-10 py-3.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span>&copy; {% now "Y" %} KeshbekMarket</span>
+        <span>{{ site_settings.auth_trust_items|default:"Click • Payme • Uzum Bank • BTS Pochta" }}</span>
       </div>
     </div>
   </footer>
@@ -814,6 +836,150 @@
       } catch (e) {
         console.error(e);
       }
+    }
+
+    // Video bo'yicha aqlli miqdor hisoblagichi:
+    // bosishda darhol +1/-1, 400ms ushlab turgach tezlashuvchi takror, qo'yib yuborganda darhol to'xtaydi
+    function bindSmartStepper(container, opts) {
+      if (!container || container.dataset.stepperReady === '1') return;
+      container.dataset.stepperReady = '1';
+
+      const input = container.querySelector('[data-stepper-input]');
+      const minusBtn = container.querySelector('[data-stepper-minus]');
+      const plusBtn = container.querySelector('[data-stepper-plus]');
+      if (!input || !minusBtn || !plusBtn) return;
+
+      const min = Math.max(1, parseInt(input.getAttribute('min') || '1', 10));
+      const max = Math.max(min, parseInt(input.getAttribute('max') || '999', 10));
+      const HOLD_DELAY_MS = 400;
+      const INITIAL_INTERVAL_MS = 190;
+      const MIN_INTERVAL_MS = 40;
+
+      let delayTimer = null;
+      let repeatTimer = null;
+      let activeBtn = null;
+      let activeDelta = 0;
+      let currentInterval = INITIAL_INTERVAL_MS;
+
+      function clamp(val) {
+        let n = parseInt(val, 10);
+        if (isNaN(n) || n < min) return min;
+        if (n > max) return max;
+        return n;
+      }
+
+      function updateBoundsUI(n) {
+        const atMin = n <= min;
+        const atMax = n >= max;
+        minusBtn.disabled = atMin;
+        plusBtn.disabled = atMax;
+        minusBtn.classList.toggle('opacity-40', atMin);
+        minusBtn.classList.toggle('cursor-not-allowed', atMin);
+        plusBtn.classList.toggle('opacity-40', atMax);
+        plusBtn.classList.toggle('cursor-not-allowed', atMax);
+      }
+
+      function commit(nextVal, animate) {
+        const n = clamp(nextVal);
+        input.value = n;
+        updateBoundsUI(n);
+        if (animate) {
+          input.classList.remove('pd-qty-pop');
+          void input.offsetWidth;
+          input.classList.add('pd-qty-pop');
+        }
+        if (opts && typeof opts.onChange === 'function') opts.onChange(n);
+        return n;
+      }
+
+      function stopHold() {
+        const wasActive = activeBtn !== null;
+        if (delayTimer) { clearTimeout(delayTimer); delayTimer = null; }
+        if (repeatTimer) { clearTimeout(repeatTimer); repeatTimer = null; }
+        if (activeBtn) {
+          activeBtn.classList.remove('is-holding');
+          activeBtn = null;
+        }
+        activeDelta = 0;
+        currentInterval = INITIAL_INTERVAL_MS;
+        if (wasActive && opts && typeof opts.onRelease === 'function') {
+          opts.onRelease(clamp(input.value));
+        }
+      }
+
+      function scheduleNextRepeat() {
+        if (!activeDelta) return;
+        repeatTimer = setTimeout(() => {
+          const cur = clamp(input.value);
+          const next = clamp(cur + activeDelta);
+          if (next === cur) {
+            stopHold();
+            return;
+          }
+          commit(next, false);
+          // Ushlab turilgan sayin tezlik silliq oshib boradi
+          currentInterval = Math.max(MIN_INTERVAL_MS, Math.round(currentInterval * 0.84));
+          scheduleNextRepeat();
+        }, currentInterval);
+      }
+
+      function startHold(btn, delta, e) {
+        if (e.type === 'pointerdown' && e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        stopHold();
+        const cur = clamp(input.value);
+        const next = clamp(cur + delta);
+        if (next === cur) {
+          updateBoundsUI(cur);
+          return;
+        }
+        activeBtn = btn;
+        activeDelta = delta;
+        currentInterval = INITIAL_INTERVAL_MS;
+        if (opts && typeof opts.onPressStart === 'function') opts.onPressStart();
+        btn.classList.add('is-holding');
+        if (btn.setPointerCapture && e.pointerId !== undefined) {
+          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        // Birinchi o'zgarish bosilgan zahoti sodir bo'ladi
+        commit(next, true);
+        // 400ms kutishdan so'ng takroriy tezlashish boshlanadi
+        delayTimer = setTimeout(scheduleNextRepeat, HOLD_DELAY_MS);
+      }
+
+      minusBtn.addEventListener('pointerdown', (e) => startHold(minusBtn, -1, e));
+      plusBtn.addEventListener('pointerdown', (e) => startHold(plusBtn, 1, e));
+
+      [minusBtn, plusBtn].forEach((btn) => {
+        btn.addEventListener('pointerup', stopHold);
+        btn.addEventListener('pointercancel', stopHold);
+        btn.addEventListener('lostpointercapture', stopHold);
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const delta = btn === plusBtn ? 1 : -1;
+            const n = commit(clamp(input.value) + delta, true);
+            if (opts && typeof opts.onRelease === 'function') opts.onRelease(n);
+          }
+        });
+      });
+
+      window.addEventListener('blur', stopHold);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopHold();
+      });
+
+      input.addEventListener('input', () => {
+        const raw = input.value.trim();
+        if (raw === '') return;
+        commit(raw, false);
+      });
+      input.addEventListener('change', () => {
+        const n = commit(input.value, true);
+        if (opts && typeof opts.onRelease === 'function') opts.onRelease(n);
+      });
+
+      updateBoundsUI(clamp(input.value));
     }
   </script>
 </body>

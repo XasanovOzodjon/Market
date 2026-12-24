@@ -111,13 +111,24 @@ def test_page_refresh_resets_login_to_phone_step(client, auth_data):
     assert "otp_step" not in client.session
     assert "otp_phone" not in client.session
 
-    # 2. Step 3 (complete_profile) da sahifani yangilash (GET) -> Step 1 ga qaytadi
+    # 2. Step 3 (age_check) da sahifani yangilash (GET) -> Step 1 ga qaytadi
     session = client.session
-    session["otp_step"] = "complete_profile"
+    session["otp_step"] = "age_check"
     session["otp_verified_phone"] = phone
     session.save()
     client.get(reverse("accounts:login"), HTTP_HOST=PUBLIC_HOST)
     assert "otp_verified_phone" not in client.session
+    assert "otp_step" not in client.session
+
+    # 3. Step 4 (complete_profile) da sahifani yangilash (GET) -> Step 1 ga qaytadi
+    session = client.session
+    session["otp_step"] = "complete_profile"
+    session["otp_verified_phone"] = phone
+    session["otp_birth_date"] = "2000-01-15"
+    session.save()
+    client.get(reverse("accounts:login"), HTTP_HOST=PUBLIC_HOST)
+    assert "otp_verified_phone" not in client.session
+    assert "otp_birth_date" not in client.session
     assert "otp_step" not in client.session
 
 
@@ -220,11 +231,16 @@ def test_existing_user_logs_in_immediately_after_otp(client, auth_data):
     assert client.session["_site_role"] == "public"
 
 
-def test_new_user_step3_gps_and_consent_required(client, auth_data):
+def test_new_user_step3_age_check_then_step4_gps_and_consent(client, auth_data):
+    from datetime import date
+    from django.utils import timezone
+
     phone = "+998908887766"
+    today = timezone.localdate()
+    allowed_birth_date = date(today.year - 14, today.month, today.day)
     otp = send_otp(phone)
 
-    # 1. OTP tasdiqlanadi -> yangi user hali DBda yo'q, step3 ochiladi
+    # 1. OTP tasdiqlanadi -> yangi user hali DBda yo'q, avval yosh tekshiruvi (age_check) ochiladi
     r_verify = client.post(
         reverse("accounts:login"),
         {"action": "verify_otp", "phone": phone, "code": otp.code},
@@ -233,14 +249,43 @@ def test_new_user_step3_gps_and_consent_required(client, auth_data):
     body = r_verify.content.decode("utf-8")
     assert r_verify.status_code == 200
     assert not User.objects.filter(phone=phone).exists()
-    assert 'name="first_name"' in body
-    assert 'name="last_name"' in body
-    assert "<select" not in body  # Viloyat qo'lda dropdown emas!
-    assert 'id="signup-region-id"' in body
-    assert "detectSignupLocation" in body
+    assert 'name="birth_date"' in body
+    assert 'name="first_name"' not in body
+    assert client.session.get("otp_step") == "age_check"
+
+    # 1b. Yosh bosqichini chetlab o'tib to'g'ridan-to'g'ri complete_registration yuborib bo'lmaydi
+    r_skip = client.post(
+        reverse("accounts:login"),
+        {
+            "action": "complete_registration",
+            "first_name": "Dilshod",
+            "last_name": "Karimov",
+            "accept_terms": "1",
+        },
+        HTTP_HOST=PUBLIC_HOST,
+    )
+    assert r_skip.status_code == 200
+    assert not User.objects.filter(phone=phone).exists()
+    assert 'name="birth_date"' in r_skip.content.decode("utf-8")
+
+    # 1c. Aynan 14 yoshga to'lgan sana -> 4-bosqich (complete_profile) ochiladi
+    r_age = client.post(
+        reverse("accounts:login"),
+        {"action": "verify_age", "birth_date": allowed_birth_date.isoformat()},
+        HTTP_HOST=PUBLIC_HOST,
+    )
+    body_profile = r_age.content.decode("utf-8")
+    assert r_age.status_code == 200
+    assert client.session.get("otp_step") == "complete_profile"
+    assert client.session.get("otp_birth_date") == allowed_birth_date.isoformat()
+    assert 'name="first_name"' in body_profile
+    assert 'name="last_name"' in body_profile
+    assert "<select" not in body_profile  # Viloyat qo'lda dropdown emas!
+    assert 'id="signup-region-id"' in body_profile
+    assert "detectSignupLocation" in body_profile
     # Rozilik checkbox oldindan belgilanmagan
-    assert 'name="accept_terms"' in body
-    assert "checked" not in body.split('name="accept_terms"')[1][:60]
+    assert 'name="accept_terms"' in body_profile
+    assert "checked" not in body_profile.split('name="accept_terms"')[1][:60]
 
     # 2. GPS orqali hudud aniqlanadi
     gps = client.post(
@@ -281,7 +326,7 @@ def test_new_user_step3_gps_and_consent_required(client, auth_data):
     assert r_no_name.status_code == 200
     assert not User.objects.filter(phone=phone).exists()
 
-    # 5. Barchasi to'g'ri -> foydalanuvchi yaratiladi, rozilik va GPS hududi yoziladi
+    # 5. Barchasi to'g'ri -> foydalanuvchi yaratiladi, tug'ilgan sana, rozilik va GPS hududi yoziladi
     r_ok = client.post(
         reverse("accounts:login"),
         {
@@ -299,10 +344,55 @@ def test_new_user_step3_gps_and_consent_required(client, auth_data):
     user = User.objects.get(phone=phone)
     assert user.first_name == "Dilshod"
     assert user.last_name == "Karimov"
+    assert user.birth_date == allowed_birth_date
     assert user.region == auth_data["samarqand"]
     assert user.terms_accepted_at is not None
     assert user.terms_accepted_ip is not None
     assert int(client.session["_auth_user_id"]) == user.pk
+
+
+def test_underage_registration_is_blocked_and_resets_to_phone(client, auth_data):
+    from datetime import date, timedelta
+    from django.utils import timezone
+
+    phone = "+998905554433"
+    today = timezone.localdate()
+    # 14 yoshga 1 kun yetmagan sana -> bloklanishi shart
+    underage_date = date(today.year - 14, today.month, today.day) + timedelta(days=1)
+
+    otp = send_otp(phone)
+    r_verify = client.post(
+        reverse("accounts:login"),
+        {"action": "verify_otp", "phone": phone, "code": otp.code},
+        HTTP_HOST=PUBLIC_HOST,
+    )
+    assert r_verify.status_code == 200
+    assert client.session.get("otp_step") == "age_check"
+
+    # Kelajakdagi sana -> age_check bosqichida xatolik
+    future_date = today + timedelta(days=10)
+    r_future = client.post(
+        reverse("accounts:login"),
+        {"action": "verify_age", "birth_date": future_date.isoformat()},
+        HTTP_HOST=PUBLIC_HOST,
+    )
+    assert r_future.status_code == 200
+    assert client.session.get("otp_step") == "age_check"
+
+    # 14 yoshdan kichik -> bloklanadi, sessiya tozalanadi va phone bosqichiga qaytadi
+    r_underage = client.post(
+        reverse("accounts:login"),
+        {"action": "verify_age", "birth_date": underage_date.isoformat()},
+        HTTP_HOST=PUBLIC_HOST,
+    )
+    body = r_underage.content.decode("utf-8")
+    assert r_underage.status_code == 200
+    assert not User.objects.filter(phone=phone).exists()
+    assert "14 yosh" in body
+    assert 'name="phone"' in body
+    assert "otp_verified_phone" not in client.session
+    assert "otp_step" not in client.session
+    assert "otp_birth_date" not in client.session
 
 
 def test_reset_phone_clears_verified_state(client, auth_data):
